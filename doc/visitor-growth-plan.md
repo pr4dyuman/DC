@@ -105,7 +105,8 @@ Also:
    - Fix the garbled heading in the Jaipur SEO post ("A a structured
      sequence Vetting Framework").
 8. **Measure every month** (the first review, with the starting numbers to
-   compare against, is `doc/search-data-review-2026-11.md`) in Search Console (queries, pages, impressions)
+   compare against, is `doc/search-data-review-2026-11.md`; the second is
+   `doc/search-data-check-2026-12.md`) in Search Console (queries, pages, impressions)
    and Google Analytics. If both are connected through Windsor.ai, which is
    available in this workspace, the next topics can be picked from real
    search data.
