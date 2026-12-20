@@ -127,9 +127,31 @@ and Search Console after a month of data.
 | Video | video production company in jaipur | ad film production house in jaipur; ad film makers in jaipur |
 | Influencer | influencer marketing agency in jaipur | jaipur influencers for brand promotion; micro influencer marketing india |
 | /contact | digital marketing agency in malviya nagar jaipur | Digital Corvids address; Digital Corvids phone |
+| /services/ai-seo | ai seo company in jaipur | ai seo services in jaipur; llm seo company in jaipur; generative engine optimization |
+| /industries/jewellery | jewellery website development company in jaipur | jewellery digital marketing agency in jaipur; jewellery ecommerce website |
+| /industries/healthcare | digital marketing agency for doctors in jaipur | best digital marketing agency for clinics in jaipur; hospital website development company in jaipur; seo company for hospitals in jaipur |
+| /industries/hotels | seo company for hotels in jaipur | website development company for hotels in jaipur; hotel website design jaipur |
 
 Video and influencer pages face the weakest competition in Jaipur, so they
 may move first.
+
+### Specialist pages (December 2026)
+
+Google India's autocomplete showed searches the six service pages did not
+cover, with thin results (directories and marketplace listings rather than
+agency pages). Four pages were added for them, in the service page layout:
+
+- `/services/ai-seo`: AI SEO and GEO. GoodFirms listed about 11 GEO firms in
+  Jaipur at the time, against hundreds for plain SEO.
+- `/industries/jewellery`, `/industries/healthcare` and `/industries/hotels`,
+  with the `/industries` hub. Jewellery website searches in Jaipur were mostly
+  answered by IndiaMART listings.
+
+Their content is in `lib/marketing-landing-pages`. They link from the menu,
+the footer, `/services`, the homepage, the SEO and web development pages, and
+the related-service links on the AI search blog posts. Each page claims no
+client in its industry: the portfolio section shows our real website work,
+and prices stay "Custom quote".
 
 ## Blog topics for Indian business owners
 

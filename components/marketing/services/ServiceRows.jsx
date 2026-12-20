@@ -6,12 +6,13 @@ import { MARKETING_SERVICE_PAGES } from "@/lib/marketing-service-pages";
 
 // /services: each service with its large illustration, the name in two tones
 // and a white button to its page, alternating sides as on the original page.
-export default function ServiceRows({ headingLevel = "h3" }) {
+// /industries passes its own `pages` (lib/marketing-landing-pages).
+export default function ServiceRows({ headingLevel = "h3", pages = MARKETING_SERVICE_PAGES }) {
   const Heading = headingLevel;
 
   return (
     <div className="flex flex-col">
-      {MARKETING_SERVICE_PAGES.map((service, index) => {
+      {pages.map((service, index) => {
         const flip = index % 2 === 1;
         const [first, second] = service.cardTitle || service.titleParts;
 

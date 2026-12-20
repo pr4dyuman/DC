@@ -9,6 +9,7 @@ import {
 } from "@/lib/marketing-blog-utils";
 import { hasCaseStudyPage } from "@/lib/marketing-portfolio";
 import { loadCaseStudies } from "@/lib/marketing-portfolio-store";
+import { MARKETING_AI_SEO_PAGE, MARKETING_INDUSTRIES_PARENT, MARKETING_INDUSTRY_PAGES } from "@/lib/marketing-landing-pages";
 import { getMarketingTemplates } from "@/lib/marketing-templates";
 import Blog from "@/models/marketing/Blog";
 
@@ -113,6 +114,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         staticEntry("/services/social-media-marketing", "monthly", 0.8),
         staticEntry("/services/video-production-ad", "monthly", 0.75),
         staticEntry("/services/influencer-marketing", "monthly", 0.75),
+        staticEntry(MARKETING_AI_SEO_PAGE.path, "monthly", 0.8),
+        staticEntry(MARKETING_INDUSTRIES_PARENT.path, "monthly", 0.75),
+        ...MARKETING_INDUSTRY_PAGES.map((page) => staticEntry(page.path, "monthly", 0.75)),
         staticEntry("/contact", "monthly", 0.7),
         staticEntry("/privacy", "yearly", 0.3),
         staticEntry("/get-started", "monthly", 0.7),

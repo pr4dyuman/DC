@@ -169,6 +169,13 @@ const MARKETING_SERVICE_LINKS = [
     keywords: ["seo", "search engine", "organic", "keyword", "ranking", "content distribution"],
   },
   {
+    key: "ai-seo",
+    title: "AI SEO & GEO",
+    href: "/services/ai-seo",
+    description: "Get your business named in ChatGPT, Gemini, Perplexity and Google's AI Overviews.",
+    keywords: ["generative engine", "ai overview", "ai search", "ai seo", "llm seo", "answer engine", "shift to geo", "geo playbook"],
+  },
+  {
     key: "web-development",
     title: "Web Development",
     href: "/services/web-development",
@@ -230,9 +237,9 @@ const BLOG_SERVICE_LINK_OVERRIDES = {
   ],
   "best-seo-agency-in-jaipur-choose-an-ethical-partner": [
     "seo",
+    "ai-seo",
     "zseo",
     "web-development",
-    "ppc",
   ],
   "building-data-driven-ppc-campaigns-the-modern-roi-framework": [
     "ppc",
@@ -246,6 +253,9 @@ const BLOG_SERVICE_LINK_OVERRIDES = {
     "web-development",
     "social-media-marketing",
   ],
+  // The AI search posts lead with the AI SEO page.
+  "generative-ai-seo-optimization-benefits-shift-to-geo": ["ai-seo", "seo", "zseo"],
+  "how-does-generative-ai-impact-seo-content-creation-loop-guide": ["ai-seo", "zseo", "seo"],
   "how-to-build-a-storytelling-campaign-strategy-the-2026-model": [
     "video-production-ad",
     "influencer-marketing",
@@ -276,6 +286,7 @@ const BLOG_SERVICE_LINK_OVERRIDES = {
     "ppc",
     "seo",
   ],
+  "is-ai-generated-content-good-for-seo-the-strategic-playbook": ["seo", "ai-seo", "zseo"],
   "scaling-performance-influencer-marketing-with-paid-media-allowlisting": [
     "influencer-marketing",
     "zseo",

@@ -2,12 +2,13 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 // The pill buttons used across the marketing pages (the Portfolio and
-// Templates style). `external` opens in a new tab and says so.
+// Templates style). `external` opens in a new tab and says so. On phones a
+// label too long for the screen wraps instead of widening the page.
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5EE30]";
 
 const base =
-  "inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 text-center text-sm font-bold uppercase tracking-[0.16em] transition-colors";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center text-sm font-bold uppercase tracking-[0.16em] transition-colors sm:whitespace-nowrap";
 
 const variants = {
   primary: `${base} bg-[#F5EE30] text-black hover:bg-white ${focusRing}`,

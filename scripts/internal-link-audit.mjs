@@ -12,6 +12,7 @@ const SERVICE_PATHS = [
   "/services/social-media-marketing",
   "/services/video-production-ad",
   "/services/influencer-marketing",
+  "/services/ai-seo",
   "/agency-os",
 ];
 
@@ -22,6 +23,7 @@ const TOPIC_KEYWORDS = new Map([
   ["/services/social-media-marketing", ["social media", "instagram", "linkedin", "reels", "carousel"]],
   ["/services/video-production-ad", ["video", "ad film", "production", "creative"]],
   ["/services/influencer-marketing", ["influencer", "creator", "campaign"]],
+  ["/services/ai-seo", ["ai seo", "generative engine", "ai search", "ai overview", "llm"]],
   ["/agency-os", ["agency management", "operations", "project management", "finance"]],
 ]);
 

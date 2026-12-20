@@ -38,6 +38,11 @@ const marketingOfferCatalog = [
         serviceType: "Search Engine Optimization",
     },
     {
+        name: "AI SEO and GEO",
+        url: "/services/ai-seo",
+        serviceType: "AI Search Optimization (GEO)",
+    },
+    {
         name: "PPC Advertising",
         url: "/services/ppc",
         serviceType: "Paid Search and Paid Media Advertising",
@@ -249,6 +254,7 @@ export function getMarketingOrganizationJsonLd() {
         knowsAbout: [
             "Digital marketing strategy",
             "Search engine optimization",
+            "Generative engine optimization (GEO)",
             "Paid media advertising",
             "Social media marketing",
             "Website development",
@@ -258,6 +264,7 @@ export function getMarketingOrganizationJsonLd() {
         ],
         serviceType: [
             "Search Engine Optimization",
+            "AI Search Optimization",
             "PPC Advertising",
             "Social Media Marketing",
             "Web Development",

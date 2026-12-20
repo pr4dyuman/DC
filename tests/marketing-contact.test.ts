@@ -10,7 +10,7 @@ import {
   getMarketingContactService,
   getMarketingWhatsAppHref,
 } from "../lib/marketing-contact";
-import { getMarketingServicePage } from "../lib/marketing-service-pages";
+import { getMarketingServicePage, getServicePageContactService } from "../lib/marketing-service-pages";
 
 const SERVICES_DIR = path.join(process.cwd(), "app", "(marketing)", "services");
 
@@ -67,7 +67,10 @@ test("service pages send visitors to the contact form, not the Agency OS trial",
 
   // ...whose buttons open the contact form for that service.
   const layout = readFileSync(path.join(process.cwd(), "components", "marketing", "services", "ServicePage.jsx"), "utf8");
-  assert.ok(layout.includes("getMarketingContactHref({ service: service.slug })"), "the layout's buttons name the service");
+  assert.ok(layout.includes("getServicePageContactService(service)"), "the layout's buttons name the service");
+  for (const service of MARKETING_CONTACT_SERVICES) {
+    assert.equal(getServicePageContactService(getMarketingServicePage(service.slug)), service.slug);
+  }
 
   const contentDir = path.join(process.cwd(), "lib", "marketing-service-pages");
   for (const file of [layout, ...readdirSync(contentDir).map((name) => readFileSync(path.join(contentDir, name), "utf8"))]) {

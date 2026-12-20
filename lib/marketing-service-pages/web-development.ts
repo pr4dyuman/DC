@@ -90,6 +90,19 @@ const page: ServicePageData = {
                 "CDN Integration & Setup",
                 "Database Query Optimization"
             ]
+        },
+        {
+            title: "Ecommerce, Shopify & WordPress",
+            heading: ["Ecommerce, Shopify", "& WordPress"],
+            image: "/ppc1.svg",
+            text: "Online stores and easy-to-edit websites on the platform that suits your team.",
+            items: [
+                "Shopify and WooCommerce stores with secure checkout",
+                "WordPress websites you can update yourself",
+                "Product, category and collection pages built for search",
+                "Payment, shipping and WhatsApp integrations",
+                "Platform moves with redirects that protect your rankings"
+            ]
         }
     ],
     process: [
@@ -169,14 +182,24 @@ const page: ServicePageData = {
             description: "Send qualified traffic to high-converting landing pages."
         },
         {
-            title: "Social Media Marketing",
-            href: "/services/social-media-marketing",
-            description: "Support launch campaigns with consistent social visibility."
-        },
-        {
             title: "Website Templates",
             href: "/templates",
             description: "Smaller budget? Start from a ready-made website and let us customise it."
+        },
+        {
+            title: "Jewellery Websites",
+            href: "/industries/jewellery",
+            description: "Online stores and catalogues for jewellers, showrooms and exporters."
+        },
+        {
+            title: "Clinic & Hospital Websites",
+            href: "/industries/healthcare",
+            description: "Websites with doctor pages and appointment requests."
+        },
+        {
+            title: "Hotel Websites",
+            href: "/industries/hotels",
+            description: "Direct-booking websites for hotels, heritage stays and homestays."
         }
     ],
     relatedArticles: [

@@ -89,6 +89,18 @@ const page: ServicePageData = {
                 "Competitor Backlink Analysis",
                 "Domain Authority Improvement"
             ]
+        },
+        {
+            title: "AI search optimization",
+            heading: ["AI Search", "Optimization"],
+            image: "/ai-blogger.svg",
+            text: "Help ChatGPT, Gemini and Google's AI Overviews find, trust and mention your business.",
+            items: [
+                "Checks of what AI assistants say about your business",
+                "Answer-ready pages and question-and-answer sections",
+                "Structured data that describes your business clearly",
+                "The same business details on every listing AI tools read"
+            ]
         }
     ],
     process: [
@@ -151,11 +163,20 @@ const page: ServicePageData = {
             answer: "Yes. Local SEO includes setting up and optimising your Google Business Profile, targeting local and “near me” searches, building local citations with a consistent name, address and phone number, and writing content that answers what nearby customers search for."
         },
         {
+            question: "Do you optimise for ChatGPT and Google's AI Overviews?",
+            answer: "Yes. Every SEO plan covers what AI tools rely on: clear pages, structured data and consistent business details. For businesses that want more, our AI SEO service tests what assistants such as ChatGPT, Gemini and Perplexity say about you and builds the content and mentions that get you cited."
+        },
+        {
             question: "How will I know what you are working on?",
             answer: "Every client gets a login to Agency OS, our project portal, to follow each task and find files and invoices whenever they like. You also get monthly reports on rankings, traffic and enquiries."
         }
     ],
     relatedLinks: [
+        {
+            title: "AI SEO & GEO",
+            href: "/services/ai-seo",
+            description: "Get your business named in ChatGPT, Gemini and Google's AI Overviews."
+        },
         {
             title: "Web Development",
             href: "/services/web-development",
