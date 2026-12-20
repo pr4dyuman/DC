@@ -10,6 +10,7 @@ import {
 import { normalizeMarketingCanonicalUrl } from "@/lib/marketing-blog-utils";
 import { hasCaseStudyPage } from "@/lib/marketing-portfolio";
 import { loadCaseStudies } from "@/lib/marketing-portfolio-store";
+import { MARKETING_AI_SEO_PAGE, MARKETING_INDUSTRIES_PARENT, MARKETING_INDUSTRY_PAGES } from "@/lib/marketing-landing-pages";
 import { MARKETING_PRODUCTS } from "@/lib/marketing-products";
 import { getMarketingTemplates } from "@/lib/marketing-templates";
 
@@ -58,6 +59,20 @@ const CORE_PAGES = [
     },
 ];
 
+// Websites and marketing planned for one industry (lib/marketing-landing-pages).
+const INDUSTRY_PAGES = [
+    {
+        title: "Industries",
+        path: MARKETING_INDUSTRIES_PARENT.path,
+        description: "Index of the industries Digital Corvids plans websites and marketing for.",
+    },
+    ...MARKETING_INDUSTRY_PAGES.map((page) => ({
+        title: page.seo.name,
+        path: page.path,
+        description: page.seo.description,
+    })),
+];
+
 // Products are things Digital Corvids makes, separate from its marketing services.
 const PRODUCT_PAGES = [
     {
@@ -82,6 +97,12 @@ const SERVICE_PAGES = [
         title: "SEO Services",
         path: "/services/seo",
         description: "Technical SEO, keyword strategy, content optimization, local SEO, and reporting.",
+    },
+    {
+        title: "AI SEO and GEO",
+        path: MARKETING_AI_SEO_PAGE.path,
+        description:
+            "AI visibility audits, answer-ready content, structured data and citations so ChatGPT, Gemini, Perplexity and Google AI Overviews mention a business.",
     },
     {
         title: "Web Development",
@@ -230,13 +251,16 @@ export async function buildMarketingLlmsText({ full = false } = {}) {
         `- Sitemap: ${toSiteUrl("/sitemap.xml")}`,
         `- Robots: ${toSiteUrl("/robots.txt")}`,
         `- Contact email: flytheraven@digitalcorvids.com`,
-        `- Location: Jaipur, Rajasthan, India`,
+        `- Location: Malviya Nagar, Jaipur, Rajasthan, India`,
         "",
         "## Core Pages",
         ...CORE_PAGES.map(linkLine),
         "",
         "## Services",
         ...SERVICE_PAGES.map(linkLine),
+        "",
+        "## Industries",
+        ...INDUSTRY_PAGES.map(linkLine),
         "",
         "## Products",
         ...PRODUCT_PAGES.map(linkLine),
@@ -261,6 +285,8 @@ export async function buildMarketingLlmsText({ full = false } = {}) {
             "## Best Pages By Intent",
             "- For agency background and trust signals: use About Digital Corvids.",
             "- For service discovery: use Services and the individual service pages.",
+            "- For visibility in AI assistants and Google AI Overviews: use AI SEO and GEO.",
+            "- For websites and marketing planned for jewellers, clinics or hotels: use Industries and its pages.",
             "- For project inquiries: use Contact.",
             "- For ready-made website templates to buy or have customised: use Website Templates.",
             "- For AI-assisted SEO planning and content publishing tools: use zSEO.ai (https://zseo.ai).",

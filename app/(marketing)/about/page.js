@@ -47,8 +47,9 @@ export default function AboutPage() {
         title="About Us"
         intro={
           <p className="m-0">
-            A digital marketing agency in Jaipur. We combine creative strategy, technical SEO, performance marketing,
-            social content, websites and video production to help brands turn attention into measurable business growth.
+            A digital marketing agency in Malviya Nagar, Jaipur. We combine creative strategy, technical SEO, performance
+            marketing, social content, websites and video production to help brands turn attention into measurable
+            business growth.
           </p>
         }
         actions={

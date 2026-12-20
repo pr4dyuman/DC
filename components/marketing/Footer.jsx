@@ -1,18 +1,23 @@
 import { Instagram, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { MARKETING_AI_SEO_PAGE, MARKETING_INDUSTRY_PAGES } from "@/lib/marketing-landing-pages";
 import NewsletterForm from "./NewsletterForm";
 import CookieSettingsButton from "./CookieSettingsButton";
 
-// Every page links to the six services and the company pages from here.
+// Every page links to the services, the industry pages and the company pages
+// from here.
 const footerServices = [
   { label: "SEO Services", href: "/services/seo" },
+  { label: MARKETING_AI_SEO_PAGE.navLabel, href: MARKETING_AI_SEO_PAGE.path },
   { label: "Google Ads & PPC", href: "/services/ppc" },
   { label: "Social Media Marketing", href: "/services/social-media-marketing" },
   { label: "Website Development", href: "/services/web-development" },
   { label: "Video Production", href: "/services/video-production-ad" },
   { label: "Influencer Marketing", href: "/services/influencer-marketing" },
 ];
+
+const footerIndustries = MARKETING_INDUSTRY_PAGES.map((page) => ({ label: page.navLabel, href: page.path }));
 
 const footerCompany = [
   { label: "About Us", href: "/about" },
@@ -83,17 +88,35 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
-            <div>
-              <p className="m-0 mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">Company</p>
-              <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                {footerCompany.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} prefetch={false} className={footerLinkClass}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            <div className="flex flex-col gap-8">
+              <div>
+                <p className="m-0 mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">Company</p>
+                <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                  {footerCompany.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} prefetch={false} className={footerLinkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="m-0 mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">
+                  <Link href="/industries" prefetch={false} className="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]">
+                    Industries
+                  </Link>
+                </p>
+                <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                  {footerIndustries.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} prefetch={false} className={footerLinkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </nav>
 

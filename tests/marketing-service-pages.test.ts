@@ -33,6 +33,8 @@ test("every service page has complete content", () => {
     assert.ok(page.faqs.length >= 4, `${label} keeps its FAQs`);
     assert.ok(page.expectations.length >= 4, `${label} keeps its promises`);
     assert.ok(page.seo.name && page.seo.description && page.seo.serviceType, `${label} keeps its search data`);
+    // Short enough to read as one button; on narrow phones it wraps onto two lines.
+    assert.ok(page.ctaLabel.length <= 28, `${label} button label is short (${page.ctaLabel.length})`);
     assert.ok(page.closing.accent.endsWith("?") && page.closing.title && page.closing.text, `${label} has a closing call to action`);
     for (const link of [...page.relatedLinks, ...page.relatedArticles]) {
       assert.match(link.href, /^(\/|https:\/\/)/, `${label}: ${link.title} has a real link`);

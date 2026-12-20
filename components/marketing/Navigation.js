@@ -1,19 +1,23 @@
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
+import { MARKETING_AI_SEO_PAGE, MARKETING_INDUSTRIES_PARENT } from "@/lib/marketing-landing-pages";
 import { MARKETING_PRODUCTS, MARKETING_PRODUCT_PATH_PREFIXES } from "@/lib/marketing-products";
 import MobileNavigation from "./MobileNavigation";
 import NavigationEnhancer from "./NavigationEnhancer";
 
 // Services are the marketing work we do for clients. Agency OS, the website
-// templates and zSEO.ai are products and live under "Products".
+// templates and zSEO.ai are products and live under "Products". AI SEO and
+// the industry pages (lib/marketing-landing-pages) are listed here too.
 const servicesList = [
   { name: "Web Development", href: "/services/web-development" },
   { name: "SEO", href: "/services/seo" },
+  { name: MARKETING_AI_SEO_PAGE.navLabel, href: MARKETING_AI_SEO_PAGE.path },
   { name: "Social Media Marketing", href: "/services/social-media-marketing" },
   { name: "Video Production", href: "/services/video-production-ad" },
   { name: "PPC", href: "/services/ppc" },
   { name: "Influencer Marketing", href: "/services/influencer-marketing" },
+  { name: MARKETING_INDUSTRIES_PARENT.name, href: MARKETING_INDUSTRIES_PARENT.path },
 ];
 
 const productsList = MARKETING_PRODUCTS.map(({ id, name, href, external, summary }) => ({

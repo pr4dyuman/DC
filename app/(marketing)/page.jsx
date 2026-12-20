@@ -12,6 +12,7 @@ import ProductCards from "@/components/marketing/ProductCards";
 import RecentWork from "@/components/marketing/RecentWork";
 import ServicesTicker from "@/components/marketing/ServicesTicker";
 import ServiceShowcase from "@/components/marketing/services/ServiceShowcase";
+import { SpecialistLinkRow } from "@/components/marketing/services/SpecialistLinks";
 import ButtonLink from "@/components/marketing/ui/ButtonLink";
 import CtaBand from "@/components/marketing/ui/CtaBand";
 import FaqList, { getFaqJsonLd } from "@/components/marketing/ui/FaqList";
@@ -159,6 +160,7 @@ const HeroSection = async () => {
           </div>
         </div>
         <ServiceShowcase />
+        <SpecialistLinkRow />
       </section>
 
       <ServicesTicker />

@@ -77,3 +77,14 @@ export function getMarketingServicePage(slug: string) {
     }
     return page;
 }
+
+/**
+ * The contact form service a page's buttons open: a service page's own slug,
+ * or, for a specialist page in lib/marketing-landing-pages, the service it
+ * names (null for a general enquiry).
+ */
+export function getServicePageContactService(
+    page: Pick<ServicePageData, "slug"> | { slug: string; contactService: MarketingContactServiceSlug | null },
+): MarketingContactServiceSlug | null {
+    return "contactService" in page ? page.contactService : page.slug;
+}

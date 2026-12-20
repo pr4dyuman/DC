@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import HowWeWork from "@/components/marketing/HowWeWork";
 import ServiceRows from "@/components/marketing/services/ServiceRows";
+import SpecialistLinks from "@/components/marketing/services/SpecialistLinks";
 import ButtonLink from "@/components/marketing/ui/ButtonLink";
 import CtaBand from "@/components/marketing/ui/CtaBand";
 import PageHero from "@/components/marketing/ui/PageHero";
@@ -65,6 +66,14 @@ export default function Services() {
           </Link>
           .
         </p>
+      </PageSection>
+
+      <PageSection labelledBy="services-specialist">
+        <SectionIntro id="services-specialist" eyebrow="More Ways We Help" title="AI Search" accent="& Your Industry">
+          Get your business named in AI answers, or see how we plan websites and marketing for jewellers, clinics and
+          hotels.
+        </SectionIntro>
+        <SpecialistLinks />
       </PageSection>
 
       <HowWeWork />

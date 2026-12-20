@@ -9,6 +9,7 @@ import FaqList, { getFaqJsonLd } from "@/components/marketing/ui/FaqList";
 import PageHero from "@/components/marketing/ui/PageHero";
 import { Eyebrow, PageSection, SectionIntro, TwoToneTitle } from "@/components/marketing/ui/PageSection";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
+import { getServicePageContactService } from "@/lib/marketing-service-pages";
 import {
   getMarketingBreadcrumbJsonLd,
   getMarketingServiceJsonLd,
@@ -67,7 +68,9 @@ function LinkList({ items }) {
   );
 }
 
-function getStructuredData(service) {
+const SERVICES_PARENT = { name: "Services", path: "/services" };
+
+function getStructuredData(service, parent) {
   return [
     getMarketingServiceJsonLd({
       name: service.seo.name,
@@ -77,7 +80,7 @@ function getStructuredData(service) {
     }),
     getMarketingBreadcrumbJsonLd([
       { name: "Home", path: "/" },
-      { name: "Services", path: "/services" },
+      parent,
       { name: service.seo.breadcrumbName, path: service.path },
     ]),
     getFaqJsonLd(service.faqs),
@@ -85,21 +88,26 @@ function getStructuredData(service) {
 }
 
 // The layout every service page (/services/<slug>) shares. Content comes from
-// lib/marketing-service-pages.
+// lib/marketing-service-pages. The specialist pages in
+// lib/marketing-landing-pages (AI SEO and the industry pages) use it too:
+// they name the contact form service their enquiries start on
+// (`contactService`) and the page they sit under (`parent`).
 export default function ServicePage({ service }) {
-  const contactHref = getMarketingContactHref({ service: service.slug });
+  const contactService = getServicePageContactService(service);
+  const contactHref = getMarketingContactHref(contactService ? { service: contactService } : {});
+  const parent = service.parent ?? SERVICES_PARENT;
 
   return (
     <main className="bg-black text-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeMarketingJsonLd(getStructuredData(service)) }}
+        dangerouslySetInnerHTML={{ __html: serializeMarketingJsonLd(getStructuredData(service, parent)) }}
       />
 
       <PageHero
         breadcrumbs={[
           { name: "Home", href: "/" },
-          { name: "Services", href: "/services" },
+          { name: parent.name, href: parent.path },
           { name: service.seo.breadcrumbName },
         ]}
         eyebrow={service.eyebrow}
@@ -194,7 +202,7 @@ export default function ServicePage({ service }) {
       <div id="results" className="scroll-mt-6 bg-black px-[var(--site-gutter)] pt-14 sm:pt-16 lg:pt-20">
         <div className="mx-auto max-w-[var(--site-content)]">
           <ServiceCaseStudies
-            contactService={service.slug}
+            contactService={contactService ?? undefined}
             services={service.caseStudies.services}
             title={service.caseStudies.title}
             linkLabel={service.caseStudies.linkLabel}
