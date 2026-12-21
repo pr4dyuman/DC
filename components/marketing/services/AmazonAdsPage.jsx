@@ -23,6 +23,7 @@ import { loadServiceCaseStudies } from "@/lib/marketing-portfolio-store";
 import { AMAZON_ADS_DETAILS } from "@/lib/marketing-service-pages/amazon-ads";
 import { serializeMarketingJsonLd } from "@/lib/marketing-seo";
 import { MARKETING_STATS, formatMarketingStat } from "@/lib/marketing-stats";
+import { ACOS_CALCULATOR } from "@/lib/marketing-tools";
 
 // /services/amazon-ads: our strongest service, with its own design rather
 // than the shared ServicePage layout. Content: lib/marketing-service-pages/
@@ -355,6 +356,14 @@ export default function AmazonAdsPage({ service }) {
             ))}
           </dl>
           <WeeklyReportExample report={details.exampleReport} weeks={details.exampleWeeks} />
+        </div>
+        <div className="mt-8 flex flex-col gap-4 border border-[#F5EE30]/40 bg-[#F5EE30]/[0.06] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <p className="m-0 text-base leading-7 text-white">
+            <span className="font-bold text-[#F5EE30]">Free tool:</span> work out your break-even and target ACoS.
+          </p>
+          <ButtonLink href={ACOS_CALCULATOR.path} variant="secondary" arrow>
+            Open the ACoS calculator
+          </ButtonLink>
         </div>
       </PageSection>
 
