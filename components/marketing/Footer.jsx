@@ -42,6 +42,13 @@ const footerCompany = [
   { label: "Contact Us", href: "/contact" },
 ];
 
+const footerColumns = [
+  { title: "Services", links: footerServices },
+  { title: "Industries", href: "/industries", links: footerIndustries },
+  { title: "Company", links: footerCompany },
+  { title: "Free tools", links: footerTools },
+];
+
 const footerLinkClass =
   "font-bold uppercase tracking-widest text-white transition-colors hover:text-gray-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]";
 
@@ -53,8 +60,8 @@ export default function Footer() {
     <footer className="relative bg-black text-white w-full border-t-[5px] border-white/30 ">
       {/* Decorative Wing Image */}
       <div className="absolute pointer-events-none z-0 
-        -bottom-20 right-0 w-full h-[120%] opacity-15
-        lg:-top-32 lg:bottom-auto lg:right-0 lg:w-[45%] lg:h-[140%] lg:opacity-20">
+        bottom-0 right-0 w-full h-full opacity-15
+        lg:-top-32 lg:right-0 lg:w-[45%] lg:h-auto lg:opacity-20">
         <Image
           src="/footer.svg"
           alt="Digital Corvids brand wing illustration"
@@ -92,62 +99,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Center: the services and the company pages */}
-          <nav aria-label="Footer" className="mt-4 grid grid-cols-2 gap-x-12 gap-y-8 font-glacial text-sm sm:gap-x-16 lg:mt-12">
-            <div>
-              <p className="m-0 mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">Services</p>
-              <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                {footerServices.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} prefetch={false} className={footerLinkClass}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="flex flex-col gap-8">
-              <div>
-                <p className="m-0 mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">Company</p>
-                <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                  {footerCompany.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} prefetch={false} className={footerLinkClass}>
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="m-0 mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">
-                  <Link href="/industries" prefetch={false} className="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]">
-                    Industries
-                  </Link>
-                </p>
-                <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                  {footerIndustries.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} prefetch={false} className={footerLinkClass}>
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <p className="m-0 mb-4 mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">Free tools</p>
-                <ul className="m-0 flex list-none flex-col gap-3 p-0">
-                  {footerTools.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} prefetch={false} className={footerLinkClass}>
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </nav>
-
           {/* Right: Newsletter & Contact */}
           <div className="flex flex-col w-full max-w-sm mt-4 lg:mt-12">
             {/* Email Input Form */}
@@ -176,6 +127,32 @@ export default function Footer() {
             </address>
           </div>
         </div>
+
+        {/* The services, industry, company and tool pages */}
+        <nav aria-label="Footer" className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-white/15 pt-10 font-glacial text-sm lg:grid-cols-4">
+          {footerColumns.map((column) => (
+            <div key={column.title}>
+              <p className="m-0 mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">
+                {column.href ? (
+                  <Link href={column.href} prefetch={false} className="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]">
+                    {column.title}
+                  </Link>
+                ) : (
+                  column.title
+                )}
+              </p>
+              <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} prefetch={false} className={footerLinkClass}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 font-glacial text-sm text-gray-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Digital Corvids. All rights reserved.</p>

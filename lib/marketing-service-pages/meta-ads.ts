@@ -1,21 +1,27 @@
 import type { ServicePageData } from "./index";
 
 // Content for /services/meta-ads: Facebook and Instagram ads. See ./index.ts
-// for how the page uses it.
+// for how the page uses it. Targets "meta ads agency in jaipur", with the
+// Facebook, Instagram and Bangalore wordings. The page shows `story`; the
+// other fields feed cards, llms.txt and other code, so keep them in step.
+// Platform points are from Meta's own pages, checked in December 2026: Threads
+// placement, Reels safe zone, Pixel with Conversions API and the March 2026
+// change to click-through attribution. The cash-on-delivery point is from a
+// vendor guide (customerlabs.com).
 const page: ServicePageData = {
     slug: "meta-ads",
     path: "/services/meta-ads",
-    title: "Meta Ads in Jaipur & Bengaluru",
-    titleParts: ["Meta Ads", "in Jaipur & Bengaluru"],
+    title: "Meta Ads Agency in Jaipur & Bengaluru",
+    titleParts: ["Meta Ads Agency", "in Jaipur & Bengaluru"],
     cardTitle: ["Meta", "Ads"],
     titleSize: "md",
     eyebrow: "Facebook and Instagram ads",
-    summary: "Facebook and Instagram ads that find new buyers, bring back people who visited, and turn Reels into sales and enquiries. We plan the audiences, make the creatives, run the tests every week and report on sales, leads and return on ad spend.",
-    cardText: "Facebook and Instagram ads built on Reels, retargeting and lead forms, tested every week and measured on sales and leads.",
+    summary: "We're a Meta ads agency in Jaipur and Bengaluru. We make your Facebook and Instagram ads, run them and report what an order or a lead cost you.",
+    cardText: "Facebook and Instagram ads. We make the Reels, run them and report what each order or lead cost.",
     highlights: [
         "Facebook and Instagram ads",
-        "Reels, carousels and static creatives",
-        "Meta Pixel and Conversions API checked",
+        "Reels, carousels and photo ads",
+        "Pixel and Conversions API tested",
         "No lock-ins"
     ],
     image: {
@@ -23,98 +29,153 @@ const page: ServicePageData = {
         alt: "Meta ads illustration"
     },
     ctaLabel: "Get a free Meta ads plan",
-    resultsLabel: "See ad campaigns",
+    resultsLabel: "See a sample ad test",
+    story: {
+        kicker: "Facebook and Instagram ads",
+        lede: "We make the Reels and run them. Every week you see what you spent and what each order or lead cost.",
+        visual: {
+            type: "hooks",
+            title: "One sofa Reel, three opening lines, ₹3,000 each",
+            hooks: [
+                { hook: "Sofas from ₹18,999", result: "₹250 a chat" },
+                { hook: "Old sofa sagging?", result: "₹150 a chat", winner: true },
+                { hook: "Free delivery this week", result: "₹200 a chat" }
+            ]
+        },
+        numbers: [
+            { value: "₹100L+", label: "in ad spend managed" },
+            { value: "100+", label: "clients" },
+            { value: "5+", label: "years" }
+        ],
+        blocks: [
+            {
+                type: "table",
+                title: "Five ad formats, and what we watch",
+                intro: "Ads now show on the Threads feed too unless you switch it off. We check what it brings before leaving it on.",
+                columns: ["Ad", "Good for", "What we watch"],
+                rows: [
+                    ["Reels", "Showing the product in use to new people", "Views past three seconds, cost per order"],
+                    ["Carousel or catalogue", "Jewellery, kurta or furniture ranges", "Which products get tapped"],
+                    ["Click-to-WhatsApp", "Buyers who ask price and size first", "Chats, and how many are real buyers"],
+                    ["Instant lead form", "Quotes, bookings, showroom visits", "Cost per lead, and how many pick up the phone"],
+                    ["Retargeting", "People who watched, visited or added to cart", "Sales. People who just bought don't see it"]
+                ]
+            },
+            {
+                type: "problems",
+                title: "Where Meta ad money leaks",
+                tone: "yellow",
+                items: [
+                    {
+                        problem: "Returned COD parcels still count as sales",
+                        fix: "If your Pixel reports the sale at checkout, Meta counts it even when the parcel comes back, and has no standard event to cancel it. We compare D2C sales with delivered orders."
+                    },
+                    {
+                        problem: "One order counted twice",
+                        fix: "The Pixel and the Conversions API send the same event with a shared ID, so Meta can count it once."
+                    },
+                    {
+                        problem: "Form leads who never pick up",
+                        fix: "We add a question to the form, then check with your team which leads were real."
+                    }
+                ]
+            },
+            {
+                type: "price",
+                title: "What it costs",
+                text: "That's where our fee starts. Ad money is separate: Meta bills your own account in rupees, and GST and TDS apply. A video shoot is quoted on its own."
+            },
+            { type: "faq", title: "Before you spend" },
+            { type: "links", title: "Related" }
+        ]
+    },
     audience: [
         {
             title: "D2C and online stores",
-            text: "Catalogue, Reels and retargeting campaigns that bring buyers back to the products they looked at."
+            text: "Catalogue and retargeting ads that bring people back to what they looked at."
         },
         {
-            title: "Local businesses",
-            text: "Lead forms, WhatsApp and call campaigns that reach people near your shop, clinic or showroom."
+            title: "Shops and showrooms",
+            text: "WhatsApp chats, calls and lead forms from people near you."
         },
         {
-            title: "Launches and offers",
-            text: "Short campaigns that get a new product, collection or sale in front of the right people fast."
+            title: "Launches and sales",
+            text: "A short campaign built around a new product or a Diwali sale."
         }
     ],
     deliverables: [
         {
-            title: "Audiences and funnel",
-            heading: ["Audiences", "& Funnel Plan"],
+            title: "Audiences and budget",
+            heading: ["Audiences", "& Budget"],
             image: "/ppc2.svg",
-            text: "Who sees which ad, from first view to purchase, with a budget for each stage.",
+            text: "Who sees which ad, and how much money goes to each group.",
             items: [
-                "New-buyer audiences built from interests and lookalikes",
-                "Retargeting for site visitors, video viewers and past buyers",
-                "Budget split across reach, consideration and sales",
-                "Exclusions so buyers do not keep seeing the same ad",
-                "Offers and messages planned for each stage"
+                "New people picked by interest and lookalikes",
+                "Retargeting for visitors, viewers and past buyers",
+                "Money split between new people and people who know you",
+                "Recent buyers left out"
             ]
         },
         {
             title: "Creatives",
-            heading: ["Creatives", "That Stop The Scroll"],
+            heading: ["Ads", "We Make"],
             image: "/smm2.svg",
-            text: "Reels, carousels and static ads made for the feed, Stories and Reels placements.",
+            text: "Reels, carousels and photo ads.",
             items: [
-                "Hooks written for the first three seconds",
-                "Reels and short videos edited for each placement",
+                "Opening lines written for the first three seconds",
+                "Reels edited for the full vertical screen",
                 "Carousels and catalogue ads for product ranges",
-                "Variations of headlines, offers and visuals to test",
-                "Creative refreshed before results start to fade"
+                "New ads every month"
             ]
         },
         {
             title: "Lead and sales campaigns",
-            heading: ["Leads", "& Sales Campaigns"],
+            heading: ["Leads", "& Sales"],
             image: "/smm5.svg",
-            text: "Campaigns set to the result you want, not just likes and reach.",
+            text: "The campaign is set for orders, calls or WhatsApp messages, whichever you need.",
             items: [
-                "Sales campaigns with catalogue and Advantage+ options",
-                "Instant lead forms with qualifying questions",
-                "Click-to-WhatsApp and call campaigns",
-                "Offer and landing page recommendations",
-                "Lead quality checked with your sales team"
+                "Sales campaigns using your catalogue",
+                "Instant forms with a qualifying question",
+                "Click-to-WhatsApp and call ads",
+                "Lead quality checked with your team"
             ]
         },
         {
             title: "Tracking and reporting",
-            heading: ["Tracking", "& Honest Reports"],
+            heading: ["Tracking", "& Weekly Report"],
             image: "/ppc6.svg",
-            text: "Meta Pixel and Conversions API checked, so the numbers you see are real.",
+            text: "We test the Pixel before spending, so orders and leads get counted.",
             items: [
                 "Meta Pixel and Conversions API set up or checked",
-                "Purchase and lead events tested before spend scales",
-                "Weekly reports on sales, cost per lead and ROAS",
-                "Creative-by-creative results, so winners get the budget",
-                "Monthly plan for the next round of tests"
+                "Order and lead events tested before spending more",
+                "Weekly report: money spent, results, cost of each",
+                "What we test next month"
             ]
         }
     ],
     process: [
         {
-            title: "Audit",
-            description: "Review your ad account, pixel, past campaigns, creatives and competitors, and agree the target cost per sale or lead."
+            title: "Check",
+            description: "We go through your ad account, Pixel and past ads, and agree what a sale or lead can cost."
         },
         {
-            title: "Plan",
-            description: "Set audiences, offers, budgets and the first creatives to test across Facebook and Instagram."
+            title: "Make",
+            description: "Reels, carousels and opening lines from your photos or a new shoot."
         },
         {
-            title: "Launch",
-            description: "Go live with clear tests, check tracking on day one and watch early results closely."
+            title: "Test",
+            description: "Each new ad gets a small, equal budget so they can be compared."
         },
         {
-            title: "Scale",
-            description: "Every week, cut what does not sell, refresh creatives and move budget to the ads that work."
+            title: "Grow",
+            description: "Every week the ads that cost least per sale get more money."
         }
     ],
     expectations: [
-        "Pixel and Conversions API are checked before budget is scaled.",
-        "Reports focus on sales, leads, cost per result and ROAS, not likes.",
-        "New creatives are tested every month so results do not fade.",
-        "Ads stay in your own ad account, so you keep the history."
+        "Reels, carousels and photo ads made by us.",
+        "Pixel and Conversions API tested before the budget goes up.",
+        "Budgets checked every week, new ads every month.",
+        "Your ad account stays in your name, with no lock-in."
     ],
     pricing: {
         from: "₹49,999 a month"
@@ -128,50 +189,56 @@ const page: ServicePageData = {
     },
     faqs: [
         {
-            question: "What are Meta ads?",
-            answer: "Ads on Facebook, Instagram, Messenger and Meta's partner apps, bought through Meta Ads Manager. They can show in feeds, Stories and Reels, and can be set to bring sales, leads, messages or calls."
+            question: "How much do Facebook and Instagram ads cost in Jaipur or Bengaluru?",
+            answer: "You set the ad budget. Our fee is separate and starts at ₹49,999 a month. What one order or lead will cost depends on your product and buyers, so we test small first."
         },
         {
-            question: "Facebook or Instagram: which works better?",
-            answer: "It depends on who buys from you. Most campaigns run on both and let Meta show each ad where it performs best; we check the results by placement and move budget accordingly."
+            question: "What is the minimum budget for Meta ads?",
+            answer: "Work it out from what a lead or sale is worth to you. If one lead costs you ₹200, then ₹200 a day buys about one lead, which is too little to learn from. We suggest a starting figure in your free plan."
         },
         {
-            question: "How much should I spend on Meta ads?",
-            answer: "Enough for Meta to learn which people buy: usually a daily budget several times your target cost per sale or lead. We suggest a starting budget in your free plan, and your ad spend is paid straight to Meta, separate from our fee."
+            question: "Can we get leads without a website?",
+            answer: "Yes. An instant form opens inside Facebook or Instagram with the person's details already filled in, or a click-to-WhatsApp ad starts a chat with you."
         },
         {
-            question: "How much does Meta ads management cost?",
-            answer: "Plans start from ₹49,999 a month. The final price depends on your goals, how many campaigns and creatives you need, and your ad budget. You see the full plan and price before anything goes live."
+            question: "Why don't Meta's numbers match our sales?",
+            answer: "Meta counts its own way. Since March 2026, its click-through figure for website and in-store sales counts link clicks only, and other actions show as engage-through. We check both against your real orders."
         },
         {
-            question: "Do you make the ad creatives?",
-            answer: "Yes. We write the hooks and copy and produce Reels, carousels and static ads, or work with the photos and videos you already have."
-        },
-        {
-            question: "Can Meta ads bring leads on WhatsApp?",
-            answer: "Yes. Click-to-WhatsApp campaigns open a chat with your business, and instant lead forms collect details without leaving Facebook or Instagram."
+            question: "Do you make the Reels and ad creatives?",
+            answer: "Yes. We work from your photos, or quote a shoot separately. On Reels we keep text out of roughly the top 14% and bottom 35%, as Meta advises."
         }
     ],
     relatedLinks: [
         {
             title: "Performance Marketing",
             href: "/services/performance-marketing",
-            description: "One plan and budget across Amazon, Meta and Google ads."
+            description: "Google, Meta and Amazon ads on one budget."
         },
         {
             title: "Amazon Ads",
             href: "/services/amazon-ads",
-            description: "Sponsored Products, Brands and Display campaigns that push products up Amazon's rankings."
+            description: "Ads inside Amazon search and product pages."
         },
         {
             title: "Social Media Marketing",
             href: "/services/social-media-marketing",
-            description: "Organic content that keeps the audience your ads bring in."
+            description: "Posts, so people who saw your ad find a live page."
         },
         {
             title: "Influencer Marketing",
             href: "/services/influencer-marketing",
-            description: "Creator content you can run as ads once it proves itself."
+            description: "Creator videos you can also run as ads."
+        },
+        {
+            title: "Our Jaipur office",
+            href: "/locations/jaipur",
+            description: "C Scheme, near Ahinsa Circle."
+        },
+        {
+            title: "Our Bengaluru office",
+            href: "/locations/bengaluru",
+            description: "HSR Layout, 27th Main Road."
         }
     ],
     relatedArticles: [
@@ -182,26 +249,20 @@ const page: ServicePageData = {
             description: "Turn creator content into paid ads that keep working after the post."
         },
         {
-            title: "Building Data-Driven PPC Campaigns",
-            href: "/blog/building-data-driven-ppc-campaigns-the-modern-roi-framework",
-            category: "Campaign ROI",
-            description: "Build transparent, data-driven campaigns that pair clean data analysis with performance creative."
-        },
-        {
             title: "Conversion Funnel Mapping And Optimization",
             href: "/blog/conversion-funnel-mapping-and-optimization-to-stop-leaks",
             category: "Conversion Paths",
-            description: "Map your conversion funnel, find the leaks and fix the steps where buyers drop off."
+            description: "Find where buyers drop off and fix that step."
         }
     ],
     closing: {
-        title: "Ready to turn Reels",
-        accent: "into sales?",
-        text: "Tell us what you sell and who buys it. We will send a free Meta ads plan with audiences, creatives and a starting budget."
+        title: "One product,",
+        accent: "one price.",
+        text: "That's enough to start. We reply within 24 hours with a free plan: who should see it, what to shoot and what to spend.",
     },
     seo: {
         name: "Meta Ads Management (Facebook and Instagram Ads)",
-        description: "Facebook and Instagram ads managed by Digital Corvids in Jaipur and Bengaluru: audiences, Reels and carousel creatives, lead and sales campaigns, Pixel and Conversions API tracking, and weekly reports.",
+        description: "Meta ads agency in Jaipur and Bengaluru: Facebook and Instagram creatives, lead, sales and WhatsApp campaigns, Pixel and Conversions API tracking and weekly reports.",
         serviceType: "Social Media Advertising",
         breadcrumbName: "Meta Ads"
     }

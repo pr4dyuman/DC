@@ -12,7 +12,8 @@ import { SEARCH_DESCRIPTION_MAX, SEARCH_TITLE_MAX } from "../lib/marketing-searc
 // Jaipur and Bengaluru, never Jaipur alone.
 const ROOT = process.cwd();
 const read = (file: string) => readFileSync(path.join(ROOT, file), "utf8");
-const namesBothCities = (text: string) => /Jaipur/.test(text) && /Bengaluru/.test(text);
+// "Bangalore" counts too: many people still search with it.
+const namesBothCities = (text: string) => /Jaipur/.test(text) && /Bengaluru|Bangalore/.test(text);
 
 function readMetadata(file: string) {
     const source = read(file);

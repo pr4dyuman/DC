@@ -168,7 +168,7 @@ const HeroSection = async () => {
               Amazon ads with a <span className="whitespace-nowrap">#1 Best Seller</span> result
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-black/75 sm:text-lg">
-              {AMAZON_ADS_DETAILS.proof.text} Sponsored Products, Brands and Display campaigns, managed every week for sales
+              {AMAZON_ADS_DETAILS.proof.text} Sponsored Products, Sponsored Brands and display ads, checked every week for sales
               and ACoS.
             </p>
           </div>

@@ -26,7 +26,7 @@ const page: ServicePageData = {
     audience: [
         {
             title: "Local businesses",
-            text: "Clinics, shops, restaurants and service firms that want more calls and visits from people searching nearby."
+            text: "Shops, restaurants and service firms that want more calls and visits from people searching nearby."
         },
         {
             title: "Growing companies",

@@ -25,7 +25,7 @@ export const metadata = buildMarketingMetadata({
     "skincare brand marketing Bengaluru",
     "fashion brand marketing Jaipur",
     "jewellery website development Jaipur",
-    "digital marketing for doctors in Jaipur",
+    "clinic website design in Jaipur",
     "hotel SEO Jaipur",
     "industry digital marketing Jaipur",
     "industry digital marketing Bengaluru",

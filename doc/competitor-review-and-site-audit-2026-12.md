@@ -75,6 +75,9 @@ address (a city name, "blog", "industries").
   longer counts as the page's largest element. The video page title is now
   51 characters (item 7).
 - Three Amazon blog post drafts: doc/amazon-blog-drafts.md.
+- The newer pages rewritten around researched keywords, each with its own
+  layout and hero (doc/keyword-research-2026-12.md). Clinic pages now offer
+  only what the 2026 NMC rules allow, and the footer link columns are wider.
 
 ### Still to do
 

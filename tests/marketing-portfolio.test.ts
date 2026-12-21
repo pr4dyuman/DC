@@ -260,7 +260,7 @@ test("sample numbers agree from one panel to the next", () => {
     const completion = video?.kpis?.find((kpi) => kpi.label === "average view completion");
     assert.equal(`${averageWatchedPercent(retention.points)}%`, completion?.value);
 
-    const ads = getPortfolioCaseStudy("sample-ads-dental-clinic", { includeSamples: true });
+    const ads = getPortfolioCaseStudy("sample-ads-kitchen-studio", { includeSamples: true });
     const weekly = ads?.insights?.find((insight) => insight.type === "weekly-combo");
     assert.ok(weekly && weekly.type === "weekly-combo" && ads?.proof.type === "ads");
     const leads = ads.proof.comparisons.find((comparison) => comparison.label === "Leads per month");

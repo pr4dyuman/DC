@@ -194,7 +194,7 @@ const page: ServicePageData = {
         {
             title: "Clinic & Hospital Websites",
             href: "/industries/healthcare",
-            description: "Websites with doctor pages and appointment requests."
+            description: "Factual clinic websites within the 2026 NMC advertising rules."
         },
         {
             title: "Hotel Websites",

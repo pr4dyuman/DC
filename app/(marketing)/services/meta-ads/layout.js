@@ -1,18 +1,20 @@
 import { buildMarketingMetadata } from "@/lib/marketing-seo";
 
 export const metadata = buildMarketingMetadata({
-  title: "Meta Ads Agency in Jaipur & Bengaluru | Facebook Ads",
+  title: "Meta Ads Agency in Jaipur & Bangalore | Facebook Ads",
   description:
-    "Facebook and Instagram ads from Jaipur and Bengaluru: audiences, Reels and carousel creatives, lead and sales campaigns, Pixel tracking and weekly ROAS reports.",
+    "Meta ads agency in Jaipur and Bengaluru. We make your Facebook and Instagram ads, run them and show what each order or lead cost, every week.",
   path: "/services/meta-ads",
-  image: "/og-image?title=Meta%20Ads%20in%20Jaipur%20%26%20Bengaluru",
+  image: "/og-image?title=Meta%20Ads%20Agency%20in%20Jaipur%20%26%20Bengaluru",
   keywords: [
     "Meta ads agency in Jaipur",
-    "Meta ads agency in Bengaluru",
-    "Facebook ads agency Jaipur",
-    "Facebook ads agency Bangalore",
-    "Instagram ads agency Jaipur",
-    "Facebook marketing company Jaipur",
+    "Facebook ads agency in Jaipur",
+    "Instagram ads agency in Jaipur",
+    "Facebook marketing company in Jaipur",
+    "Meta ads agency in Bangalore",
+    "Facebook ads agency in Bangalore",
+    "Meta ads agency in HSR Layout",
+    "click to WhatsApp ads agency in Jaipur",
   ],
 });
 

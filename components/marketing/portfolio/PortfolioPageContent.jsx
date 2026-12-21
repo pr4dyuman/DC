@@ -36,7 +36,7 @@ const SERVICE_PAGES = [
     label: "Amazon ads",
     href: "/services/amazon-ads",
     ids: [],
-    description: "Sponsored Products, Brands and Display campaigns, with a client product at #1 Best Seller.",
+    description: "Sponsored Products, Sponsored Brands and display ads, with a client product at #1 Best Seller.",
   },
   {
     label: "Meta ads",

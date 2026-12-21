@@ -1,3 +1,4 @@
+import type { Story } from "@/lib/marketing-story";
 import type { MarketingContactServiceSlug } from "@/lib/marketing-contact";
 
 import amazonAds from "./amazon-ads";
@@ -21,6 +22,8 @@ import webDevelopment from "./web-development";
  */
 export type ServicePageData = {
     slug: MarketingContactServiceSlug;
+    /** A page's own layout and copy; see lib/marketing-story.ts. */
+    story?: Story;
     path: string;
     /** The H1. */
     title: string;

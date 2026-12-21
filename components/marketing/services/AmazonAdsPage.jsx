@@ -1,24 +1,16 @@
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Check,
-  Eye,
-  Megaphone,
-  Package,
-  Search,
-  ShoppingCart,
-  Star,
-  Trophy,
-} from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Package, Search, Star } from "lucide-react";
+import Link from "next/link";
 
 import ServiceCaseStudies from "@/components/marketing/portfolio/ServiceCaseStudies";
+import { DataTable, Month, Problems, Section } from "@/components/marketing/story/blocks";
 import { LinkList, getServicePageStructuredData } from "@/components/marketing/services/ServicePage";
 import ButtonLink from "@/components/marketing/ui/ButtonLink";
 import CtaBand from "@/components/marketing/ui/CtaBand";
+import Figure from "@/components/marketing/ui/Figure";
 import FaqList from "@/components/marketing/ui/FaqList";
 import NumbersRow from "@/components/marketing/ui/NumbersRow";
 import { Breadcrumbs } from "@/components/marketing/ui/PageHero";
-import { Eyebrow, PageSection, SectionIntro } from "@/components/marketing/ui/PageSection";
+import { PageSection } from "@/components/marketing/ui/PageSection";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
 import { loadServiceCaseStudies } from "@/lib/marketing-portfolio-store";
 import { AMAZON_ADS_DETAILS } from "@/lib/marketing-service-pages/amazon-ads";
@@ -33,19 +25,13 @@ import { ACOS_CALCULATOR } from "@/lib/marketing-tools";
 // (the search result and the weekly report) are marked "Example": they are
 // not client data. The headline numbers are the owner's (lib/marketing-stats.ts).
 
-const AD_TYPE_ICONS = [ShoppingCart, Megaphone, Eye];
-
+// The #1 Best Seller result has its own band below.
 const HEADLINE_NUMBERS = [
-  { value: "#1", label: "Best Seller in its category", highlight: true },
   { value: formatMarketingStat(MARKETING_STATS.adSpend), label: MARKETING_STATS.adSpend.label, note: "Across all ad platforms" },
   { value: formatMarketingStat(MARKETING_STATS.happyClients), label: MARKETING_STATS.happyClients.label },
   { value: formatMarketingStat(MARKETING_STATS.ecomPartners), label: MARKETING_STATS.ecomPartners.label },
   { value: formatMarketingStat(MARKETING_STATS.years), label: MARKETING_STATS.years.label },
 ];
-
-function padCount(value) {
-  return String(value).padStart(2, "0");
-}
 
 function ExampleTag({ className = "" }) {
   return (
@@ -205,7 +191,6 @@ async function PublishedResults({ service }) {
 export default function AmazonAdsPage({ service }) {
   const contactHref = getMarketingContactHref({ service: service.slug });
   const details = AMAZON_ADS_DETAILS;
-  const adTypes = service.deliverables.slice(0, 3);
 
   return (
     <main className="bg-black text-white">
@@ -215,11 +200,7 @@ export default function AmazonAdsPage({ service }) {
       />
 
       {/* Header: heading, one line, the example result and the numbers */}
-      <section className="relative overflow-hidden border-b border-white/10 px-[var(--site-gutter)] pb-12 pt-8 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-12">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-48 -top-48 h-[34rem] w-[34rem] rounded-full bg-[#F5EE30]/10 blur-3xl"
-        />
+      <section className="border-b border-white/10 px-[var(--site-gutter)] pb-12 pt-8 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-12">
         <div className="relative mx-auto max-w-[var(--site-content)]">
           <Breadcrumbs
             items={[
@@ -230,10 +211,7 @@ export default function AmazonAdsPage({ service }) {
           />
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div>
-              <p className="m-0 inline-flex items-center gap-2 rounded-full border border-[#F5EE30]/40 bg-[#F5EE30]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">
-                <Trophy className="h-4 w-4" aria-hidden="true" />
-                {service.eyebrow}
-              </p>
+              <p className="m-0 text-sm font-bold uppercase tracking-[0.16em] text-[#F5EE30]">{service.eyebrow}</p>
               <h1 className="mt-6 font-suifak uppercase leading-[0.9]">
                 <span className="block text-white text-[clamp(2.6rem,5.4vw,5.2rem)]">{service.titleParts[0]}</span>
                 <span className="mt-2 block text-balance text-[#F5EE30] text-[clamp(1.6rem,3.1vw,3rem)]">
@@ -244,9 +222,6 @@ export default function AmazonAdsPage({ service }) {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <ButtonLink href={contactHref} arrow>
                   {service.ctaLabel}
-                </ButtonLink>
-                <ButtonLink href="#proof" variant="secondary">
-                  {service.resultsLabel}
                 </ButtonLink>
               </div>
             </div>
@@ -264,7 +239,7 @@ export default function AmazonAdsPage({ service }) {
       >
         <div className="mx-auto grid max-w-[var(--site-content)] items-center gap-6 sm:gap-8 lg:grid-cols-[auto_1fr_auto] lg:gap-12">
           <p className="m-0 font-suifak leading-[0.8] text-[clamp(5.5rem,15vw,11rem)]" aria-hidden="true">
-            {details.proof.stat}
+            <Figure value={details.proof.stat} />
           </p>
           <div>
             <h2 id="amazon-proof" className="m-0 text-3xl font-bold uppercase leading-tight sm:text-4xl">
@@ -277,147 +252,85 @@ export default function AmazonAdsPage({ service }) {
           </div>
           <div>
             <ButtonLink href={contactHref} variant="dark" arrow>
-              Get the same audit
+              Get a free audit
             </ButtonLink>
           </div>
         </div>
       </section>
 
-      {/* The three Amazon ad types: a line and three tags each */}
-      <PageSection labelledBy="amazon-ad-types" bordered={false}>
-        <SectionIntro id="amazon-ad-types" eyebrow="What We Run" title="Three Ad Types," accent="One Plan" />
-        <ol className="m-0 mt-8 grid list-none gap-5 p-0 md:grid-cols-3">
-          {adTypes.map((group, index) => {
-            const Icon = AD_TYPE_ICONS[index] || ShoppingCart;
-            const tags = details.adTypeTags[group.title] || [];
-            return (
-              <li key={group.title} className="flex flex-col border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-                <div className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-[#F5EE30] text-black">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="font-glacial-bold text-sm text-white/60">{padCount(index + 1)}</span>
-                </div>
-                <h3 className="mt-5 text-2xl font-bold uppercase leading-tight">{group.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-300">{group.text}</p>
-                {tags.length ? (
-                  <ul className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0">
-                    {tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white/80"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </li>
-            );
-          })}
-        </ol>
-      </PageSection>
+      {/* Where the money goes: the checks, in the owner's words */}
+      <Section id="amazon-leaks" title="Where Amazon ad money usually leaks">
+        <Problems items={details.leaks} />
+      </Section>
+
+      <Section id="amazon-ad-types" title="The three ad types we run, and what each is for" wide>
+        <DataTable columns={details.adTable.columns} rows={details.adTable.rows} />
+      </Section>
 
       {/* The numbers we report on, with an example report */}
       <PageSection labelledBy="amazon-numbers">
-        <SectionIntro id="amazon-numbers" eyebrow="The Numbers" title="What We Report" accent="Every Week" />
-        <div className="mt-8 grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-          <dl className="m-0 grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10">
-            {details.metrics.map((metric) => (
-              <div key={metric.term} className="bg-black p-5 sm:p-6">
-                <dt className="font-suifak text-2xl leading-none text-[#F5EE30] sm:text-3xl">{metric.term}</dt>
-                <dd className="m-0 mt-3 text-sm leading-6 text-white/70">{metric.formula}</dd>
-              </div>
-            ))}
-          </dl>
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+          <div>
+            <h2 id="amazon-numbers" className="m-0 text-3xl font-bold uppercase leading-[1.05] sm:text-4xl">
+              What you get every week
+            </h2>
+            <p className="m-0 mt-5 text-base leading-7 text-gray-300">
+              ACoS, TACoS, ROAS and sales by product, with what we changed and why.
+            </p>
+            <p className="m-0 mt-5 text-base leading-7 text-gray-300">
+              <span className="font-bold text-white">Free:</span> work out your break-even and target ACoS in the{" "}
+              <Link href={ACOS_CALCULATOR.path} prefetch={false} className="text-[#F5EE30] underline underline-offset-4 hover:text-white">
+                ACoS calculator
+              </Link>
+              .
+            </p>
+          </div>
           <WeeklyReportExample report={details.exampleReport} weeks={details.exampleWeeks} />
-        </div>
-        <div className="mt-8 flex flex-col gap-4 border border-[#F5EE30]/40 bg-[#F5EE30]/[0.06] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <p className="m-0 text-base leading-7 text-white">
-            <span className="font-bold text-[#F5EE30]">Free tool:</span> work out your break-even and target ACoS.
-          </p>
-          <ButtonLink href={ACOS_CALCULATOR.path} variant="secondary" arrow>
-            Open the ACoS calculator
-          </ButtonLink>
         </div>
       </PageSection>
 
-      {/* How it works: four steps, a line each */}
-      <PageSection labelledBy="amazon-process">
-        <SectionIntro id="amazon-process" eyebrow="How It Works" title="From Audit" accent="To Growth" />
-        <ol className="m-0 mt-10 grid list-none gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {service.process.map((step, index) => (
-            <li key={step.title} className="border-t-2 border-[#F5EE30] pt-6">
-              <p className="m-0 font-suifak text-5xl leading-none text-[#F5EE30]">{padCount(index + 1)}</p>
-              <h3 className="mt-4 text-2xl font-bold uppercase leading-tight">{step.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-gray-300">{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </PageSection>
+      <Section id="amazon-month" title="Your first 30 days" tone="yellow">
+        <Month steps={details.firstMonth} tone="yellow" />
+      </Section>
 
       <PublishedResults service={service} />
 
-      {/* Price, what every plan includes, and who it's for */}
-      <PageSection labelledBy="amazon-pricing">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <Eyebrow>What It Costs</Eyebrow>
-            <h2
-              id="amazon-pricing"
-              className="mt-5 font-suifak text-5xl uppercase leading-none text-balance text-[#F5EE30] sm:text-6xl"
-            >
-              {service.pricing.from ? `From ${service.pricing.from}` : "Custom quote"}
-            </h2>
-            <p className="mt-5 max-w-xl text-base leading-7 text-gray-300 sm:text-lg">
-              Ad spend is paid to Amazon, separate from our fee.
-            </p>
-            <div className="mt-7">
-              <ButtonLink href={contactHref} arrow>
-                {service.ctaLabel}
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="border border-white/10 bg-white/[0.03] p-6 sm:p-8">
-            <h3 className="m-0 text-xl font-bold uppercase">Every plan includes</h3>
-            <ul className="m-0 mt-5 flex list-none flex-col gap-3 p-0">
-              {[...service.expectations, "Reply within 24 hours"].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base leading-7 text-gray-300">
-                  <Check className="mt-1.5 h-4 w-4 shrink-0 text-[#F5EE30]" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <h3 className="m-0 mt-8 text-xs font-bold uppercase tracking-[0.16em] text-white/60">Built for</h3>
-            <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
-              {service.audience.map((item) => (
-                <li key={item.title} className="rounded-full bg-white/10 px-3 py-1.5 text-sm text-white">
-                  {item.title}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <Section id="amazon-pricing" title="What it costs">
+        <p className="m-0 font-suifak text-5xl uppercase leading-none text-balance text-[#F5EE30] sm:text-6xl">
+          {service.pricing.from ? `From ${service.pricing.from}` : "Custom quote"}
+        </p>
+        <p className="m-0 mt-5 max-w-2xl text-base leading-7 text-gray-300 sm:text-lg">
+          Your ad spend goes to Amazon, separate from our fee.
+        </p>
+        <ul className="m-0 mt-5 list-none p-0 text-base leading-7 text-gray-300">
+          {service.expectations.map((item) => (
+            <li key={item} className="border-b border-white/10 py-2.5 last:border-b-0">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-6">
+          <ButtonLink href={contactHref} arrow>
+            {service.ctaLabel}
+          </ButtonLink>
         </div>
-      </PageSection>
+      </Section>
 
-      <PageSection labelledBy="amazon-faqs">
-        <SectionIntro id="amazon-faqs" eyebrow="Common Questions" title="Amazon Ads," accent="Answered" />
+      <Section id="amazon-faqs" title="Amazon ads questions">
         <FaqList items={service.faqs} />
-      </PageSection>
+      </Section>
 
-      <PageSection labelledBy="amazon-related">
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <Eyebrow>Related Services</Eyebrow>
-            <h2 id="amazon-related" className="mt-5 text-3xl font-bold uppercase leading-none sm:text-4xl">
-              Works Well With
-            </h2>
-          </div>
-          <LinkList items={service.relatedLinks.map((link) => ({ href: link.href, title: link.title, note: link.description }))} />
-        </div>
-      </PageSection>
+      <Section id="amazon-related" title="Read next">
+        <LinkList
+          items={[
+            ...service.relatedLinks.map((link) => ({ href: link.href, title: link.title, note: link.description })),
+            ...service.relatedArticles.map((article) => ({ href: article.href, title: article.title, eyebrow: article.category })),
+          ]}
+        />
+      </Section>
 
       <CtaBand
+        eyebrow={null}
         title={service.closing.title}
         accent={service.closing.accent}
         text={service.closing.text}

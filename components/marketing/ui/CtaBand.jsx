@@ -40,8 +40,8 @@ export default function CtaBand({
         }`}
       >
         <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-5 max-w-4xl text-4xl font-bold uppercase leading-[0.98] sm:text-5xl lg:text-7xl">
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+          <h2 className="mt-5 max-w-4xl text-balance text-4xl font-bold uppercase leading-[0.98] sm:text-5xl lg:text-6xl">
             <TwoToneTitle title={heading} accent={headingAccent} accentTone="yellow" />
           </h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-gray-300 sm:text-lg">{text}</p>

@@ -52,7 +52,7 @@ test("every specialist page has complete content", () => {
     assert.ok(page.faqs.length >= 4, `${label} answers common questions`);
     assert.ok(page.expectations.length >= 4, `${label} says what every plan includes`);
     assert.ok(page.seo.name && page.seo.description && page.seo.serviceType && page.seo.breadcrumbName, `${label} search data`);
-    assert.ok(page.closing.accent.endsWith("?") && page.closing.title && page.closing.text, `${label} has a closing call to action`);
+    assert.ok(page.closing.accent && page.closing.title && page.closing.text, `${label} has a closing call to action`);
     for (const link of [...page.relatedLinks, ...page.relatedArticles]) {
       assert.match(link.href, /^(\/|https:\/\/)/, `${label}: ${link.title} has a real link`);
     }

@@ -72,7 +72,7 @@ export default function PortfolioCaseCard({
           {/* In the wide layout the title column is about 30% of the card: size the
               title to it and its longest word, so names never break mid-word. */}
           <Heading
-            className="mt-4 text-3xl font-bold uppercase leading-none sm:text-4xl @4xl:font-suifak @4xl:text-[length:var(--card-title)] @4xl:font-normal"
+            className="mt-4 text-3xl font-bold uppercase leading-none sm:text-4xl @4xl:font-[family-name:Suifak] @4xl:text-[length:var(--card-title)] @4xl:font-normal"
             style={{ "--card-title": `min(3.2rem, calc((30cqi - 4rem) / ${getTitleFitFactor(study.client)}))` }}
           >
             {pageHref ? (

@@ -8,7 +8,8 @@ import type { ServicePageData } from "./index";
 //
 // The #1 Best Seller result is the owner's; the brand's name stays off the
 // site until they say otherwise. Sample numbers on the page are marked
-// "Example".
+// "Example". Amazon renamed Sponsored Display to "display ads"; the rules and
+// figures quoted here are from Amazon Ads' own guides.
 const page: ServicePageData = {
     slug: "amazon-ads",
     path: "/services/amazon-ads",
@@ -16,33 +17,33 @@ const page: ServicePageData = {
     titleParts: ["Amazon Ads Agency", "in Jaipur & Bengaluru"],
     cardTitle: ["Amazon", "Ads"],
     titleSize: "md",
-    eyebrow: "Our strongest service",
-    summary: "Sponsored Products, Sponsored Brands and Sponsored Display campaigns that put your products at the top of Amazon search, keep your ACoS in check and push your Best Seller Rank up. We have taken a client's product to #1 Best Seller in its category.",
-    cardText: "Sponsored Products, Brands and Display campaigns that push products up Amazon search and the Best Seller ranks. Our strongest service.",
+    eyebrow: "Amazon PPC management",
+    summary: "We run Sponsored Products, Sponsored Brands and display ads for brands that sell on Amazon, and check them every week. One client's product reached #1 Best Seller in its category.",
+    cardText: "Sponsored Products, Sponsored Brands and display ads, checked every week. One client's product reached #1 Best Seller in its category.",
     highlights: [
         "#1 Best Seller result for a client",
-        "Sponsored Products, Brands and Display",
+        "Sponsored Products, Brands and display ads",
         "Weekly ad cost and sales reports",
-        "No lock-ins"
+        "No lock-in contract"
     ],
     image: {
         src: "/amazon-ads.svg",
         alt: "Amazon ads illustration"
     },
-    ctaLabel: "Get a free Amazon ads audit",
-    resultsLabel: "See the #1 result",
+    ctaLabel: "Free Amazon ads audit",
+    resultsLabel: "See the client result",
     audience: [
         {
             title: "D2C brands on Amazon",
-            text: "Brands selling their own products on Amazon that want more orders from search, not just more clicks."
+            text: "Brands selling their own products that want more orders from Amazon search."
         },
         {
             title: "New product launches",
-            text: "Launch campaigns that build sales history and rank, so a new listing does not sit on page five."
+            text: "Launch campaigns that get a new listing seen and start its sales history."
         },
         {
             title: "Accounts overspending on ads",
-            text: "Spending too much per sale? We restructure campaigns, cut the search terms that never convert and move budget to the ones that do."
+            text: "We block the search terms that don't sell and move the budget to the ones that do."
         }
     ],
     deliverables: [
@@ -50,12 +51,12 @@ const page: ServicePageData = {
             title: "Sponsored Products",
             heading: ["Sponsored", "Products"],
             image: "/ppc4.svg",
-            text: "Ads for single products in search results and on product pages, where most Amazon sales start.",
+            text: "Ads for one product, shown in search results and on product pages.",
             items: [
                 "Automatic campaigns to find the searches that sell",
                 "Exact, phrase and broad keyword campaigns",
                 "Product targeting on competitor and category pages",
-                "Winning search terms moved into their own campaigns",
+                "Searches that sell moved into their own campaigns",
                 "Negative keywords to stop wasted clicks"
             ]
         },
@@ -63,7 +64,7 @@ const page: ServicePageData = {
             title: "Sponsored Brands",
             heading: ["Sponsored", "Brands"],
             image: "/ppc3.svg",
-            text: "Your logo, a headline and several products at the top of search, plus video ads.",
+            text: "Your logo, a headline and several products in search results, plus video.",
             items: [
                 "Headline ads with your logo and best sellers",
                 "Sponsored Brands video in search results",
@@ -73,21 +74,21 @@ const page: ServicePageData = {
             ]
         },
         {
-            title: "Sponsored Display",
-            heading: ["Sponsored", "Display"],
+            title: "Display ads",
+            heading: ["Display", "Ads"],
             image: "/ppc5.svg",
-            text: "Reach shoppers who viewed your products, or similar ones, on and off Amazon.",
+            text: "Formerly Sponsored Display. Reaches shoppers on and off Amazon, including people who viewed your product.",
             items: [
                 "Retargeting shoppers who viewed but did not buy",
                 "Audiences of shoppers in your category",
-                "Your own product pages defended from competitors",
+                "Ads on your own product pages, to compete for spots a rival would otherwise take",
                 "Placements on competitor product pages",
-                "Budget limits so display never eats search budget"
+                "A separate budget, so display doesn't eat into search"
             ]
         },
         {
-            title: "Listings that convert",
-            heading: ["Listings", "That Convert"],
+            title: "Your listings",
+            heading: ["Your", "Listings"],
             image: "/ppc2.svg",
             text: "Ads only work if the product page sells, so we check what shoppers see after the click.",
             items: [
@@ -95,18 +96,18 @@ const page: ServicePageData = {
                 "Backend search terms filled with tested keywords",
                 "Image and A+ content suggestions",
                 "Price, coupon and deal timing advice",
-                "Review and rating gaps flagged before spend scales"
+                "Review and rating gaps flagged before spend grows"
             ]
         },
         {
             title: "Bids, budgets and reporting",
             heading: ["Bids, Budgets", "& Reporting"],
             image: "/ppc6.svg",
-            text: "Bids changed every week and a report built on ACoS, TACoS and sales.",
+            text: "Bids changed every week, with a report on ACoS, TACoS and sales.",
             items: [
                 "Bids set by keyword, placement and target ACoS",
-                "Budgets paced so best sellers do not run out by noon",
-                "Placement and time-of-day adjustments",
+                "Daily budgets watched, so your best sellers' ads don't stop at noon",
+                "Bid adjustments for top of search and product pages",
                 "Weekly ACoS, TACoS, ROAS and sales by product",
                 "Organic rank and Best Seller Rank tracked for key products"
             ]
@@ -123,19 +124,19 @@ const page: ServicePageData = {
             description: "Campaigns by product and match type, with negative keywords."
         },
         {
-            title: "Launch & harvest",
-            description: "Auto campaigns find searches. Winners move to manual."
+            title: "Go live",
+            description: "Auto ads show what buyers type. Searches that sell get their own campaign."
         },
         {
             title: "Scale",
-            description: "Bids and budgets tuned weekly, ACoS kept on target."
+            description: "Bids and budgets tuned every week to your target ACoS."
         }
     ],
     expectations: [
         "Campaigns stay in your own Amazon account",
         "Weekly ACoS, TACoS, ROAS and sales report",
         "Search terms cleaned every week",
-        "Listings checked before budgets grow"
+        "No lock-in contract"
     ],
     pricing: {
         from: "₹49,999 a month"
@@ -149,32 +150,24 @@ const page: ServicePageData = {
     },
     faqs: [
         {
-            question: "What is Amazon PPC?",
-            answer: "Pay-per-click ads inside Amazon: Sponsored Products, Sponsored Brands and Sponsored Display. You pay when a shopper clicks, and the ads show in search results and on product pages, where people are already looking to buy."
+            question: "How much does an Amazon ads agency cost in India?",
+            answer: "Plans start at ₹49,999 a month. Ad spend is paid to Amazon, with 18% GST on top. Amazon suggests at least ₹500 a day for Sponsored Products."
         },
         {
-            question: "What is ACoS (advertising cost of sales), and what is a good one?",
-            answer: "ACoS (advertising cost of sales) is ad spend divided by the sales those ads brought in. A good ACoS depends on your margin: if you make 40% on a product, an ACoS under 40% is profitable. We set a target ACoS for each product from its margin."
+            question: "What is a good ACoS on Amazon India?",
+            answer: "There's no single good number, and Amazon says so too. We set a target for each product from its margin. If 40% of the price without GST is left after costs, an ACoS under 40% still makes money."
         },
         {
-            question: "What is TACoS (total advertising cost of sales)?",
-            answer: "Total advertising cost of sales: ad spend divided by all your sales, including organic ones. When ads push a product up the rankings, organic sales grow and TACoS falls, which shows the ads are building the brand, not just buying orders."
+            question: "Can Amazon ads take a product to #1 Best Seller?",
+            answer: "Ads can help, because Best Seller Rank comes from sales and recent ones count more. We can't promise #1, though one client's product has reached it. We keep the brand's name private."
         },
         {
-            question: "Can Amazon ads improve my Best Seller Rank?",
-            answer: "They can. More sales lift a product's sales history, which Amazon uses for its Best Seller Rank and search position. We have taken a client's product to #1 Best Seller in its category."
+            question: "Do I need Brand Registry for Sponsored Brands or display ads?",
+            answer: "If you're a seller, yes. Vendors have their own rules. Amazon now calls Sponsored Display 'display ads', and older campaigns keep running."
         },
         {
-            question: "How much does Amazon ads management cost?",
-            answer: "Plans start from ₹49,999 a month. The final price depends on how many products you advertise and your ad budget. Your ad spend is paid to Amazon directly, separate from our fee, and you see the full plan and price before anything changes."
-        },
-        {
-            question: "Do you need access to my seller account?",
-            answer: "We need user access to your Amazon advertising console, and sales reports if you share them. The account stays yours, and you can remove our access at any time."
-        },
-        {
-            question: "How soon will I see results?",
-            answer: "Changes to bids and negative keywords show within days. Gains in ranking usually take a few weeks of steady sales. Weekly reports show the trend as it happens."
+            question: "Can we meet in Jaipur or Bengaluru?",
+            answer: "Yes. We're at 105 Alokik Heights, near Ahinsa Circle, C Scheme, Jaipur, and on 27th Main Road, 2nd Sector, HSR Layout, Bengaluru. Monday to Saturday, 10am to 7pm."
         }
     ],
     relatedLinks: [
@@ -186,36 +179,36 @@ const page: ServicePageData = {
         {
             title: "Meta Ads",
             href: "/services/meta-ads",
-            description: "Facebook and Instagram ads that send buyers to your Amazon listings or your store."
+            description: "Facebook and Instagram ads that send buyers to your Amazon listings or store."
         },
         {
             title: "Influencer Marketing",
             href: "/services/influencer-marketing",
-            description: "Creator content and reviews that give shoppers a reason to choose your product."
+            description: "Creators show your product on video, and good videos can run as ads."
         }
     ],
     relatedArticles: [
         {
             title: "Building Data-Driven PPC Campaigns",
             href: "/blog/building-data-driven-ppc-campaigns-the-modern-roi-framework",
-            category: "Campaign ROI",
-            description: "Build transparent, data-driven campaigns that pair clean data analysis with performance creative."
+            category: "Blog",
+            description: "How to plan ad campaigns you can measure."
         },
         {
             title: "Conversion Funnel Mapping And Optimization",
             href: "/blog/conversion-funnel-mapping-and-optimization-to-stop-leaks",
-            category: "Conversion Paths",
-            description: "Map your conversion funnel, find the leaks and fix the steps where buyers drop off."
+            category: "Blog",
+            description: "Find where buyers drop off and fix those steps."
         }
     ],
     closing: {
-        title: "Ready to climb",
-        accent: "Amazon's rankings?",
-        text: "Send us your store or product link. We will audit your Amazon ads for free and show where the budget leaks and where sales can grow."
+        title: "Send us your",
+        accent: "Amazon link.",
+        text: "We reply within 24 hours. With access to your ad account, we check it free and show which searches waste money."
     },
     seo: {
         name: "Amazon Ads Management (Amazon PPC)",
-        description: "Amazon Ads agency in Jaipur and Bengaluru: Sponsored Products, Sponsored Brands and Sponsored Display campaigns, listing recommendations, weekly bid management, and reports on ACoS, TACoS and sales.",
+        description: "Amazon ads agency in Jaipur and Bengaluru: Sponsored Products, Sponsored Brands and display ads, weekly search term and bid work, listing fixes, and ACoS, TACoS and sales reports.",
         serviceType: "Amazon Advertising",
         breadcrumbName: "Amazon Ads"
     }
@@ -226,8 +219,8 @@ export const AMAZON_ADS_DETAILS = {
     proof: {
         stat: "#1",
         label: "Best Seller",
-        text: "We have taken a client's product to #1 Best Seller in its Amazon category.",
-        note: "The brand's name stays private."
+        text: "One client's product reached #1 Best Seller in its Amazon category.",
+        note: "We keep the brand's name private."
     },
     /**
      * What the main Amazon numbers mean, in plain words. Shown in mixed case:
@@ -236,26 +229,58 @@ export const AMAZON_ADS_DETAILS = {
      */
     metrics: [
         { term: "ACoS", formula: "Ad spend ÷ ad sales" },
-        { term: "TACoS", formula: "Ad spend ÷ total sales" },
+        { term: "TACoS", formula: "Ad spend ÷ all your sales" },
         { term: "ROAS", formula: "Ad sales ÷ ad spend" },
-        { term: "Best Seller Rank", formula: "Rank in your category" },
-        { term: "Organic Rank", formula: "Position without paying" },
-        { term: "Conversion Rate", formula: "Orders ÷ clicks" }
+        { term: "Conversion rate", formula: "Orders ÷ clicks" },
+        { term: "Best Seller Rank", formula: "Your place in the category, by sales" }
     ],
     /** The header's one line under the heading. */
-    heroLine: "Sponsored Products, Brands and Display ads that sell more and waste less.",
-    /** Three short tags per ad type, shown on its card. */
-    adTypeTags: {
-        "Sponsored Products": ["Auto + manual", "Negative keywords", "Competitor targeting"],
-        "Sponsored Brands": ["Logo + headline", "Video ads", "Brand Store"],
-        "Sponsored Display": ["Retargeting", "Category audiences", "Defend your pages"]
-    } as Record<string, string[]>,
+    heroLine: "We run Amazon ads from Jaipur and Bengaluru, and every week we block the search terms that take money and don't sell.",
+    /** Where ad money usually goes on Amazon, and what we do about it. */
+    leaks: [
+        {
+            problem: "Searches that get clicks and never sell",
+            fix: "Amazon suggests waiting for at least 20 clicks before judging a term. If it still hasn't sold, we add it as a negative keyword."
+        },
+        {
+            problem: "Ads on a product with weak reviews",
+            fix: "Amazon suggests advertising products with 5 or more reviews and 3.5 stars or higher. We check before spending."
+        },
+        {
+            problem: "Your best size or colour sells out",
+            fix: "Sponsored Products stop showing for it, so we move the budget to what you can ship."
+        },
+        {
+            problem: "Plenty of clicks, few orders",
+            fix: "We fix the title, images and A+ content before we raise bids."
+        },
+        {
+            problem: "Budget gone before the day ends",
+            fix: "Your ads stop until midnight. We move budget to what sells, and add more before Prime Day and the Great Indian Festival."
+        }
+    ],
+    /** The three ad types, as a table. */
+    adTable: {
+        columns: ["Ad type", "Where shoppers see it", "What we use it for"],
+        rows: [
+            ["Sponsored Products", "Search results and product pages", "Selling one product. Searches that already sell get their own bids."],
+            ["Sponsored Brands", "A product collection or video in search results", "Your brand name and main category searches. Sellers need Brand Registry."],
+            ["Display ads (was Sponsored Display)", "On and off Amazon", "Reaching people who looked and didn't buy, and competing for ad spots on your own product pages."]
+        ]
+    },
+    /** The first month, a row per week. */
+    firstMonth: [
+        { when: "Week 1", title: "Read the account", text: "Search terms, placements, listings and stock. We set a target ACoS for each product from its margin." },
+        { when: "Week 2", title: "Rebuild the campaigns", text: "One campaign per product group and match type, with negatives from day one." },
+        { when: "Week 3", title: "Fix the listings", text: "Titles, images and A+ for products getting clicks but no orders." },
+        { when: "Week 4", title: "First review", text: "ACoS, TACoS and sales by product against week 1, and what changes next." }
+    ],
     /** A made-up weekly report for the page's "Example" panel. */
     exampleReport: [
         { label: "ACoS", value: "18.4%", trend: "down" },
         { label: "TACoS", value: "7.9%", trend: "down" },
         { label: "ROAS", value: "5.4x", trend: "up" },
-        { label: "Orders", value: "+38%", trend: "up" }
+        { label: "Orders", value: "412", trend: "up" }
     ],
     /** Bar heights (0-100) for the example report's weekly sales chart. */
     exampleWeeks: [34, 41, 39, 52, 58, 63, 71, 84]

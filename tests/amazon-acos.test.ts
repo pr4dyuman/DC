@@ -84,3 +84,12 @@ test("the calculator page is linked and fits search results", async () => {
     const margin = calculateAcos({ price: 999, unitCost: 550, targetProfitPercent: 0 }).breakEvenAcos ?? 0;
     assert.equal(Math.round(margin), 45);
 });
+
+test("GST inside the price is taken out before the margin is worked out", () => {
+    const result = calculateAcos({ price: 999, unitCost: 550, gstPercent: 18, targetProfitPercent: 0 });
+    assert.equal(round1(result.netPrice), 846.6);
+    assert.equal(round1(result.breakEvenAcos ?? 0), 35);
+    // Blank or zero GST changes nothing.
+    assert.equal(calculateAcos({ price: 999, unitCost: 550, targetProfitPercent: 0 }).netPrice, 999);
+    assert.equal(calculateAcos({ price: 999, unitCost: 550, gstPercent: 0, targetProfitPercent: 0 }).netPrice, 999);
+});

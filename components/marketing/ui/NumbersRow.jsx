@@ -1,3 +1,5 @@
+import Figure from "./Figure";
+
 // A row of big numbers with a label under each (the owner asked for numbers
 // first and fewer words). With an odd count, the first number spans the
 // full width on phones so the grid has no gaps.
@@ -22,7 +24,7 @@ export default function NumbersRow({ items, className = "" }) {
               item.highlight ? "text-[#F5EE30]" : "text-white"
             }`}
           >
-            {item.value}
+            <Figure value={item.value} />
           </dd>
         </div>
       ))}
