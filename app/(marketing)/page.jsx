@@ -31,7 +31,7 @@ const homeFaqs = [
   {
     question: "How much does digital marketing cost?",
     answer:
-      "It depends on your goals and the channels that fit your business. We start with a free plan, and you see the full plan and price before you commit to anything.",
+      "Monthly plans for SEO, ads, social media and influencer marketing start from ₹49,999 a month. Websites and videos are quoted per project. We start with a free plan, and you see the full plan and price before you commit to anything.",
   },
   {
     question: "Which service should I start with?",
@@ -53,7 +53,7 @@ const homeFaqs = [
 // The figures the About page also shows.
 const homeStats = [
   { label: "Happy clients", end: 100, suffix: "+" },
-  { label: "Ad spend managed", end: 50, prefix: "\u20b9", suffix: "L+" },
+  { label: "Ad spend managed", end: 100, prefix: "\u20b9", suffix: "L+" },
   { label: "Years of experience", end: 5, suffix: "+" },
 ];
 

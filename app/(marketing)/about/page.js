@@ -21,7 +21,7 @@ const structuredData = [
 // The figures the homepage also shows, plus two more about the team.
 const stats = [
   { label: "Happy clients", end: 100, suffix: "+" },
-  { label: "Ad spend managed", end: 50, prefix: "₹", suffix: "L+" },
+  { label: "Ad spend managed", end: 100, prefix: "₹", suffix: "L+" },
   { label: "E-com partners", end: 10, suffix: "+" },
   { label: "Team members", end: 25, suffix: "+" },
 ];
@@ -47,7 +47,7 @@ export default function AboutPage() {
         title="About Us"
         intro={
           <p className="m-0">
-            A digital marketing agency in Malviya Nagar, Jaipur. We combine creative strategy, technical SEO, performance
+            A digital marketing agency with offices in Jaipur and Bengaluru. We combine creative strategy, technical SEO, performance
             marketing, social content, websites and video production to help brands turn attention into measurable
             business growth.
           </p>

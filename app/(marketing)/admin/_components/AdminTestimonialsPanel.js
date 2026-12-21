@@ -13,7 +13,7 @@ export function AdminTestimonialsPanel({
   openTestimonialDeleteModal,
 }) {
   return (
-    <div>
+    <div id="testimonials" className="scroll-mt-6">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-etna text-zinc-100 flex items-center gap-4">
           <span>Manage Testimonials</span>

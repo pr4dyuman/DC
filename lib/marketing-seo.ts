@@ -8,18 +8,79 @@ export const MARKETING_DEFAULT_DESCRIPTION =
 export const MARKETING_EMAIL = "flytheraven@digitalcorvids.com";
 export const MARKETING_PHONE = "+91-8003177679";
 export const MARKETING_PHONE_E164 = "+918003177679";
-export const MARKETING_ADDRESS = {
-    streetAddress: "Malviya Nagar",
-    addressLocality: "Jaipur",
-    addressRegion: "Rajasthan",
-    addressCountry: "IN",
+// The second number the owner listed, in December 2026.
+export const MARKETING_PHONE_ALT = "+91-9460923899";
+export const MARKETING_PHONE_ALT_E164 = "+919460923899";
+
+export const MARKETING_HOURS = {
+    label: "Monday to Saturday, 10am to 7pm",
+    shortLabel: "Mon–Sat, 10am–7pm",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "10:00",
+    closes: "19:00",
+} as const;
+
+export type MarketingPostalAddress = {
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    postalCode: string;
+    addressCountry: string;
 };
+
+// The two offices, as the owner gave them in December 2026. Jaipur comes first
+// and is the business address in the structured data, to match the site's
+// Jaipur pages. Directory listings should use exactly these lines (see
+// doc/directory-listing-kit.md).
+export const MARKETING_OFFICES: ReadonlyArray<{
+    id: "jaipur" | "bengaluru";
+    city: string;
+    address: MarketingPostalAddress;
+}> = [
+    {
+        id: "jaipur",
+        city: "Jaipur",
+        address: {
+            streetAddress: "105, Alokik Heights, Near Ahinsa Circle, C Scheme",
+            addressLocality: "Jaipur",
+            addressRegion: "Rajasthan",
+            postalCode: "302001",
+            addressCountry: "IN",
+        },
+    },
+    {
+        id: "bengaluru",
+        city: "Bengaluru",
+        address: {
+            streetAddress: "No. 1794, 36/3, 27th Main Road, Near Power Station, 2nd Sector, ITI Layout, HSR Layout",
+            addressLocality: "Bengaluru",
+            addressRegion: "Karnataka",
+            postalCode: "560102",
+            addressCountry: "IN",
+        },
+    },
+];
+export const MARKETING_ADDRESS = MARKETING_OFFICES[0].address;
+
+export function formatMarketingAddress(address: MarketingPostalAddress) {
+    return `${address.streetAddress}, ${address.addressLocality}, ${address.addressRegion} ${address.postalCode}`;
+}
+
+export function getMarketingDirectionsHref(address: MarketingPostalAddress) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(formatMarketingAddress(address))}`;
+}
+
+// The Google Business Profile the owner shared (share.google/FqaRpI25J9OB2lIoD
+// opens this search for its Knowledge Graph id).
+export const MARKETING_GOOGLE_PROFILE_URL = "https://www.google.com/search?kgmid=/g/11y7dz9y59&q=Digital+Corvids";
+
 export const MARKETING_SOCIAL_PROFILES = [
     "https://www.facebook.com/profile.php?id=61571171168177",
     "https://www.instagram.com/digitalcorvids/",
     "https://www.linkedin.com/company/digital-corvids/",
     "https://www.linkedin.com/in/digital-corvids-681389306",
     "https://wa.me/918003177679",
+    MARKETING_GOOGLE_PROFILE_URL,
 ];
 
 export const MARKETING_SITE_URL = (
@@ -226,6 +287,22 @@ export function getMarketingOrganizationJsonLd() {
             "@type": "PostalAddress",
             ...MARKETING_ADDRESS,
         },
+        openingHoursSpecification: [
+            {
+                "@type": "OpeningHoursSpecification",
+                dayOfWeek: MARKETING_HOURS.dayOfWeek,
+                opens: MARKETING_HOURS.opens,
+                closes: MARKETING_HOURS.closes,
+            },
+        ],
+        location: MARKETING_OFFICES.map((office) => ({
+            "@type": "Place",
+            name: `${MARKETING_SITE_NAME} ${office.city} office`,
+            address: {
+                "@type": "PostalAddress",
+                ...office.address,
+            },
+        })),
         areaServed: [
             {
                 "@type": "City",
@@ -236,20 +313,26 @@ export function getMarketingOrganizationJsonLd() {
                 name: "Rajasthan",
             },
             {
+                "@type": "City",
+                name: "Bengaluru",
+            },
+            {
+                "@type": "State",
+                name: "Karnataka",
+            },
+            {
                 "@type": "Country",
                 name: "India",
             },
         ],
-        contactPoint: [
-            {
-                "@type": "ContactPoint",
-                contactType: "customer support",
-                email: MARKETING_EMAIL,
-                telephone: MARKETING_PHONE_E164,
-                areaServed: "IN",
-                availableLanguage: ["en", "hi"],
-            },
-        ],
+        contactPoint: [MARKETING_PHONE_E164, MARKETING_PHONE_ALT_E164].map((telephone) => ({
+            "@type": "ContactPoint",
+            contactType: "customer support",
+            email: MARKETING_EMAIL,
+            telephone,
+            areaServed: "IN",
+            availableLanguage: ["en", "hi"],
+        })),
         sameAs: MARKETING_SOCIAL_PROFILES,
         knowsAbout: [
             "Digital marketing strategy",
@@ -310,7 +393,7 @@ export function getMarketingContactPageJsonLd() {
         name: "Contact Digital Corvids",
         url: marketingAbsoluteUrl("/contact"),
         description:
-            "Contact Digital Corvids in Jaipur for SEO, PPC, social media marketing, web development, video production, and influencer marketing support.",
+            "Contact Digital Corvids in Jaipur or Bengaluru for SEO, PPC, social media marketing, web development, video production, and influencer marketing support.",
         inLanguage: "en-IN",
         isPartOf: {
             "@id": `${MARKETING_SITE_URL}/#website`,

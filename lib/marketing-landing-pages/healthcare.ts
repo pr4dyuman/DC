@@ -168,7 +168,7 @@ const page: LandingPageData = {
         },
         {
             question: "Do you work with clinics outside Jaipur?",
-            answer: "Yes. We are based in Malviya Nagar, Jaipur, and work with clinics and hospitals across India.",
+            answer: "Yes. We have offices in C Scheme, Jaipur and HSR Layout, Bengaluru, and work with clinics and hospitals across India.",
         },
     ],
     relatedLinks: [

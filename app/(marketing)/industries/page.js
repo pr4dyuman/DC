@@ -85,7 +85,8 @@ export default function Industries() {
 
       <PageSection labelledBy="industries-list" bordered={false}>
         <SectionIntro id="industries-list" eyebrow="Industries" title="Built Around" accent="Your Customers">
-          Not listed here? We work with businesses of all kinds. Ask for a free plan and we will suggest where to start.
+          Not listed here? So far our clients have also come from food, fashion, furniture, interiors, photography, D2C,
+          FMCG and skincare. Ask for a free plan and we will suggest where to start.
         </SectionIntro>
         <ServiceRows pages={MARKETING_INDUSTRY_PAGES} />
 

@@ -116,7 +116,7 @@ const page: ServicePageData = {
         "Reporting connects social engagement with website traffic, inquiries, and campaign learnings."
     ],
     pricing: {
-        from: null
+        from: "₹49,999 a month"
     },
     caseStudies: {
         services: [
@@ -144,7 +144,7 @@ const page: ServicePageData = {
         },
         {
             question: "How much does social media marketing cost?",
-            answer: "It depends on the platforms, how often you post and whether you also want paid social ads. We price each plan after a free consultation, and you see the full plan and price before you commit to anything."
+            answer: "Plans start from ₹49,999 a month. The final price depends on the platforms, how often you post and whether you also want paid social ads. We price each plan after a free consultation, and you see the full plan and price before you commit to anything."
         },
         {
             question: "Do you create the photos, videos and reels?",

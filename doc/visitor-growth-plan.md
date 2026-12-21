@@ -45,8 +45,9 @@ Also:
   platform question, and how clients follow their project.
 - The homepage answers five common questions (what we do, cost, where to
   start, small businesses, getting started), also as FAQ search data.
-- The footer of every page links to the six services and shows the
-  Malviya Nagar, Jaipur address.
+- The footer of every page links to the six services and shows both
+  offices (C Scheme, Jaipur and HSR Layout, Bengaluru), both phone numbers
+  and the opening hours.
 - Google gets a proper logo image, and the founder from the team section.
 - Shared links show the page title ("SEO Services in Jaipur").
 - **Speed.** The site's fonts are 77% smaller (464 KB to 105 KB).
@@ -65,33 +66,37 @@ Also:
    - Under Sitemaps, resubmit `https://digitalcorvids.com/sitemap.xml`.
    - Under URL Inspection, request indexing for the home page, `/services`
      and the six service pages.
-2. **Create or claim the Google Business Profile** at
-   business.google.com. This is the biggest single step for local clients.
+2. **Keep the Google Business Profile up to date.** Done: the profile
+   exists (https://share.google/FqaRpI25J9OB2lIoD) and the site links to it.
+   It is the biggest single step for local clients.
    - **Name:** exactly "Digital Corvids".
    - **Categories:** "Internet marketing service", plus the closest matches
      in Google's list for marketing agency, website designer, video
      production and social media.
-   - **Details:** the full Malviya Nagar address with pincode,
-     +91-8003177679, https://digitalcorvids.com, opening hours, and the six
-     services with short descriptions.
+   - **Details:** the office's address exactly as the site gives it,
+     +91-8003177679, https://digitalcorvids.com, Monday to Saturday 10am to
+     7pm, and the six services with short descriptions. Each office can
+     have its own profile, so the other office can get one too.
    - **Photos:** at least 10 of the office, the team and the work.
    - **Reviews:** ask every happy client for one by sending the review link
      on WhatsApp. Aim for 10 in the first month, and reply to each.
    - **Updates:** post one a week, such as a finished project or a tip.
-   - **Send us the details:** the full street address, pincode, map link
-     and opening hours. They can then go on the Contact page, in the footer
-     and in the search data, which today only says "Malviya Nagar, Jaipur".
-3. **List the business in directories**, with the same name, address and
-   phone everywhere: Justdial, Sulekha, Clutch, GoodFirms, DesignRush,
+   - ~~**Send us the details.**~~ Done 21 December: the Contact page, the
+     footer and the search data now show both offices, both numbers and
+     the hours.
+3. **List the business in directories** (ready-to-paste details and the
+   list are in `doc/directory-listing-kit.md`), with the same name, address
+   and phone everywhere: Justdial, Sulekha, Clutch, GoodFirms, DesignRush,
    IndiaMART, The Manifest, plus the LinkedIn company page and Facebook page.
    Clutch and GoodFirms both show up for Jaipur agency searches.
 4. **Ask clients for a credit link** such as "Website by Digital Corvids" in
    their site footer. Candidates include Drifting Wood, Design Dwellers
    Studio and EzyPrep. These are free, relevant links.
-5. **Decide starting prices.** Agencies that rank show "from ₹…" on their
-   service pages. Set `pricing.from` in
-   `lib/marketing-service-pages/<service>.ts` (for example
-   `"₹15,000 a month"`). Until then the pages say "Custom quote".
+5. ~~**Decide starting prices.**~~ Done on 21 December: SEO, AI SEO, ads,
+   social media and influencer marketing show "From ₹49,999 a month";
+   websites and video stay "Custom quote". To change a price, edit
+   `pricing.from` in `lib/marketing-service-pages/<service>.ts` (AI SEO:
+   `lib/marketing-landing-pages/ai-seo.ts`).
 6. **Add testimonials** in /admin → Testimonials and set them to Active. The
    homepage section stays hidden until there are some.
 7. **Turn the blog towards Indian business owners.**
@@ -127,7 +132,7 @@ and Search Console after a month of data.
 | Web development | website development company in jaipur | website designing company in jaipur; shopify website development jaipur |
 | Video | video production company in jaipur | ad film production house in jaipur; ad film makers in jaipur |
 | Influencer | influencer marketing agency in jaipur | jaipur influencers for brand promotion; micro influencer marketing india |
-| /contact | digital marketing agency in malviya nagar jaipur | Digital Corvids address; Digital Corvids phone |
+| /contact | digital marketing agency in c scheme jaipur | digital marketing agency in hsr layout bengaluru; Digital Corvids address; Digital Corvids phone |
 | /services/ai-seo | ai seo company in jaipur | ai seo services in jaipur; llm seo company in jaipur; generative engine optimization |
 | /industries/jewellery | jewellery website development company in jaipur | jewellery digital marketing agency in jaipur; jewellery ecommerce website |
 | /industries/healthcare | digital marketing agency for doctors in jaipur | best digital marketing agency for clinics in jaipur; hospital website development company in jaipur; seo company for hospitals in jaipur |

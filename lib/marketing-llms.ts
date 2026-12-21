@@ -3,8 +3,14 @@ import dbConnect from "@/lib/marketing-db";
 import Blog from "@/models/marketing/Blog";
 import {
     MARKETING_DEFAULT_DESCRIPTION,
+    MARKETING_EMAIL,
+    MARKETING_HOURS,
+    MARKETING_OFFICES,
+    MARKETING_PHONE,
+    MARKETING_PHONE_ALT,
     MARKETING_SITE_NAME,
     MARKETING_SITE_URL,
+    formatMarketingAddress,
     marketingAbsoluteUrl,
 } from "@/lib/marketing-seo";
 import { normalizeMarketingCanonicalUrl } from "@/lib/marketing-blog-utils";
@@ -242,7 +248,7 @@ export async function buildMarketingLlmsText({ full = false } = {}) {
         "",
         `> ${MARKETING_DEFAULT_DESCRIPTION}`,
         "",
-        "Digital Corvids is a Jaipur, Rajasthan based digital marketing agency serving businesses that need SEO, paid media, social media marketing, web development, video production, influencer marketing, and practical growth systems.",
+        "Digital Corvids is a digital marketing agency with offices in Jaipur, Rajasthan and Bengaluru, Karnataka, serving businesses that need SEO, paid media, social media marketing, web development, video production, influencer marketing, and practical growth systems.",
         "",
         "This file is a navigation aid for AI assistants and research tools. Respect robots.txt, page metadata, and applicable site terms.",
         "",
@@ -250,8 +256,11 @@ export async function buildMarketingLlmsText({ full = false } = {}) {
         `- Primary site: ${MARKETING_SITE_URL}`,
         `- Sitemap: ${toSiteUrl("/sitemap.xml")}`,
         `- Robots: ${toSiteUrl("/robots.txt")}`,
-        `- Contact email: flytheraven@digitalcorvids.com`,
-        `- Location: Malviya Nagar, Jaipur, Rajasthan, India`,
+        `- Contact email: ${MARKETING_EMAIL}`,
+        `- Phone: ${MARKETING_PHONE} or ${MARKETING_PHONE_ALT}`,
+        `- Hours: ${MARKETING_HOURS.label}`,
+        "- Pricing: monthly plans for SEO, AI SEO, ads, social media and influencer marketing start from ₹49,999 a month; websites and videos are quoted per project.",
+        ...MARKETING_OFFICES.map((office) => `- ${office.city} office: ${formatMarketingAddress(office.address)}, India`),
         "",
         "## Core Pages",
         ...CORE_PAGES.map(linkLine),

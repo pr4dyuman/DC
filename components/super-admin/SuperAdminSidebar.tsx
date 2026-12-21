@@ -17,6 +17,7 @@ import {
     BookOpen,
     MessageSquare,
     Trophy,
+    Quote,
 } from "lucide-react";
 import { logout } from "@/lib/auth";
 
@@ -30,6 +31,8 @@ const navigation = [
     { name: "Contact Submissions", href: "/super-admin/contact-submissions", icon: MessageSquare },
     { name: "Blog Management", href: "/super-admin/blogs", icon: BookOpen },
     { name: "Case Studies", href: "/super-admin/case-studies", icon: Trophy },
+    // Testimonials are edited in the /admin panel, which accepts the super admin login.
+    { name: "Testimonials", href: "/admin#testimonials", icon: Quote },
     { name: "Billing", href: "/super-admin/billing", icon: CreditCard },
     { name: "System Logs", href: "/super-admin/logs", icon: FileText },
     { name: "Settings", href: "/super-admin/settings", icon: Settings },

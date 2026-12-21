@@ -136,7 +136,7 @@ const page: LandingPageData = {
         "White-hat methods only, with no fake reviews.",
     ],
     pricing: {
-        from: null,
+        from: "₹49,999 a month",
     },
     caseStudies: {
         services: ["seo"],
@@ -166,11 +166,11 @@ const page: LandingPageData = {
         },
         {
             question: "How much do AI SEO services cost?",
-            answer: "It depends on how many questions and competitors we track and how much content your website needs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything.",
+            answer: "Plans start from ₹49,999 a month. The final price depends on how many questions and competitors we track and how much content your website needs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything.",
         },
         {
             question: "Do you offer AI SEO outside Jaipur?",
-            answer: "Yes. We are based in Malviya Nagar, Jaipur, and work with businesses across India.",
+            answer: "Yes. We have offices in C Scheme, Jaipur and HSR Layout, Bengaluru, and work with businesses across India.",
         },
     ],
     relatedLinks: [

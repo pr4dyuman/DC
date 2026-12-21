@@ -163,7 +163,7 @@ const page: LandingPageData = {
         },
         {
             question: "Do you work with hotels outside Jaipur?",
-            answer: "Yes. We are based in Malviya Nagar, Jaipur, and work with hotels and homestays across Rajasthan and the rest of India.",
+            answer: "Yes. We have offices in C Scheme, Jaipur and HSR Layout, Bengaluru, and work with hotels and homestays across Rajasthan and the rest of India.",
         },
     ],
     relatedLinks: [
