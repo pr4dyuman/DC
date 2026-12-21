@@ -1,6 +1,8 @@
 import { LEGACY_REDIRECTED_BLOG_SLUGS, REMOVED_BLOG_SLUGS } from "@/lib/marketing-blog-cleanup";
 import dbConnect from "@/lib/marketing-db";
 import Blog from "@/models/marketing/Blog";
+import { ACOS_CALCULATOR } from "@/lib/marketing-tools";
+import { MARKETING_CITY_PAGES } from "@/lib/marketing-cities";
 import {
     MARKETING_DEFAULT_DESCRIPTION,
     MARKETING_EMAIL,
@@ -109,6 +111,11 @@ const SERVICE_PAGES = [
         path: "/services/amazon-ads",
         description:
             "Sponsored Products, Sponsored Brands and Sponsored Display management, listing recommendations, and weekly ACoS, TACoS and sales reports. A client's product reached #1 Best Seller in its Amazon category.",
+    },
+    {
+        title: `${ACOS_CALCULATOR.name} (free tool)`,
+        path: ACOS_CALCULATOR.path,
+        description: ACOS_CALCULATOR.summary,
     },
     {
         title: "Meta Ads",
@@ -272,6 +279,11 @@ export async function buildMarketingLlmsText({ full = false } = {}) {
         `- Hours: ${MARKETING_HOURS.label}`,
         "- Pricing: monthly plans for SEO, AI SEO, ads, social media and influencer marketing start from ₹49,999 a month; websites and videos are quoted per project.",
         ...MARKETING_OFFICES.map((office) => `- ${office.city} office: ${formatMarketingAddress(office.address)}, India`),
+        "",
+        "## Offices",
+        ...MARKETING_CITY_PAGES.map((page) =>
+            linkLine({ title: `${page.city} office (${page.area})`, path: page.path, description: page.intro }),
+        ),
         "",
         "## Core Pages",
         ...CORE_PAGES.map(linkLine),

@@ -11,6 +11,8 @@ import { hasCaseStudyPage } from "@/lib/marketing-portfolio";
 import { loadCaseStudies } from "@/lib/marketing-portfolio-store";
 import { MARKETING_AI_SEO_PAGE, MARKETING_INDUSTRIES_PARENT, MARKETING_INDUSTRY_PAGES } from "@/lib/marketing-landing-pages";
 import { getMarketingTemplates } from "@/lib/marketing-templates";
+import { ACOS_CALCULATOR } from "@/lib/marketing-tools";
+import { MARKETING_CITY_PAGES } from "@/lib/marketing-cities";
 import Blog from "@/models/marketing/Blog";
 
 // Published blogs are stored in MongoDB, so keep the sitemap fresh for crawlers
@@ -110,6 +112,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         staticEntry("/services", "monthly", 0.9),
         staticEntry("/services/performance-marketing", "monthly", 0.85),
         staticEntry("/services/amazon-ads", "monthly", 0.85),
+        staticEntry(ACOS_CALCULATOR.path, "monthly", 0.7),
+        ...MARKETING_CITY_PAGES.map((page) => staticEntry(page.path, "monthly", 0.8)),
         staticEntry("/services/meta-ads", "monthly", 0.8),
         staticEntry("/services/seo", "monthly", 0.85),
         staticEntry("/services/web-development", "monthly", 0.85),

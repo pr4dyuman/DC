@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import ButtonLink from "@/components/marketing/ui/ButtonLink";
@@ -190,6 +191,14 @@ export default function ContactPage() {
                   Get directions
                   <span className="sr-only"> to our {office.city} office (opens in a new tab)</span>
                 </a>
+                <Link
+                  href={`/locations/${office.id}`}
+                  prefetch={false}
+                  className={`ml-6 mt-5 inline-block text-sm font-bold uppercase tracking-[0.12em] text-white transition-colors hover:text-[#F5EE30] ${focusRing}`}
+                >
+                  Office page
+                  <span className="sr-only">: {office.city}</span>
+                </Link>
               </div>
             ))}
           </div>

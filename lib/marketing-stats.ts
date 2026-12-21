@@ -22,3 +22,16 @@ export const MARKETING_STATS = {
 export function formatMarketingStat(stat: MarketingStat) {
     return `${stat.prefix ?? ""}${stat.end}${stat.suffix ?? ""}`;
 }
+
+/** The industries the owner's clients come from (December 2026). */
+export const MARKETING_CLIENT_INDUSTRIES = [
+    "Food",
+    "Fashion",
+    "Jewellery",
+    "Furniture",
+    "Interiors",
+    "Photography",
+    "D2C",
+    "FMCG",
+    "Skincare",
+] as const;

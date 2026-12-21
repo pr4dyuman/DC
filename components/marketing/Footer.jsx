@@ -2,6 +2,7 @@ import { Instagram, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { MARKETING_AI_SEO_PAGE, MARKETING_INDUSTRY_PAGES } from "@/lib/marketing-landing-pages";
+import { MARKETING_TOOLS } from "@/lib/marketing-tools";
 import {
   MARKETING_EMAIL,
   MARKETING_HOURS,
@@ -30,6 +31,8 @@ const footerServices = [
 ];
 
 const footerIndustries = MARKETING_INDUSTRY_PAGES.map((page) => ({ label: page.navLabel, href: page.path }));
+
+const footerTools = MARKETING_TOOLS.map((tool) => ({ label: tool.navLabel, href: tool.path }));
 
 const footerCompany = [
   { label: "About Us", href: "/about" },
@@ -131,6 +134,16 @@ export default function Footer() {
                     </li>
                   ))}
                 </ul>
+                <p className="m-0 mb-4 mt-8 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">Free tools</p>
+                <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                  {footerTools.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} prefetch={false} className={footerLinkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </nav>
@@ -154,7 +167,10 @@ export default function Footer() {
               <p className="m-0">{MARKETING_HOURS.shortLabel}</p>
               {MARKETING_OFFICES.map((office) => (
                 <p key={office.id} className="m-0 pt-2">
-                  <span className="font-bold text-white">{office.city}:</span> {formatMarketingAddress(office.address)}
+                  <Link href={`/locations/${office.id}`} prefetch={false} className="font-bold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#F5EE30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]">
+                    {office.city}:
+                  </Link>{" "}
+                  {formatMarketingAddress(office.address)}
                 </p>
               ))}
             </address>
