@@ -1,12 +1,18 @@
 import Link from "next/link";
 import type { ElementType } from "react";
-import { Mail, MailWarning, Search, Inbox, CheckCircle2 } from "lucide-react";
+import { Mail, MailWarning, Search, Inbox, CheckCircle2, ShieldAlert } from "lucide-react";
 import {
+    getContactEmailCheck,
     getContactSubmissions,
     getContactSubmissionStats,
     markContactSubmissionRead,
+    recheckContactSubmissionsForSpam,
+    resendContactNotification,
+    setContactSubmissionSpam,
     type ContactEmailStatus,
 } from "@/lib/actions/super-admin-contact-submissions";
+import { explainContactEmailError } from "@/lib/contact-email-help";
+import { ContactEmailCheck } from "./ContactEmailCheck";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -23,7 +29,7 @@ import { fmtDate } from "@/lib/date-utils";
 type ContactSubmissionSearchParams = {
     page?: string;
     search?: string;
-    status?: "all" | "unread" | "email_failed";
+    status?: "all" | "unread" | "email_failed" | "spam";
 };
 
 type ContactSubmissionsPageProps = {
@@ -86,11 +92,12 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
     const page = Math.max(1, Number(getParam(params?.page)) || 1);
     const search = getParam(params?.search).trim();
     const statusParam = getParam(params?.status);
-    const status = statusParam === "unread" || statusParam === "email_failed" ? statusParam : "all";
+    const status = statusParam === "unread" || statusParam === "email_failed" || statusParam === "spam" ? statusParam : "all";
 
-    const [stats, result] = await Promise.all([
+    const [stats, result, emailCheck] = await Promise.all([
         getContactSubmissionStats(),
         getContactSubmissions({ page, pageSize: PAGE_SIZE, search, status }),
+        getContactEmailCheck(),
     ]);
 
     async function markRead(formData: FormData) {
@@ -102,20 +109,55 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
         }
     }
 
+    async function markSpam(formData: FormData) {
+        "use server";
+
+        const id = String(formData.get("id") || "");
+        if (id) {
+            await setContactSubmissionSpam(id, formData.get("spam") === "true");
+        }
+    }
+
+    async function resendEmail(formData: FormData) {
+        "use server";
+
+        const id = String(formData.get("id") || "");
+        if (id) {
+            await resendContactNotification(id);
+        }
+    }
+
+    async function recheckSpam() {
+        "use server";
+
+        await recheckContactSubmissionsForSpam();
+    }
+
     return (
         <div className="space-y-6">
-            <div>
-                <h1 className="text-3xl font-bold text-foreground">Contact Submissions</h1>
-                <p className="text-muted-foreground mt-1">
-                    Saved contact form messages, independent of external email delivery.
-                </p>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <h1 className="text-3xl font-bold text-foreground">Contact Submissions</h1>
+                    <p className="text-muted-foreground mt-1">
+                        Every contact form message is saved here, even when an email fails. Spam is kept
+                        under the Spam filter and sends no emails.
+                    </p>
+                </div>
+                <form action={recheckSpam}>
+                    <Button type="submit" variant="outline" title="Run the spam checks over older submissions and move spam to the Spam filter">
+                        Re-check old submissions for spam
+                    </Button>
+                </form>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {statCard("Total Submissions", stats.total, Inbox, "bg-blue-500")}
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                {statCard("Real Submissions", stats.total, Inbox, "bg-blue-500")}
                 {statCard("Unread", stats.unread, Mail, "bg-amber-500")}
                 {statCard("Email Failures", stats.emailFailures, MailWarning, "bg-red-500")}
+                {statCard("Blocked as Spam", stats.spam, ShieldAlert, "bg-zinc-500")}
             </div>
+
+            <ContactEmailCheck check={emailCheck} />
 
             <form className="bg-card border border-border rounded-lg p-4" action="/super-admin/contact-submissions">
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_220px_auto] gap-3">
@@ -133,9 +175,10 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
                         defaultValue={status}
                         className="h-10 rounded-md border border-input bg-background px-3 text-sm text-foreground"
                     >
-                        <option value="all">All submissions</option>
+                        <option value="all">All real submissions</option>
                         <option value="unread">Unread only</option>
                         <option value="email_failed">Email failures</option>
+                        <option value="spam">Spam</option>
                     </select>
                     <div className="flex gap-2">
                         <Button type="submit">Filter</Button>
@@ -156,59 +199,92 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
                         <TableHeader>
                             <TableRow className="hover:bg-transparent">
                                 <TableHead>Contact</TableHead>
-                                <TableHead>Company</TableHead>
                                 <TableHead>Message</TableHead>
-                                <TableHead>User Email</TableHead>
-                                <TableHead>Admin Email</TableHead>
+                                <TableHead>Lead email</TableHead>
+                                <TableHead>Thank-you</TableHead>
                                 <TableHead>Submitted</TableHead>
                                 <TableHead className="text-right">Status</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {result.submissions.map((submission) => (
-                                <TableRow key={submission.id} className={!submission.readAt ? "bg-amber-500/5" : undefined}>
-                                    <TableCell className="min-w-64">
-                                        <div className="font-medium text-foreground">{submission.fullName}</div>
-                                        <a className="text-sm text-primary hover:underline" href={`mailto:${submission.email}`}>
-                                            {submission.email}
-                                        </a>
-                                        <div className="text-sm text-muted-foreground">{submission.phone}</div>
-                                    </TableCell>
-                                    <TableCell className="max-w-44 text-sm text-muted-foreground">
-                                        {submission.companyName || "No company"}
-                                    </TableCell>
-                                    <TableCell className="min-w-[420px] max-w-2xl">
-                                        <div className="max-h-56 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-sm leading-6 text-foreground">
-                                            {submission.message}
+                            {result.submissions.map((submission) => {
+                                const emailHelp = explainContactEmailError(submission.emailError);
+                                const canResend = !submission.spam && submission.adminEmailStatus !== "sent";
+
+                                return (
+                                    <TableRow key={submission.id} className={!submission.readAt && !submission.spam ? "bg-amber-500/5" : undefined}>
+                                        <TableCell className="min-w-52 max-w-64">
+                                            <div className="font-medium text-foreground break-words">{submission.fullName}</div>
+                                            {submission.companyName && (
+                                                <div className="text-sm text-muted-foreground break-words">{submission.companyName}</div>
+                                            )}
+                                            <a className="text-sm text-primary hover:underline break-all" href={`mailto:${submission.email}`}>
+                                                {submission.email}
+                                            </a>
+                                            <div className="text-sm text-muted-foreground">{submission.phone}</div>
+                                            {submission.source === "contact_api_legacy" && (
+                                                <div className="mt-1 text-xs text-muted-foreground">Sent to the old /api/contact address</div>
+                                            )}
+                                        </TableCell>
+                                        <TableCell className="min-w-[300px] max-w-2xl">
+                                            <div className="max-h-56 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-sm leading-6 text-foreground">
+                                                {submission.message}
+                                                {submission.spam && submission.spamReasons.length > 0 && (
+                                                    <div className="mt-3 border-t border-border pt-3 text-xs leading-5 text-muted-foreground">
+                                                        Marked as spam (score {submission.spamScore}): {submission.spamReasons.join("; ")}
+                                                    </div>
+                                                )}
+                                            </div>
                                             {submission.emailError && (
-                                                <div className="mt-3 border-t border-border pt-3 text-xs leading-5 text-destructive">
-                                                    Email error: {submission.emailError}
+                                                // Outside the scrolling message box, so the fix is always visible.
+                                                <div className="mt-2 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-xs leading-5 break-words">
+                                                    <div className="text-destructive">Email error: {submission.emailError}</div>
+                                                    {emailHelp && <div className="mt-1 text-foreground">How to fix it: {emailHelp}</div>}
                                                 </div>
                                             )}
-                                        </div>
-                                    </TableCell>
-                                    <TableCell>{getStatusBadge(submission.userEmailStatus)}</TableCell>
-                                    <TableCell>{getStatusBadge(submission.adminEmailStatus)}</TableCell>
-                                    <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
-                                        {submission.createdAt ? fmtDate(submission.createdAt, "UTC", "en-US") : "Unknown"}
-                                    </TableCell>
-                                    <TableCell className="text-right">
-                                        {submission.readAt ? (
-                                            <Badge variant="outline" className="gap-1">
-                                                <CheckCircle2 className="w-3 h-3" />
-                                                Read
-                                            </Badge>
-                                        ) : (
-                                            <form action={markRead}>
-                                                <input type="hidden" name="id" value={submission.id} />
-                                                <Button size="sm" variant="outline" type="submit">
-                                                    Mark read
-                                                </Button>
-                                            </form>
-                                        )}
-                                    </TableCell>
-                                </TableRow>
-                            ))}
+                                        </TableCell>
+                                        <TableCell>{getStatusBadge(submission.adminEmailStatus)}</TableCell>
+                                        <TableCell>{getStatusBadge(submission.userEmailStatus)}</TableCell>
+                                        <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
+                                            {submission.createdAt ? fmtDate(submission.createdAt, "UTC", "en-US") : "Unknown"}
+                                        </TableCell>
+                                        <TableCell className="text-right whitespace-nowrap">
+                                            <div className="flex flex-col items-end gap-2">
+                                                {submission.spam ? (
+                                                    <Badge variant="secondary">Spam</Badge>
+                                                ) : submission.readAt ? (
+                                                    <Badge variant="outline" className="gap-1">
+                                                        <CheckCircle2 className="w-3 h-3" />
+                                                        Read
+                                                    </Badge>
+                                                ) : (
+                                                    <form action={markRead}>
+                                                        <input type="hidden" name="id" value={submission.id} />
+                                                        <Button size="sm" variant="outline" type="submit">
+                                                            Mark read
+                                                        </Button>
+                                                    </form>
+                                                )}
+                                                {canResend && (
+                                                    <form action={resendEmail}>
+                                                        <input type="hidden" name="id" value={submission.id} />
+                                                        <Button size="sm" variant="outline" type="submit">
+                                                            Resend email
+                                                        </Button>
+                                                    </form>
+                                                )}
+                                                <form action={markSpam}>
+                                                    <input type="hidden" name="id" value={submission.id} />
+                                                    <input type="hidden" name="spam" value={submission.spam ? "false" : "true"} />
+                                                    <Button size="sm" variant="ghost" type="submit">
+                                                        {submission.spam ? "Not spam" : "Mark spam"}
+                                                    </Button>
+                                                </form>
+                                            </div>
+                                        </TableCell>
+                                    </TableRow>
+                                );
+                            })}
                         </TableBody>
                     </Table>
                 )}

@@ -5,8 +5,16 @@ import Contact from '@/models/marketing/Contact';
 import { sendUserThankYouEmail, sendAdminNotificationEmail } from '@/lib/email';
 import { sanitizeName, sanitizeString, sanitizePhone, validateEmail, validateCsrfOrigin } from '@/lib/validation';
 import { RateLimitModel, connectDB } from '@/lib/mongodb';
+import {
+  CONTACT_FORM_TOKEN_MAX_AGE_MS,
+  getContactFormSecret,
+  scoreContactSubmission,
+  verifyContactFormToken,
+} from '@/lib/contact-spam';
+import { verifyTurnstileToken } from '@/lib/turnstile';
 
 const MAX_CONTACT_REQUESTS_PER_DAY = 3;
+const DUPLICATE_MESSAGE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
 const CONTACT_DEVICE_COOKIE = 'dc_contact_device';
 const CONTACT_DEVICE_COOKIE_MAX_AGE = 60 * 60 * 24 * 180; // 180 days
@@ -135,6 +143,37 @@ function getEmailFailureMessage(...results) {
   return messages.join(' | ').slice(0, 1000);
 }
 
+function getFormTokenKey(token) {
+  return token && 'nonce' in token ? `contact:token:${token.nonce}` : '';
+}
+
+async function wasFormTokenUsed(token) {
+  const key = getFormTokenKey(token);
+  if (!key) return false;
+  try {
+    return Boolean(await RateLimitModel.exists({ key }));
+  } catch (error) {
+    console.error('Could not check the contact form token:', error);
+    return false;
+  }
+}
+
+// Marked after the submission is saved, so fixing a typo and sending again
+// does not count as reuse.
+async function markFormTokenUsed(token) {
+  const key = getFormTokenKey(token);
+  if (!key) return;
+  try {
+    await RateLimitModel.updateOne(
+      { key },
+      { $setOnInsert: { count: 1, expiresAt: new Date(token.issuedAt + CONTACT_FORM_TOKEN_MAX_AGE_MS + 60 * 60 * 1000) } },
+      { upsert: true }
+    );
+  } catch (error) {
+    console.error('Could not record the contact form token:', error);
+  }
+}
+
 async function updateContactEmailMetadata(contactId, metadata) {
   try {
     await Contact.updateOne(
@@ -181,7 +220,7 @@ export async function POST(request) {
 
     // Parse request body
     const body = await request.json();
-    let { fullName, email, phone, companyName, message, website } = body;
+    let { fullName, email, phone, companyName, message, website, formToken, turnstileToken } = body;
 
     // Honeypot field: real users never see or fill this.
     if (typeof website === 'string' && website.trim()) {
@@ -249,8 +288,43 @@ export async function POST(request) {
       );
     }
 
+    // Captcha (Cloudflare Turnstile), once its keys are set in Vercel.
+    const captcha = await verifyTurnstileToken(turnstileToken, ip);
+    if (captcha.status === 'failed') {
+      return json(
+        { error: 'Please complete the security check and try again.' },
+        { status: 400 }
+      );
+    }
+
     // Connect to database
     await dbConnect();
+
+    // Spam checks (lib/contact-spam.ts). Spam is saved for review in Super
+    // Admin, but sends no emails.
+    const secret = getContactFormSecret();
+    const token = secret ? verifyContactFormToken(formToken, secret, now.getTime()) : null;
+    const [tokenReused, duplicateMessage] = await Promise.all([
+      wasFormTokenUsed(token),
+      Contact.exists({
+        message,
+        createdAt: { $gte: new Date(now.getTime() - DUPLICATE_MESSAGE_WINDOW_MS) },
+      }).then(Boolean),
+    ]);
+    const spamCheck = scoreContactSubmission({
+      fullName,
+      email,
+      phone,
+      companyName,
+      message,
+      token,
+      tokenReused,
+      duplicateMessage,
+      captcha: captcha.status === 'missing' || captcha.status === 'unavailable' ? captcha.status : undefined,
+    });
+
+    // /api/contact is an old address no page uses any more; label it.
+    const source = request.nextUrl?.pathname === '/api/contact' ? 'contact_api_legacy' : 'contact_page';
 
     // Save contact to database
     const contact = await Contact.create({
@@ -259,8 +333,22 @@ export async function POST(request) {
       phone,
       companyName: companyName || '',
       message,
-      source: 'contact_page',
+      source,
+      spam: spamCheck.isSpam,
+      spamScore: spamCheck.score,
+      ...(spamCheck.reasons.length ? { spamReasons: spamCheck.reasons } : {}),
+      ...(spamCheck.isSpam ? { userEmailStatus: 'skipped', adminEmailStatus: 'skipped' } : {}),
     });
+    await markFormTokenUsed(token);
+
+    if (spamCheck.isSpam) {
+      console.warn('Contact submission saved as spam:', spamCheck.reasons.join('; '));
+      // Same answer as a real submission, so spam tools learn nothing.
+      return json(
+        { success: true, message: CONTACT_SUCCESS_MESSAGE, contactId: contact._id },
+        { status: 201 }
+      );
+    }
 
     // Send emails concurrently
     try {
