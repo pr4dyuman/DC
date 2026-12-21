@@ -100,6 +100,22 @@ const PRODUCT_PAGES = [
 
 const SERVICE_PAGES = [
     {
+        title: "Performance Marketing",
+        path: "/services/performance-marketing",
+        description: "Amazon, Meta and Google ads planned as one budget, with tracking, weekly optimisation and reports on sales, leads and ROAS.",
+    },
+    {
+        title: "Amazon Ads",
+        path: "/services/amazon-ads",
+        description:
+            "Sponsored Products, Sponsored Brands and Sponsored Display management, listing recommendations, and weekly ACoS, TACoS and sales reports. A client's product reached #1 Best Seller in its Amazon category.",
+    },
+    {
+        title: "Meta Ads",
+        path: "/services/meta-ads",
+        description: "Facebook and Instagram ads: audiences, Reels and carousel creatives, lead and sales campaigns, and Pixel and Conversions API tracking.",
+    },
+    {
         title: "SEO Services",
         path: "/services/seo",
         description: "Technical SEO, keyword strategy, content optimization, local SEO, and reporting.",
@@ -114,11 +130,6 @@ const SERVICE_PAGES = [
         title: "Web Development",
         path: "/services/web-development",
         description: "Conversion-focused website design, development, UX, technical SEO, and performance.",
-    },
-    {
-        title: "PPC Advertising",
-        path: "/services/ppc",
-        description: "Google Ads, Microsoft Ads, paid social, campaign planning, bidding, and ROI reporting.",
     },
     {
         title: "Social Media Marketing",

@@ -175,8 +175,8 @@ const page: ServicePageData = {
             description: "Use video assets across organic social and community campaigns."
         },
         {
-            title: "PPC Advertising",
-            href: "/services/ppc",
+            title: "Performance Marketing",
+            href: "/services/performance-marketing",
             description: "Turn video creative into paid campaigns with measurable results."
         },
         {

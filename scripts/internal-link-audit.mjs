@@ -8,7 +8,9 @@ const DEFAULT_BASE_URL =
 const SERVICE_PATHS = [
   "/services/seo",
   "/services/web-development",
-  "/services/ppc",
+  "/services/performance-marketing",
+  "/services/amazon-ads",
+  "/services/meta-ads",
   "/services/social-media-marketing",
   "/services/video-production-ad",
   "/services/influencer-marketing",
@@ -19,7 +21,9 @@ const SERVICE_PATHS = [
 const TOPIC_KEYWORDS = new Map([
   ["/services/seo", ["seo", "search engine", "organic", "keyword", "technical seo"]],
   ["/services/web-development", ["web development", "website", "web design", "development"]],
-  ["/services/ppc", ["ppc", "paid media", "google ads", "ads", "paid search"]],
+  ["/services/performance-marketing", ["ppc", "paid media", "google ads", "ads", "paid search", "performance marketing"]],
+  ["/services/amazon-ads", ["amazon", "sponsored products", "acos", "best seller", "marketplace"]],
+  ["/services/meta-ads", ["meta ads", "facebook ads", "instagram ads", "paid social"]],
   ["/services/social-media-marketing", ["social media", "instagram", "linkedin", "reels", "carousel"]],
   ["/services/video-production-ad", ["video", "ad film", "production", "creative"]],
   ["/services/influencer-marketing", ["influencer", "creator", "campaign"]],

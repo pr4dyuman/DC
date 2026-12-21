@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const MARKETING_SITE_NAME = "Digital Corvids";
 
 export const MARKETING_DEFAULT_DESCRIPTION =
-    "Digital Corvids is a Jaipur-based digital marketing agency for SEO, PPC, social media marketing, web development, video production, and influencer marketing.";
+    "Digital Corvids is a Jaipur-based digital marketing agency for Amazon, Meta and Google ads, SEO, social media marketing, web development, video production, and influencer marketing.";
 
 export const MARKETING_EMAIL = "flytheraven@digitalcorvids.com";
 export const MARKETING_PHONE = "+91-8003177679";
@@ -94,6 +94,21 @@ const DEFAULT_TWITTER_IMAGE_PATH = "/og-image";
 
 const marketingOfferCatalog = [
     {
+        name: "Performance Marketing",
+        url: "/services/performance-marketing",
+        serviceType: "Performance Marketing",
+    },
+    {
+        name: "Amazon Ads Management",
+        url: "/services/amazon-ads",
+        serviceType: "Amazon Advertising",
+    },
+    {
+        name: "Meta Ads (Facebook and Instagram Ads)",
+        url: "/services/meta-ads",
+        serviceType: "Social Media Advertising",
+    },
+    {
         name: "SEO Services",
         url: "/services/seo",
         serviceType: "Search Engine Optimization",
@@ -102,11 +117,6 @@ const marketingOfferCatalog = [
         name: "AI SEO and GEO",
         url: "/services/ai-seo",
         serviceType: "AI Search Optimization (GEO)",
-    },
-    {
-        name: "PPC Advertising",
-        url: "/services/ppc",
-        serviceType: "Paid Search and Paid Media Advertising",
     },
     {
         name: "Social Media Marketing",
@@ -338,6 +348,9 @@ export function getMarketingOrganizationJsonLd() {
             "Digital marketing strategy",
             "Search engine optimization",
             "Generative engine optimization (GEO)",
+            "Performance marketing",
+            "Amazon advertising",
+            "Meta (Facebook and Instagram) advertising",
             "Paid media advertising",
             "Social media marketing",
             "Website development",
@@ -348,7 +361,10 @@ export function getMarketingOrganizationJsonLd() {
         serviceType: [
             "Search Engine Optimization",
             "AI Search Optimization",
-            "PPC Advertising",
+            "Performance Marketing",
+            "Amazon Advertising",
+            "Social Media Advertising",
+            "Pay-Per-Click Advertising",
             "Social Media Marketing",
             "Web Development",
             "Video Production",
@@ -393,7 +409,7 @@ export function getMarketingContactPageJsonLd() {
         name: "Contact Digital Corvids",
         url: marketingAbsoluteUrl("/contact"),
         description:
-            "Contact Digital Corvids in Jaipur or Bengaluru for SEO, PPC, social media marketing, web development, video production, and influencer marketing support.",
+            "Contact Digital Corvids in Jaipur or Bengaluru for Amazon, Meta and Google ads, SEO, social media marketing, web development, video production, and influencer marketing support.",
         inLanguage: "en-IN",
         isPartOf: {
             "@id": `${MARKETING_SITE_URL}/#website`,

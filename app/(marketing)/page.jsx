@@ -20,13 +20,14 @@ import { MOBILE_SCROLLER, MOBILE_SCROLLER_ITEM, PageSection, SectionIntro } from
 import { getMarketingBlogLinks } from "@/lib/marketing-blog-links";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
 import { serializeMarketingJsonLd } from "@/lib/marketing-seo";
+import { AMAZON_ADS_DETAILS } from "@/lib/marketing-service-pages/amazon-ads";
 
 // Common questions, answered from what the rest of the site already says.
 const homeFaqs = [
   {
     question: "What does Digital Corvids do?",
     answer:
-      "We are a digital marketing agency in Jaipur. We plan and run SEO, Google and Meta ads, social media, websites, video and influencer campaigns for small and growing businesses, and show you the enquiries each one brings in.",
+      "We are a digital marketing agency in Jaipur. We plan and run Amazon, Meta and Google ads, SEO, social media, websites, video and influencer campaigns for small and growing businesses, and show you the sales and enquiries each one brings in.",
   },
   {
     question: "How much does digital marketing cost?",
@@ -88,7 +89,7 @@ const HeroSection = async () => {
             <span className="block text-white text-[clamp(1.5rem,6vw,5rem)] leading-[0.9]">
               More customers from
             </span>{" "}
-            <span className="sr-only">Google search, paid ads, social media, your website, video ads and influencers</span>{" "}
+            <span className="sr-only">Amazon ads, Meta ads, Google search, social media, your website, video ads and influencers</span>{" "}
 
             {/* One service at a time, lifting up (the list above is for screen readers) */}
             <span aria-hidden="true" className="block relative h-[1.45em] overflow-hidden text-[clamp(1.5rem,6vw,5rem)] leading-[1] mt-1 sm:mt-2 font-bold text-[#F5EE30]">
@@ -97,8 +98,8 @@ const HeroSection = async () => {
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-gray-300 sm:mt-6 sm:text-lg md:text-xl">
-            We plan and run SEO, Google and Meta ads, social media, websites and video for small and growing
-            businesses, and show you the enquiries each one brings in.
+            We plan and run Amazon, Meta and Google ads, SEO, social media, websites and video for small and growing
+            businesses, and show you the sales and enquiries each one brings in.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
@@ -145,12 +146,37 @@ const HeroSection = async () => {
         </div>
       </section>
 
+      {/* Amazon ads, our strongest service, gets its own band near the top */}
+      <section aria-labelledby="home-amazon" className="bg-[#F5EE30] px-[var(--site-gutter)] py-12 text-black sm:py-14">
+        <div className="mx-auto grid max-w-[var(--site-content)] items-center gap-6 md:grid-cols-[auto_1fr_auto] md:gap-10">
+          <p aria-hidden="true" className="m-0 font-suifak leading-[0.8] text-[clamp(4.5rem,12vw,8rem)]">
+            {AMAZON_ADS_DETAILS.proof.stat}
+          </p>
+          <div>
+            <p className="m-0 font-glacial-bold text-xs uppercase tracking-[0.3em] text-black/60">Our strongest service</p>
+            <h2 id="home-amazon" className="mt-2 text-3xl font-bold uppercase leading-tight sm:text-4xl">
+              Amazon ads with a <span className="whitespace-nowrap">#1 Best Seller</span> result
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-black/75 sm:text-lg">
+              {AMAZON_ADS_DETAILS.proof.text} Sponsored Products, Brands and Display campaigns, managed every week for sales
+              and ACoS.
+            </p>
+          </div>
+          <div>
+            <ButtonLink href="/services/amazon-ads" variant="dark" arrow>
+              Explore Amazon ads
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
       {/* Services: illustrated cards over the black-and-white desk photo */}
       <section aria-labelledby="home-services" className="bg-black text-white">
         <div className="px-[var(--site-gutter)] pt-14 sm:pt-16 lg:pt-20">
           <div className="mx-auto max-w-[var(--site-content)]">
             <SectionIntro id="home-services" eyebrow="Services" title="Your Growth, Fuelled By" accent="Our Expertise">
-              Six services, one team. Not sure where to start? Ask for a free plan and we will suggest the right mix.
+              Eight services, one team, with Amazon, Meta and Google ads up front. Not sure where to start? Ask for a free
+              plan and we will suggest the right mix.
               <span className="mt-4 block">
                 <ButtonLink href="/services" variant="text" arrow>
                   All services

@@ -5,6 +5,7 @@ import path from "node:path";
 
 import nextConfig from "../next.config";
 import { MARKETING_PRODUCTS, MARKETING_PRODUCT_PATH_PREFIXES } from "../lib/marketing-products";
+import { MARKETING_SERVICE_PAGES } from "../lib/marketing-service-pages";
 
 const ROOT = process.cwd();
 const MARKETING_APP = path.join(ROOT, "app", "(marketing)");
@@ -67,7 +68,9 @@ test("the Services menu lists only marketing services", () => {
   const servicesList = navigation.slice(navigation.indexOf("const servicesList"), navigation.indexOf("];") + 2);
   const hrefs = [...servicesList.matchAll(/href: "([^"]+)"/g)].map((match) => match[1]);
 
-  assert.equal(hrefs.length, 6);
+  // Exactly the service pages (AI SEO and Industries are added from their
+  // own data, not as literal links).
+  assert.deepEqual([...hrefs].sort(), MARKETING_SERVICE_PAGES.map((page) => page.path).sort());
   for (const href of hrefs) {
     assert.match(href, /^\/services\/[a-z-]+$/, `${href} is a service page`);
   }

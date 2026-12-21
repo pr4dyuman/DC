@@ -1,0 +1,66 @@
+<svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Amazon ads card illustration: a sponsored #1 product on a tablet, a cart, and rising sales. Same palette as the other service illustrations. -->
+  <g stroke="#262626" stroke-linecap="round" stroke-linejoin="round">
+    <!-- rising sales bars -->
+    <rect x="434" y="74" width="24" height="42" rx="4" fill="#F5EE30" stroke-width="5"/>
+    <rect x="468" y="52" width="24" height="64" rx="4" fill="#F5EE30" stroke-width="5"/>
+    <rect x="502" y="26" width="24" height="90" rx="4" fill="#F5EE30" stroke-width="5"/>
+    <path d="M420 66 C452 60 478 40 520 12" stroke-width="5"/>
+    <path d="M500 12 H522 V34" stroke-width="5"/>
+
+    <!-- tablet -->
+    <rect x="104" y="126" width="392" height="300" rx="24" fill="white" stroke-width="8"/>
+    <circle cx="136" cy="152" r="5" fill="#262626" stroke="none"/>
+    <circle cx="156" cy="152" r="5" fill="#262626" stroke="none"/>
+    <circle cx="176" cy="152" r="5" fill="#262626" stroke="none"/>
+    <rect x="200" y="140" width="270" height="26" rx="13" fill="white" stroke-width="4"/>
+    <circle cx="218" cy="153" r="6" fill="none" stroke-width="3.5"/>
+    <path d="M223 158 L229 164" stroke-width="3.5"/>
+    <path d="M240 153 H360" stroke-width="4" stroke-opacity="0.35"/>
+
+    <!-- product card -->
+    <rect x="132" y="186" width="156" height="210" rx="16" fill="#F5EE30" stroke-width="5"/>
+    <rect x="183" y="236" width="54" height="116" rx="14" fill="white" stroke-width="5"/>
+    <rect x="196" y="216" width="28" height="22" rx="5" fill="#262626" stroke="none"/>
+    <rect x="190" y="284" width="40" height="24" rx="5" fill="#F5EE30" stroke-width="3.5"/>
+    <path d="M196 326 H224" stroke-width="3.5"/>
+
+    <!-- #1 rosette -->
+    <path d="M262 236 L250 286 L268 276 L278 292 L284 244 Z" fill="white" stroke-width="5"/>
+    <path d="M300 236 L312 286 L294 276 L284 292 L278 244 Z" fill="white" stroke-width="5"/>
+    <circle cx="281" cy="218" r="36" fill="#F5EE30" stroke-width="6"/>
+    <path d="M267 205 L263 231 M279 205 L275 231 M260 213 H284 M258 224 H282" stroke-width="4.5"/>
+    <path d="M295 204 V232 M295 204 L289 210" stroke-width="4.5"/>
+
+    <!-- listing details -->
+    <g transform="translate(12 0)">
+    <path d="M316 206 H462" stroke-width="9"/>
+    <path d="M316 230 H426" stroke-width="7" stroke-opacity="0.35"/>
+    <g fill="#F5EE30" stroke-width="3.5">
+      <path d="M326 254 L330.9 264.2 L342 265.6 L333.8 273.2 L335.9 284.2 L326 278.8 L316.1 284.2 L318.2 273.2 L310 265.6 L321.1 264.2 Z"/>
+      <path d="M356 254 L360.9 264.2 L372 265.6 L363.8 273.2 L365.9 284.2 L356 278.8 L346.1 284.2 L348.2 273.2 L340 265.6 L351.1 264.2 Z"/>
+      <path d="M386 254 L390.9 264.2 L402 265.6 L393.8 273.2 L395.9 284.2 L386 278.8 L376.1 284.2 L378.2 273.2 L370 265.6 L381.1 264.2 Z"/>
+      <path d="M416 254 L420.9 264.2 L432 265.6 L423.8 273.2 L425.9 284.2 L416 278.8 L406.1 284.2 L408.2 273.2 L400 265.6 L411.1 264.2 Z"/>
+      <path d="M446 254 L450.9 264.2 L462 265.6 L453.8 273.2 L455.9 284.2 L446 278.8 L436.1 284.2 L438.2 273.2 L430 265.6 L441.1 264.2 Z"/>
+    </g>
+    <rect x="316" y="304" width="86" height="32" rx="16" fill="#262626" stroke="none"/>
+    <path d="M334 320 H384" stroke="#F5EE30" stroke-width="6"/>
+    <rect x="316" y="352" width="112" height="26" rx="13" fill="white" stroke-width="4"/>
+    <path d="M332 365 H412" stroke-width="4" stroke-opacity="0.5"/>
+    </g>
+
+    <!-- cart with a parcel -->
+    <rect x="128" y="430" width="92" height="66" rx="6" fill="#F5EE30" stroke-width="6"/>
+    <path d="M128 452 H220 M174 430 V452" stroke-width="5"/>
+    <path d="M98 470 H262 L238 532 H120 Z" fill="white" stroke-width="7"/>
+    <path d="M48 448 H86 L120 532" stroke-width="8"/>
+    <path d="M138 490 V512 M162 490 V512 M186 490 V512 M210 490 V512" stroke-width="4" stroke-opacity="0.5"/>
+    <circle cx="140" cy="560" r="15" fill="#262626" stroke="none"/>
+    <circle cx="222" cy="560" r="15" fill="#262626" stroke="none"/>
+
+    <!-- sparkles and squiggle -->
+    <path d="M70 160 L76 176 L92 182 L76 188 L70 204 L64 188 L48 182 L64 176 Z" fill="#F5EE30" stroke-width="3.5"/>
+    <path d="M548 236 L552 248 L564 252 L552 256 L548 268 L544 256 L532 252 L544 248 Z" fill="#F5EE30" stroke-width="3.5"/>
+    <path d="M318 488 C350 462 372 520 404 494 C436 468 456 524 490 496 C510 480 528 488 540 470" stroke="#F5EE30" stroke-width="7"/>
+  </g>
+</svg>

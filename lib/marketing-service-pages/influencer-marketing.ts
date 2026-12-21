@@ -171,9 +171,9 @@ const page: ServicePageData = {
             description: "Create high-quality campaign assets around creator stories."
         },
         {
-            title: "PPC Advertising",
-            href: "/services/ppc",
-            description: "Amplify influencer content with measurable paid campaigns."
+            title: "Meta Ads",
+            href: "/services/meta-ads",
+            description: "Run the best creator content as Facebook and Instagram ads."
         },
         {
             title: "Web Development",

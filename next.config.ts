@@ -54,7 +54,7 @@ const nextConfig: NextConfig = {
       { source: '/search-engine-optimization.html', destination: '/services/seo', statusCode: 301 },
       { source: '/web-development.html', destination: '/services/web-development', statusCode: 301 },
       { source: '/seo.html', destination: '/services/seo', statusCode: 301 },
-      { source: '/ppc.html', destination: '/services/ppc', statusCode: 301 },
+      { source: '/ppc.html', destination: '/services/performance-marketing', statusCode: 301 },
       { source: '/social-media-marketing.html', destination: '/services/social-media-marketing', statusCode: 301 },
       { source: '/video-production.html', destination: '/services/video-production-ad', statusCode: 301 },
       { source: '/influencer-marketing.html', destination: '/services/influencer-marketing', statusCode: 301 },
@@ -63,6 +63,8 @@ const nextConfig: NextConfig = {
       { source: '/services/manage-company', destination: '/agency-os', statusCode: 301 },
       // AI Blogger moved to its own website.
       { source: '/services/ai-blogger', destination: 'https://zseo.ai', statusCode: 301 },
+      // PPC became Performance Marketing (Google, Meta and Amazon ads).
+      { source: '/services/ppc', destination: '/services/performance-marketing', statusCode: 301 },
       // Retired blog posts: older redirects and the 2026-10 content cleanup
       // (see lib/marketing-blog-cleanup.ts).
       ...Object.entries({ ...removedBlogPosts.legacyRedirects, ...removedBlogPosts.redirects }).map(

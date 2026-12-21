@@ -183,8 +183,8 @@ const page: ServicePageData = {
             description: "Build fast, crawlable, conversion-ready websites."
         },
         {
-            title: "PPC Advertising",
-            href: "/services/ppc",
+            title: "Performance Marketing",
+            href: "/services/performance-marketing",
             description: "Pair organic growth with immediate paid search demand."
         },
         {

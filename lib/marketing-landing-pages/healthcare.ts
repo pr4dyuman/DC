@@ -178,8 +178,8 @@ const page: LandingPageData = {
             description: "Local SEO and Google Business Profile work for each location.",
         },
         {
-            title: "Google Ads & PPC",
-            href: "/services/ppc",
+            title: "Google Ads & Performance Marketing",
+            href: "/services/performance-marketing",
             description: "Search campaigns for treatments and specialities.",
         },
         {

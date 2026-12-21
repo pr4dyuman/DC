@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 
 // Completes the homepage headline "More customers from …": one word per
-// service, so the rotation shows what Digital Corvids actually does.
+// service, so the rotation shows what Digital Corvids actually does. Amazon,
+// our strongest service, comes first (it is the word shown on load). Keep the
+// screen-reader list in app/(marketing)/page.jsx in step.
 const words = [
+  "Amazon Ads",
+  "Meta Ads",
   "Google Search",
-  "Paid Ads",
   "Social Media",
   "Your Website",
   "Video Ads",

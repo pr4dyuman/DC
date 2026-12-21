@@ -165,6 +165,12 @@ export default function MobileNavigation({ servicesList, productsList }) {
                   onClick={closeMenu}
                 >
                   {service.name}
+                  {service.badge ? (
+                    <span className="ml-2 rounded-full bg-[#F5EE30] px-2 py-0.5 text-[10px] font-bold leading-4 text-black">
+                      {service.badge}
+                      <span className="sr-only"> (our top service)</span>
+                    </span>
+                  ) : null}
                 </Link>
               ))}
             </MobileSubmenu>

@@ -24,7 +24,7 @@ const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5EE30]";
 
 // A compact list of links, one row each (related services, blog guides).
-function LinkList({ items }) {
+export function LinkList({ items }) {
   return (
     <ul className="m-0 mt-6 list-none border-t border-white/10 p-0">
       {items.map((item) => {
@@ -70,7 +70,9 @@ function LinkList({ items }) {
 
 const SERVICES_PARENT = { name: "Services", path: "/services" };
 
-function getStructuredData(service, parent) {
+// Service, breadcrumb and FAQ data for search engines. Also used by the
+// Amazon Ads page, which has its own layout.
+export function getServicePageStructuredData(service, parent = SERVICES_PARENT) {
   return [
     getMarketingServiceJsonLd({
       name: service.seo.name,
@@ -101,7 +103,7 @@ export default function ServicePage({ service }) {
     <main className="bg-black text-white">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeMarketingJsonLd(getStructuredData(service, parent)) }}
+        dangerouslySetInnerHTML={{ __html: serializeMarketingJsonLd(getServicePageStructuredData(service, parent)) }}
       />
 
       <PageHero

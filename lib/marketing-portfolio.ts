@@ -53,8 +53,8 @@ export const PORTFOLIO_SERVICES: PortfolioService[] = [
     {
         id: "ads",
         label: "Ads",
-        href: "/services/ppc",
-        description: "Google and Meta campaigns measured on leads and cost.",
+        href: "/services/performance-marketing",
+        description: "Amazon, Meta and Google campaigns measured on sales, leads and cost.",
     },
     {
         id: "video",

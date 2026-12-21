@@ -60,7 +60,14 @@ test("the business data Google reads has both offices, the hours, both numbers a
 });
 
 test("monthly services show the starting price; websites and video stay a custom quote", () => {
-  for (const slug of ["seo", "ppc", "social-media-marketing", "influencer-marketing"]) {
+  for (const slug of [
+    "performance-marketing",
+    "amazon-ads",
+    "meta-ads",
+    "seo",
+    "social-media-marketing",
+    "influencer-marketing",
+  ]) {
     assert.equal(getMarketingServicePage(slug)?.pricing.from, "₹49,999 a month", slug);
   }
   assert.equal(MARKETING_AI_SEO_PAGE.pricing.from, "₹49,999 a month");

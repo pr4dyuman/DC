@@ -157,9 +157,9 @@ const page: ServicePageData = {
     ],
     relatedLinks: [
         {
-            title: "PPC Advertising",
-            href: "/services/ppc",
-            description: "Scale demand with paid search and performance campaigns."
+            title: "Meta Ads",
+            href: "/services/meta-ads",
+            description: "Facebook and Instagram ads that turn your audience into buyers."
         },
         {
             title: "Influencer Marketing",

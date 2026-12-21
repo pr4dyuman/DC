@@ -10,24 +10,33 @@ import { MARKETING_PHONE_E164 } from "@/lib/marketing-seo";
  * which service it is about.
  */
 export const MARKETING_CONTACT_SERVICES = [
+    { slug: "performance-marketing", label: "performance marketing" },
+    { slug: "amazon-ads", label: "Amazon ads" },
+    { slug: "meta-ads", label: "Meta (Facebook and Instagram) ads" },
     { slug: "seo", label: "SEO" },
-    { slug: "ppc", label: "PPC advertising" },
     { slug: "social-media-marketing", label: "social media marketing" },
+    { slug: "influencer-marketing", label: "influencer marketing" },
     { slug: "web-development", label: "web development" },
     { slug: "video-production-ad", label: "video production" },
-    { slug: "influencer-marketing", label: "influencer marketing" },
 ] as const;
 
 export type MarketingContactServiceSlug = (typeof MARKETING_CONTACT_SERVICES)[number]["slug"];
 
 export const MARKETING_CONTACT_PLAN_INTENT = "plan";
 
+// Older links name services that have since moved (/services/ppc became
+// /services/performance-marketing); they still fill in the form.
+const RENAMED_CONTACT_SERVICES: Record<string, MarketingContactServiceSlug> = {
+    ppc: "performance-marketing",
+};
+
 export function getMarketingContactService(slug: string | null | undefined) {
     if (!slug) {
         return undefined;
     }
 
-    return MARKETING_CONTACT_SERVICES.find((service) => service.slug === slug);
+    const current = RENAMED_CONTACT_SERVICES[slug] ?? slug;
+    return MARKETING_CONTACT_SERVICES.find((service) => service.slug === current);
 }
 
 export function getMarketingContactHref(

@@ -104,7 +104,7 @@ Also:
      service page.
    - ~~Fix or unpublish `local-service-ads-vs-google-business-plumber-leads`,
      which is about the US only.~~ Done 10 November: it now redirects to
-     `/services/ppc`.
+     `/services/ppc` (since 21 December, `/services/performance-marketing`).
    - Fix or unpublish `2026-social-media-marketing-trends-…`, which
      recommends TikTok (banned in India since 2020).
    - Fix the garbled heading in the Jaipur SEO post ("A a structured

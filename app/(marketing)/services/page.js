@@ -31,8 +31,8 @@ export default function Services() {
         title="Services"
         intro={
           <p className="m-0">
-            Marketing and websites for small and growing businesses: websites, search, social, ads, video and creator
-            campaigns, planned together so each one makes the others work harder.
+            Marketing and websites for small and growing businesses: Amazon, Meta and Google ads, search, social,
+            websites, video and creator campaigns, planned together so each one makes the others work harder.
           </p>
         }
         actions={
@@ -49,7 +49,7 @@ export default function Services() {
       />
 
       <PageSection labelledBy="services-list" bordered={false}>
-        <SectionIntro id="services-list" eyebrow="Our Services" title="Six Services," accent="One Team">
+        <SectionIntro id="services-list" eyebrow="Our Services" title="Eight Services," accent="One Team">
           Not sure which you need? Ask for a free plan and we will suggest the right mix.
         </SectionIntro>
         <ServiceRows />
