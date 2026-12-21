@@ -3,9 +3,12 @@ import { buildMarketingMetadata } from "@/lib/marketing-seo";
 import type { ServicePageData } from "@/lib/marketing-service-pages";
 
 import aiSeo from "./ai-seo";
+import d2cEcommerce from "./d2c-ecommerce";
+import fashion from "./fashion";
 import healthcare from "./healthcare";
 import hotels from "./hotels";
 import jewellery from "./jewellery";
+import skincareBeauty from "./skincare-beauty";
 import { MARKETING_INDUSTRIES_PARENT_PATH } from "./shared";
 
 /**
@@ -39,7 +42,8 @@ export const MARKETING_INDUSTRIES_PARENT = { name: "Industries", path: MARKETING
 export const MARKETING_AI_SEO_PAGE: LandingPageData = aiSeo;
 
 /** Shown on /industries in this order. */
-export const MARKETING_INDUSTRY_PAGES: LandingPageData[] = [jewellery, healthcare, hotels];
+// Brands that sell online first (the owner's main clients), then the rest.
+export const MARKETING_INDUSTRY_PAGES: LandingPageData[] = [d2cEcommerce, skincareBeauty, fashion, jewellery, healthcare, hotels];
 
 export const MARKETING_LANDING_PAGES: LandingPageData[] = [MARKETING_AI_SEO_PAGE, ...MARKETING_INDUSTRY_PAGES];
 

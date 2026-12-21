@@ -6,10 +6,12 @@ import ServiceCaseStudies from "@/components/marketing/portfolio/ServiceCaseStud
 import ButtonLink from "@/components/marketing/ui/ButtonLink";
 import CtaBand from "@/components/marketing/ui/CtaBand";
 import FaqList, { getFaqJsonLd } from "@/components/marketing/ui/FaqList";
+import NumbersRow from "@/components/marketing/ui/NumbersRow";
 import PageHero from "@/components/marketing/ui/PageHero";
 import { Eyebrow, PageSection, SectionIntro, TwoToneTitle } from "@/components/marketing/ui/PageSection";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
 import { getServicePageContactService } from "@/lib/marketing-service-pages";
+import { MARKETING_HEADLINE_NUMBERS } from "@/lib/marketing-stats";
 import {
   getMarketingBreadcrumbJsonLd,
   getMarketingServiceJsonLd,
@@ -130,6 +132,12 @@ export default function ServicePage({ service }) {
           </>
         }
       />
+
+      {/* The owner's numbers, before any more words */}
+      <div className="px-[var(--site-gutter)] pt-10 sm:pt-12">
+        <h2 className="sr-only">Digital Corvids in numbers</h2>
+        <NumbersRow items={MARKETING_HEADLINE_NUMBERS} className="mx-auto max-w-[var(--site-content)]" />
+      </div>
 
       <PageSection labelledBy="service-audience" bordered={false}>
         <SectionIntro id="service-audience" eyebrow="Who It's For" title="Built For Businesses" accent="Like Yours" />

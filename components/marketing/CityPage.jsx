@@ -4,6 +4,7 @@ import { ArrowRight, Clock, MapPin, Phone } from "lucide-react";
 import ButtonLink from "@/components/marketing/ui/ButtonLink";
 import CtaBand from "@/components/marketing/ui/CtaBand";
 import FaqList, { getFaqJsonLd } from "@/components/marketing/ui/FaqList";
+import NumbersRow from "@/components/marketing/ui/NumbersRow";
 import { Breadcrumbs } from "@/components/marketing/ui/PageHero";
 import { PageSection, SectionIntro } from "@/components/marketing/ui/PageSection";
 import { MARKETING_CITY_PAGES, getMarketingCityOffice } from "@/lib/marketing-cities";
@@ -21,20 +22,13 @@ import {
   serializeMarketingJsonLd,
 } from "@/lib/marketing-seo";
 import { MARKETING_SERVICE_PAGES } from "@/lib/marketing-service-pages";
-import { MARKETING_CLIENT_INDUSTRIES, MARKETING_STATS, formatMarketingStat } from "@/lib/marketing-stats";
+import { MARKETING_CLIENT_INDUSTRIES, MARKETING_HEADLINE_NUMBERS } from "@/lib/marketing-stats";
 
 // /locations/<city>: one page per office (lib/marketing-cities.ts). Numbers
 // first, a line of text per section, the office's own address and hours.
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5EE30]";
-
-const CITY_NUMBERS = [
-  { value: "#1", label: "Amazon Best Seller result", highlight: true },
-  { value: formatMarketingStat(MARKETING_STATS.adSpend), label: MARKETING_STATS.adSpend.label },
-  { value: formatMarketingStat(MARKETING_STATS.happyClients), label: MARKETING_STATS.happyClients.label },
-  { value: formatMarketingStat(MARKETING_STATS.years), label: MARKETING_STATS.years.label },
-];
 
 function getStructuredData(page, office) {
   const url = `${MARKETING_SITE_URL}${page.path}`;
@@ -141,20 +135,7 @@ export default function CityPage({ page }) {
             </div>
           </div>
 
-          <dl className="m-0 mt-12 grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-4">
-            {CITY_NUMBERS.map((item) => (
-              <div key={item.label} className="flex flex-col-reverse justify-end gap-2 bg-black p-5 sm:p-6">
-                <dt className="text-xs font-bold uppercase leading-5 tracking-[0.12em] text-white/70">{item.label}</dt>
-                <dd
-                  className={`m-0 font-suifak leading-none text-[clamp(2.4rem,4vw,3.5rem)] ${
-                    item.highlight ? "text-[#F5EE30]" : "text-white"
-                  }`}
-                >
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <NumbersRow items={MARKETING_HEADLINE_NUMBERS} className="mt-12" />
         </div>
       </section>
 
