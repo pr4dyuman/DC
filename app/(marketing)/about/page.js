@@ -9,6 +9,7 @@ import PageHero from "@/components/marketing/ui/PageHero";
 import { Eyebrow, PageSection, TwoToneTitle } from "@/components/marketing/ui/PageSection";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
 import { getMarketingBreadcrumbJsonLd, serializeMarketingJsonLd } from "@/lib/marketing-seo";
+import { MARKETING_STATS } from "@/lib/marketing-stats";
 
 // Metadata is in ./layout.js.
 const structuredData = [
@@ -18,12 +19,13 @@ const structuredData = [
   ]),
 ];
 
-// The figures the homepage also shows, plus two more about the team.
+// The figures the homepage also shows, plus two more about the team
+// (lib/marketing-stats.ts).
 const stats = [
-  { label: "Happy clients", end: 100, suffix: "+" },
-  { label: "Ad spend managed", end: 100, prefix: "₹", suffix: "L+" },
-  { label: "E-com partners", end: 10, suffix: "+" },
-  { label: "Team members", end: 25, suffix: "+" },
+  MARKETING_STATS.happyClients,
+  MARKETING_STATS.adSpend,
+  MARKETING_STATS.ecomPartners,
+  MARKETING_STATS.team,
 ];
 
 const objectives = [

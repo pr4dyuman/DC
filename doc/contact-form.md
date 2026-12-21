@@ -14,6 +14,13 @@ and the lead emails were failing.
 3. Then two emails go out through Brevo: the lead details to the leads inbox,
    and a thank-you to the visitor. Each submission shows whether they were
    sent, and the exact error if not, with the fix underneath.
+4. Three optional answers help you prioritise: **What do you need?** (a
+   service, or "Not sure yet"; a link from a service page picks it for the
+   visitor), **Monthly budget** (ad spend plus our fee) and **Website or
+   Amazon store link**. They show above the message in Super Admin and in the
+   lead email, and the service goes in the email's subject. The lists live in
+   `lib/marketing-contact.ts`. (The hidden `website` field is the bot trap;
+   the real link field is `siteUrl`.)
 
 ## Spam protection
 

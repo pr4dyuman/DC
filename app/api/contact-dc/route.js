@@ -12,6 +12,11 @@ import {
   verifyContactFormToken,
 } from '@/lib/contact-spam';
 import { verifyTurnstileToken } from '@/lib/turnstile';
+import {
+  getMarketingContactBudget,
+  normaliseMarketingContactLink,
+  normaliseMarketingContactServiceChoice,
+} from '@/lib/marketing-contact';
 
 const MAX_CONTACT_REQUESTS_PER_DAY = 3;
 const DUPLICATE_MESSAGE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
@@ -221,6 +226,10 @@ export async function POST(request) {
     // Parse request body
     const body = await request.json();
     let { fullName, email, phone, companyName, message, website, formToken, turnstileToken } = body;
+    // Optional answers: unknown values are dropped, not refused.
+    const service = normaliseMarketingContactServiceChoice(body.service);
+    const budget = getMarketingContactBudget(body.budget)?.value ?? '';
+    const siteUrl = normaliseMarketingContactLink(body.siteUrl);
 
     // Honeypot field: real users never see or fill this.
     if (typeof website === 'string' && website.trim()) {
@@ -333,6 +342,9 @@ export async function POST(request) {
       phone,
       companyName: companyName || '',
       message,
+      ...(service ? { service } : {}),
+      ...(budget ? { budget } : {}),
+      ...(siteUrl ? { siteUrl } : {}),
       source,
       spam: spamCheck.isSpam,
       spamScore: spamCheck.score,
@@ -354,7 +366,7 @@ export async function POST(request) {
     try {
       const [userEmailResult, adminEmailResult] = await Promise.allSettled([
         sendUserThankYouEmail({ fullName, email }),
-        sendAdminNotificationEmail({ fullName, email, phone, companyName, message })
+        sendAdminNotificationEmail({ fullName, email, phone, companyName, message, service, budget, siteUrl })
       ]);
 
       // Log email results

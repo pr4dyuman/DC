@@ -11,19 +11,21 @@ const page: LandingPageData = {
     parent: { name: "Services", path: "/services" },
     contactService: "seo",
     navLabel: "AI SEO & GEO",
-    metaTitle: "AI SEO Company in Jaipur | GEO & LLM SEO | Digital Corvids",
+    metaTitle: "AI SEO Company in Jaipur & Bengaluru | GEO & LLM SEO",
     metaDescription:
-        "AI SEO in Jaipur: we check what ChatGPT, Gemini and Google's AI Overviews say about your business, then fix it with answer-ready pages, schema and citations.",
+        "AI SEO in Jaipur and Bengaluru: we check what ChatGPT, Gemini and Google's AI Overviews say about your business, then fix it with answer-ready pages and schema.",
     keywords: [
         "AI SEO company in Jaipur",
         "AI SEO services in Jaipur",
         "LLM SEO company in Jaipur",
         "AI SEO expert in Jaipur",
+        "AI SEO company in Bengaluru",
+        "AI SEO services in Bangalore",
         "generative engine optimization",
         "GEO services",
     ],
-    title: "AI SEO Services in Jaipur",
-    titleParts: ["AI SEO Services", "in Jaipur"],
+    title: "AI SEO Services in Jaipur & Bengaluru",
+    titleParts: ["AI SEO Services", "in Jaipur & Bengaluru"],
     cardTitle: ["AI SEO", "& GEO"],
     titleSize: "md",
     eyebrow: "Get named in AI answers",
@@ -46,7 +48,7 @@ const page: LandingPageData = {
     audience: [
         {
             title: "Businesses customers ask AI about",
-            text: "Clinics, restaurants, schools, shops and service firms whose customers now ask an AI assistant “who is the best … in Jaipur?” before they call anyone.",
+            text: "Clinics, restaurants, schools, shops and service firms whose customers now ask an AI assistant “who is the best … in my city?” before they call anyone.",
         },
         {
             title: "Brands AI describes wrongly",
@@ -169,13 +171,13 @@ const page: LandingPageData = {
             answer: "Plans start from ₹49,999 a month. The final price depends on how many questions and competitors we track and how much content your website needs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything.",
         },
         {
-            question: "Do you offer AI SEO outside Jaipur?",
-            answer: "Yes. We have offices in C Scheme, Jaipur and HSR Layout, Bengaluru, and work with businesses across India.",
+            question: "Do you offer AI SEO outside Jaipur and Bengaluru?",
+            answer: "Yes. Our offices are in C Scheme, Jaipur and HSR Layout, Bengaluru, and we work with businesses across India.",
         },
     ],
     relatedLinks: [
         {
-            title: "SEO Services In Jaipur",
+            title: "SEO Services In Jaipur & Bengaluru",
             href: "/services/seo",
             description: "The Google rankings that AI answers build on.",
         },
@@ -216,9 +218,9 @@ const page: LandingPageData = {
         text: "Tell us about your business and we will suggest where AI SEO can help first, free of charge.",
     },
     seo: {
-        name: "AI SEO Services in Jaipur",
+        name: "AI SEO Services in Jaipur and Bengaluru",
         description:
-            "AI SEO and generative engine optimization (GEO) in Jaipur: AI visibility audits, answer-ready content, structured data and citations so ChatGPT, Google's AI Overviews and Perplexity mention your business.",
+            "AI SEO and generative engine optimization (GEO) in Jaipur and Bengaluru: AI visibility audits, answer-ready content, structured data and citations so ChatGPT, Google's AI Overviews and Perplexity mention your business.",
         serviceType: "AI Search Optimization (GEO)",
         breadcrumbName: "AI SEO",
     },

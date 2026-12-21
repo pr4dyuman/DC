@@ -227,6 +227,27 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
                                             )}
                                         </TableCell>
                                         <TableCell className="min-w-[300px] max-w-2xl">
+                                            {(submission.serviceLabel || submission.budgetLabel || submission.siteUrl) && (
+                                                <div className="mb-2 flex flex-wrap gap-1.5 text-xs">
+                                                    {submission.serviceLabel && (
+                                                        <span className="rounded-full bg-primary/10 px-2 py-0.5 font-medium text-foreground">Needs: {submission.serviceLabel}</span>
+                                                    )}
+                                                    {submission.budgetLabel && (
+                                                        <span className="rounded-full bg-muted px-2 py-0.5 text-foreground">Budget: {submission.budgetLabel}</span>
+                                                    )}
+                                                    {submission.siteUrl && (
+                                                        <a
+                                                            className="max-w-full truncate rounded-full bg-muted px-2 py-0.5 text-primary hover:underline"
+                                                            href={submission.siteUrl}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer nofollow"
+                                                            title={submission.siteUrl}
+                                                        >
+                                                            {submission.siteUrl.replace(/^https?:\/\//, "")}
+                                                        </a>
+                                                    )}
+                                                </div>
+                                            )}
                                             <div className="max-h-56 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-sm leading-6 text-foreground">
                                                 {submission.message}
                                                 {submission.spam && submission.spamReasons.length > 0 && (

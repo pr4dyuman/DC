@@ -274,7 +274,7 @@ export default function ManageCompanySection({
                     </div>
 
                     <p className="m-0 font-architects text-lg leading-snug sm:text-xl">
-                        made by Digital Corvids, a digital agency in Jaipur.
+                        made by Digital Corvids, a digital agency in Jaipur and Bengaluru.
                     </p>
                 </div>
             </div>

@@ -10,25 +10,27 @@ const page: LandingPageData = {
     parent: { name: "Industries", path: MARKETING_INDUSTRIES_PARENT_PATH },
     contactService: "seo",
     navLabel: "Hotels & homestays",
-    metaTitle: "Hotel SEO & Website Development in Jaipur | Digital Corvids",
+    metaTitle: "Hotel SEO & Website Development in Jaipur and Bengaluru",
     metaDescription:
-        "Hotel SEO and website development in Jaipur: direct-booking websites, Google Maps, photos, reels and ads for hotels, heritage properties and homestays.",
+        "Hotel SEO and websites in Jaipur and Bengaluru: direct-booking websites, Google Maps, photos, reels and ads for hotels, heritage properties and homestays.",
     keywords: [
         "SEO company for hotels in Jaipur",
         "website development company for hotels in Jaipur",
         "hotel website design Jaipur",
         "hotel digital marketing Jaipur",
+        "hotel SEO Bengaluru",
+        "hotel website design Bangalore",
         "hotel SEO",
     ],
-    title: "Hotel SEO & Websites in Jaipur",
-    titleParts: ["Hotel SEO & Websites", "in Jaipur"],
+    title: "Hotel SEO & Websites in Jaipur and Bengaluru",
+    titleParts: ["Hotel SEO & Websites", "in Jaipur and Bengaluru"],
     cardTitle: ["Hotels", "& Hospitality"],
     titleSize: "md",
     eyebrow: "For hotels, heritage stays and homestays",
     summary:
-        "Jaipur welcomes travellers from across India and the world, and most of them choose where to stay online. We build hotel websites with a booking engine for direct bookings, help your property show up on Google search and Maps, and create the photos, reels and ads that fill rooms in every season.",
+        "Jaipur welcomes tourists from across India and the world, Bengaluru welcomes business travellers all year, and most of them choose where to stay online. We build hotel websites with a booking engine for direct bookings, help your property show up on Google search and Maps, and create the photos, reels and ads that fill rooms in every season.",
     cardText:
-        "Direct-booking websites, hotel SEO, Google Maps, reels and ads for Jaipur hotels, heritage properties and homestays.",
+        "Direct-booking websites, hotel SEO, Google Maps, reels and ads for hotels, heritage properties and homestays in Jaipur and Bengaluru.",
     highlights: [
         "Direct-booking websites",
         "Hotel SEO and Google Maps",
@@ -72,7 +74,7 @@ const page: LandingPageData = {
             title: "Hotel SEO and Google Maps",
             heading: ["Hotel SEO", "& Google Maps"],
             image: "/seo4.svg",
-            text: "Be found when travellers search for a place to stay in Jaipur.",
+            text: "Be found when travellers search for a place to stay in Jaipur or Bengaluru.",
             items: [
                 "Google Business Profile with photos, amenities and reviews",
                 "Pages for the searches guests make, such as stays near landmarks",
@@ -99,7 +101,7 @@ const page: LandingPageData = {
             text: "Fill rooms in quiet months as well as peak season.",
             items: [
                 "Google Search ads for hotel searches",
-                "Meta ads for travellers planning a Jaipur trip",
+                "Meta ads for travellers planning a trip to your city",
                 "Campaigns for festivals, weddings and long weekends",
                 "Tracking of calls, enquiries and direct bookings",
             ],
@@ -147,7 +149,7 @@ const page: LandingPageData = {
         },
         {
             question: "What does hotel SEO include?",
-            answer: "Your Google Business Profile, a website page for each room type and experience, content for the searches travellers make about Jaipur, structured data, and the same details on booking sites and directories.",
+            answer: "Your Google Business Profile, a website page for each room type and experience, content for the searches travellers make about your city, structured data, and the same details on booking sites and directories.",
         },
         {
             question: "Can you add our booking engine to the website?",
@@ -162,13 +164,13 @@ const page: LandingPageData = {
             answer: "It depends on the size of the property and which channels you need. We price each plan after a free consultation, and you see the full plan and price before you commit to anything.",
         },
         {
-            question: "Do you work with hotels outside Jaipur?",
-            answer: "Yes. We have offices in C Scheme, Jaipur and HSR Layout, Bengaluru, and work with hotels and homestays across Rajasthan and the rest of India.",
+            question: "Do you work with hotels outside Jaipur and Bengaluru?",
+            answer: "Yes. Our offices are in C Scheme, Jaipur and HSR Layout, Bengaluru, and we work with hotels and homestays across India.",
         },
     ],
     relatedLinks: [
         {
-            title: "SEO Services In Jaipur",
+            title: "SEO Services In Jaipur & Bengaluru",
             href: "/services/seo",
             description: "Local SEO and Google Business Profile work.",
         },
@@ -214,9 +216,9 @@ const page: LandingPageData = {
         text: "Tell us about your property and we will suggest where to start, free of charge.",
     },
     seo: {
-        name: "Hotel SEO and Website Development in Jaipur",
+        name: "Hotel SEO and Website Development in Jaipur and Bengaluru",
         description:
-            "Direct-booking websites, hotel SEO, Google Maps, photos, reels and ads for hotels, heritage properties and homestays in Jaipur.",
+            "Direct-booking websites, hotel SEO, Google Maps, photos, reels and ads for hotels, heritage properties and homestays in Jaipur and Bengaluru.",
         serviceType: "Hotel website development and SEO",
         breadcrumbName: "Hotels",
     },

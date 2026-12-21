@@ -4,8 +4,8 @@ import type { ServicePageData } from "./index";
 const page: ServicePageData = {
     slug: "seo",
     path: "/services/seo",
-    title: "SEO Services in Jaipur",
-    titleParts: ["SEO Services", "in Jaipur"],
+    title: "SEO Services in Jaipur & Bengaluru",
+    titleParts: ["SEO Services", "in Jaipur & Bengaluru"],
     cardTitle: ["Search Engine", "Optimization"],
     titleSize: "md",
     eyebrow: "Rank higher, grow faster",
@@ -151,11 +151,11 @@ const page: ServicePageData = {
             answer: "Yes. We connect crawlability, speed, schema, and site structure with keyword strategy, landing page content, blog planning, and internal links."
         },
         {
-            question: "Can SEO help a Jaipur or India-focused business?",
+            question: "Can SEO help a business in Jaipur, Bengaluru or across India?",
             answer: "Yes. We can support local search visibility with location-aware landing pages, Google Business Profile alignment, service-page optimization, and relevant local content."
         },
         {
-            question: "How much do SEO services cost in Jaipur?",
+            question: "How much do SEO services cost in Jaipur and Bengaluru?",
             answer: "Plans start from ₹49,999 a month. The final price depends on how competitive your market is and how much work your website needs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything."
         },
         {
@@ -224,7 +224,7 @@ const page: ServicePageData = {
         text: "Let's discuss how our proven SEO strategies can help you outrank competitors and drive qualified organic traffic."
     },
     seo: {
-        name: "SEO Services in Jaipur",
+        name: "SEO Services in Jaipur and Bengaluru",
         description: "Improve organic visibility with Digital Corvids SEO services: technical SEO, keyword strategy, content planning, on-page optimization, local SEO, and transparent reporting.",
         serviceType: "Search Engine Optimization",
         breadcrumbName: "SEO Services"

@@ -4,8 +4,8 @@ import type { ServicePageData } from "./index";
 const page: ServicePageData = {
     slug: "video-production-ad",
     path: "/services/video-production-ad",
-    title: "Video Production & Ad Films in Jaipur",
-    titleParts: ["Video Production & Ad Films", "in Jaipur"],
+    title: "Video Production & Ad Films in Jaipur and Bengaluru",
+    titleParts: ["Video Production & Ad Films", "in Jaipur and Bengaluru"],
     cardTitle: ["Video Production", "& Ad Films"],
     titleSize: "md",
     eyebrow: "Story-led content",

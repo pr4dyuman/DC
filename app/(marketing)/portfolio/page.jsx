@@ -9,6 +9,7 @@ export const metadata = buildMarketingMetadata({
   keywords: [
     "Digital Corvids portfolio",
     "digital agency portfolio Jaipur",
+    "digital agency portfolio Bengaluru",
     "web app development portfolio",
     "website development portfolio",
     "ecommerce website portfolio",

@@ -13,23 +13,25 @@ const page: LandingPageData = {
     parent: { name: "Industries", path: MARKETING_INDUSTRIES_PARENT_PATH },
     contactService: "seo",
     navLabel: "Doctors & clinics",
-    metaTitle: "Digital Marketing for Doctors in Jaipur | Digital Corvids",
+    metaTitle: "Digital Marketing for Doctors in Jaipur & Bengaluru",
     metaDescription:
-        "Digital marketing for doctors, clinics and hospitals in Jaipur: websites, local SEO, Google Maps, reviews and appointment ads that follow healthcare rules.",
+        "Digital marketing for doctors and clinics in Jaipur and Bengaluru: websites, local SEO, Google Maps, reviews and appointment ads that follow healthcare rules.",
     keywords: [
         "digital marketing agency for doctors in Jaipur",
         "healthcare digital marketing agency in Jaipur",
         "best digital marketing agency for clinics in Jaipur",
         "hospital website development company in Jaipur",
         "SEO company for hospitals in Jaipur",
+        "digital marketing for doctors in Bengaluru",
+        "healthcare digital marketing agency in Bangalore",
     ],
-    title: "Digital Marketing for Doctors & Clinics in Jaipur",
-    titleParts: ["Digital Marketing for Doctors & Clinics", "in Jaipur"],
+    title: "Digital Marketing for Doctors & Clinics in Jaipur & Bengaluru",
+    titleParts: ["Digital Marketing for Doctors & Clinics", "in Jaipur & Bengaluru"],
     cardTitle: ["Doctors, Clinics", "& Hospitals"],
     titleSize: "md",
     eyebrow: "For doctors, clinics and hospitals",
     summary:
-        "Patients in Jaipur search Google and Maps before they book: for a dentist nearby, a skin clinic or the right specialist. We build clinic and hospital websites, grow your Google rankings and reviews, and run factual appointment campaigns that follow healthcare advertising rules.",
+        "Patients in Jaipur and Bengaluru search Google and Maps before they book: for a dentist nearby, a skin clinic or the right specialist. We build clinic and hospital websites, grow your Google rankings and reviews, and run factual appointment campaigns that follow healthcare advertising rules.",
     cardText:
         "Websites, local SEO, Google Maps, reviews and appointment campaigns for doctors, clinics and hospitals.",
     highlights: [
@@ -167,13 +169,13 @@ const page: LandingPageData = {
             answer: "It depends on your speciality, how many locations you have and which channels you need. We price each plan after a free consultation, and you see the full plan and price before you commit to anything.",
         },
         {
-            question: "Do you work with clinics outside Jaipur?",
-            answer: "Yes. We have offices in C Scheme, Jaipur and HSR Layout, Bengaluru, and work with clinics and hospitals across India.",
+            question: "Do you work with clinics outside Jaipur and Bengaluru?",
+            answer: "Yes. Our offices are in C Scheme, Jaipur and HSR Layout, Bengaluru, and we work with clinics and hospitals across India.",
         },
     ],
     relatedLinks: [
         {
-            title: "SEO Services In Jaipur",
+            title: "SEO Services In Jaipur & Bengaluru",
             href: "/services/seo",
             description: "Local SEO and Google Business Profile work for each location.",
         },
@@ -219,9 +221,9 @@ const page: LandingPageData = {
         text: "Tell us about your practice and we will suggest where to start, free of charge.",
     },
     seo: {
-        name: "Digital Marketing for Doctors and Clinics in Jaipur",
+        name: "Digital Marketing for Doctors and Clinics in Jaipur and Bengaluru",
         description:
-            "Websites, local SEO, Google Maps, reviews and factual appointment ads for doctors, clinics and hospitals in Jaipur.",
+            "Websites, local SEO, Google Maps, reviews and factual appointment ads for doctors, clinics and hospitals in Jaipur and Bengaluru.",
         serviceType: "Healthcare digital marketing",
         breadcrumbName: "Healthcare",
     },

@@ -86,8 +86,15 @@ test("the Amazon page's proof and samples stay honest", () => {
     assert.match(AMAZON_ADS_DETAILS.proof.note, /private/);
     // Every sample visual on the page is labelled "Example".
     const page = read("components/marketing/services/AmazonAdsPage.jsx");
-    for (const name of ["SearchResultsExample", "ListingCheckExample", "WeeklyReportExample"]) {
+    for (const name of ["SearchResultsExample", "WeeklyReportExample"]) {
+        assert.ok(page.includes(`function ${name}`), `${name} is on the page`);
         const body = page.slice(page.indexOf(`function ${name}`), page.indexOf("\n}\n", page.indexOf(`function ${name}`)));
         assert.ok(body.includes("<ExampleTag"), `${name} shows the Example label`);
     }
+    // The headline numbers are the owner's, from one shared list.
+    assert.match(page, /MARKETING_STATS\.adSpend/);
+    // Case studies show only once real ones are published: the shared
+    // example is a Google Ads one and does not belong on the Amazon page.
+    const results = page.slice(page.indexOf("async function PublishedResults"));
+    assert.ok(results.indexOf("if (!studies.length)") < results.indexOf("<ServiceCaseStudies"), "no example fallback");
 });

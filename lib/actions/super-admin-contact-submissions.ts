@@ -6,6 +6,11 @@ import { revalidatePath } from "next/cache";
 import dbConnect from "@/lib/marketing-db";
 import Contact from "@/models/marketing/Contact";
 import { getContactEmailSetup, sendAdminNotificationEmail } from "@/lib/email";
+import {
+    describeMarketingContactService,
+    getMarketingContactBudget,
+    normaliseMarketingContactLink,
+} from "@/lib/marketing-contact";
 import { isTurnstileEnabled } from "@/lib/turnstile";
 import { getContactFormSecret, scoreContactSubmission } from "@/lib/contact-spam";
 import { sanitizeString } from "@/lib/validation";
@@ -20,6 +25,14 @@ export type ContactSubmission = {
     phone: string;
     companyName: string;
     message: string;
+    /** "What do you need?": a service slug, "not-sure" or "". */
+    service: string;
+    /** The chosen service in words, e.g. "Amazon ads". */
+    serviceLabel: string;
+    /** The monthly budget band in words, or "". */
+    budgetLabel: string;
+    /** "Website or Amazon store link" as a full https:// address, or "". */
+    siteUrl: string;
     source: string;
     userEmailStatus: ContactEmailStatus;
     adminEmailStatus: ContactEmailStatus;
@@ -65,6 +78,10 @@ function toSubmission(contact: Record<string, unknown>): ContactSubmission {
         phone: String(contact.phone || ""),
         companyName: String(contact.companyName || ""),
         message: String(contact.message || ""),
+        service: String(contact.service || ""),
+        serviceLabel: describeMarketingContactService(String(contact.service || "")),
+        budgetLabel: getMarketingContactBudget(contact.budget)?.label || "",
+        siteUrl: normaliseMarketingContactLink(contact.siteUrl),
         source: String(contact.source || "contact_page"),
         userEmailStatus: normalizeEmailStatus(contact.userEmailStatus),
         adminEmailStatus: normalizeEmailStatus(contact.adminEmailStatus),
@@ -112,6 +129,7 @@ function buildContactQuery(filters: ContactSubmissionFilters) {
                 { phone: pattern },
                 { companyName: pattern },
                 { message: pattern },
+                { siteUrl: pattern },
             ],
         });
     }
@@ -256,6 +274,9 @@ export async function resendContactNotification(id: string) {
             phone: String(contact.phone || ""),
             companyName: String(contact.companyName || ""),
             message: String(contact.message || ""),
+            service: String(contact.service || ""),
+            budget: String(contact.budget || ""),
+            siteUrl: normaliseMarketingContactLink(contact.siteUrl),
         });
         if (result?.skipped) adminEmailStatus = "skipped";
     } catch (error) {

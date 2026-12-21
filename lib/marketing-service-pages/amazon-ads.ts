@@ -4,6 +4,7 @@ import type { ServicePageData } from "./index";
 // service pages it has its own design (components/marketing/services/
 // AmazonAdsPage.jsx), which also uses AMAZON_ADS_DETAILS below. The fields
 // here still feed the service cards, menus, pricing, FAQs and search data.
+// The page leads with numbers and keeps its text short, as the owner asked.
 //
 // The #1 Best Seller result is the owner's; the brand's name stays off the
 // site until they say otherwise. Sample numbers on the page are marked
@@ -11,8 +12,8 @@ import type { ServicePageData } from "./index";
 const page: ServicePageData = {
     slug: "amazon-ads",
     path: "/services/amazon-ads",
-    title: "Amazon Ads Agency in Jaipur",
-    titleParts: ["Amazon Ads", "Agency in Jaipur"],
+    title: "Amazon Ads Agency in Jaipur & Bengaluru",
+    titleParts: ["Amazon Ads Agency", "in Jaipur & Bengaluru"],
     cardTitle: ["Amazon", "Ads"],
     titleSize: "md",
     eyebrow: "Our strongest service",
@@ -111,29 +112,30 @@ const page: ServicePageData = {
             ]
         }
     ],
+    // Kept short on purpose: the owner asked for numbers first and fewer words.
     process: [
         {
             title: "Audit",
-            description: "Review your ad account, search term reports, listings, ACoS by campaign and competitors, and agree targets for ACoS and sales."
+            description: "Ads, search terms, listings and competitors. Targets agreed."
         },
         {
             title: "Restructure",
-            description: "Rebuild campaigns by product and match type, add negative keywords, and fix the listings that lose sales after the click."
+            description: "Campaigns by product and match type, with negative keywords."
         },
         {
             title: "Launch & harvest",
-            description: "Run automatic campaigns to find new searches, move the winners into manual campaigns and cut the ones that do not sell."
+            description: "Auto campaigns find searches. Winners move to manual."
         },
         {
             title: "Scale",
-            description: "Every week, adjust bids and budgets, push the products that are climbing, and grow sales without letting ACoS run away."
+            description: "Bids and budgets tuned weekly, ACoS kept on target."
         }
     ],
     expectations: [
-        "Campaigns stay in your own Amazon account; you keep full control.",
-        "Weekly reports on sales, ACoS, TACoS and ROAS, product by product.",
-        "Search terms reviewed every week to cut wasted spend.",
-        "Listings checked before budgets grow, so clicks turn into orders."
+        "Campaigns stay in your own Amazon account",
+        "Weekly ACoS, TACoS, ROAS and sales report",
+        "Search terms cleaned every week",
+        "Listings checked before budgets grow"
     ],
     pricing: {
         from: "₹49,999 a month"
@@ -213,7 +215,7 @@ const page: ServicePageData = {
     },
     seo: {
         name: "Amazon Ads Management (Amazon PPC)",
-        description: "Amazon Ads agency in Jaipur: Sponsored Products, Sponsored Brands and Sponsored Display campaigns, listing recommendations, weekly bid management, and reports on ACoS, TACoS and sales.",
+        description: "Amazon Ads agency in Jaipur and Bengaluru: Sponsored Products, Sponsored Brands and Sponsored Display campaigns, listing recommendations, weekly bid management, and reports on ACoS, TACoS and sales.",
         serviceType: "Amazon Advertising",
         breadcrumbName: "Amazon Ads"
     }
@@ -233,13 +235,21 @@ export const AMAZON_ADS_DETAILS = {
      * highlights (set in capitals) spell the terms out or avoid them.
      */
     metrics: [
-        { term: "ACoS", meaning: "Ad spend ÷ the sales those ads brought. We set a target for each product from its margin." },
-        { term: "TACoS", meaning: "Ad spend ÷ all sales. It falls as ads lift organic sales, the sign of real growth." },
-        { term: "ROAS", meaning: "Ad sales ÷ ad spend: how many rupees each rupee of ads brought back." },
-        { term: "Best Seller Rank", meaning: "Your product's rank in its category, tracked every week for key products." },
-        { term: "Organic Rank", meaning: "Where a product shows for its main searches without paying for the click." },
-        { term: "Conversion Rate", meaning: "Orders ÷ clicks. A low one means the listing, not the ad, needs work." }
+        { term: "ACoS", formula: "Ad spend ÷ ad sales" },
+        { term: "TACoS", formula: "Ad spend ÷ total sales" },
+        { term: "ROAS", formula: "Ad sales ÷ ad spend" },
+        { term: "Best Seller Rank", formula: "Rank in your category" },
+        { term: "Organic Rank", formula: "Position without paying" },
+        { term: "Conversion Rate", formula: "Orders ÷ clicks" }
     ],
+    /** The header's one line under the heading. */
+    heroLine: "Sponsored Products, Brands and Display ads that sell more and waste less.",
+    /** Three short tags per ad type, shown on its card. */
+    adTypeTags: {
+        "Sponsored Products": ["Auto + manual", "Negative keywords", "Competitor targeting"],
+        "Sponsored Brands": ["Logo + headline", "Video ads", "Brand Store"],
+        "Sponsored Display": ["Retargeting", "Category audiences", "Defend your pages"]
+    } as Record<string, string[]>,
     /** A made-up weekly report for the page's "Example" panel. */
     exampleReport: [
         { label: "ACoS", value: "18.4%", trend: "down" },
@@ -248,14 +258,7 @@ export const AMAZON_ADS_DETAILS = {
         { label: "Orders", value: "+38%", trend: "up" }
     ],
     /** Bar heights (0-100) for the example report's weekly sales chart. */
-    exampleWeeks: [34, 41, 39, 52, 58, 63, 71, 84],
-    listingChecks: [
-        { label: "Title has the main search terms", ok: true },
-        { label: "Five benefit-led bullet points", ok: true },
-        { label: "Seven images, including lifestyle shots", ok: false },
-        { label: "A+ content with a comparison chart", ok: true },
-        { label: "Rating above 4 stars with recent reviews", ok: false }
-    ]
+    exampleWeeks: [34, 41, 39, 52, 58, 63, 71, 84]
 };
 
 export default page;

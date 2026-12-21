@@ -4,8 +4,8 @@ import type { ServicePageData } from "./index";
 const page: ServicePageData = {
     slug: "web-development",
     path: "/services/web-development",
-    title: "Website Development in Jaipur",
-    titleParts: ["Website Development", "in Jaipur"],
+    title: "Website Development in Jaipur & Bengaluru",
+    titleParts: ["Website Development", "in Jaipur & Bengaluru"],
     cardTitle: ["Web", "Development"],
     titleSize: "md",
     eyebrow: "Building digital experiences",
@@ -158,7 +158,7 @@ const page: ServicePageData = {
             answer: "Yes. We can audit an existing site for speed, UX, technical SEO, content structure, conversion paths, and code quality before deciding whether optimization or rebuilding is the better route."
         },
         {
-            question: "How much does a website cost in Jaipur?",
+            question: "How much does a website cost in Jaipur or Bengaluru?",
             answer: "It depends on the number of pages, the features and the integrations you need. We price each plan after a free consultation, and you see the full plan and price before you commit to anything. For a smaller budget, our ready-made website templates are a quicker, lower-cost option."
         },
         {
