@@ -53,6 +53,20 @@ const ContactSchema = new mongoose.Schema({
   readAt: {
     type: Date,
   },
+  // Spam checks (lib/contact-spam.ts). Spam is kept, but no emails are sent.
+  spam: {
+    type: Boolean,
+    default: false,
+    index: true,
+  },
+  spamScore: {
+    type: Number,
+    default: 0,
+  },
+  spamReasons: {
+    type: [String],
+    default: undefined,
+  },
 }, { timestamps: true });
 
 const marketingConnection = getMarketingDbConnectionHandle();

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -20,6 +21,9 @@ import {
     Quote,
 } from "lucide-react";
 import { logout } from "@/lib/auth";
+import { getUnreadContactSubmissionCount } from "@/lib/actions/super-admin-contact-submissions";
+
+const CONTACT_SUBMISSIONS_HREF = "/super-admin/contact-submissions";
 
 const navigation = [
     { name: "Dashboard", href: "/super-admin", icon: LayoutDashboard },
@@ -28,7 +32,7 @@ const navigation = [
     { name: "Analytics", href: "/super-admin/analytics", icon: BarChart3 },
     { name: "AI Usage", href: "/super-admin/analytics/ai", icon: Brain },
     { name: "AI Blogger", href: "/super-admin/ai-blogger", icon: Sparkles },
-    { name: "Contact Submissions", href: "/super-admin/contact-submissions", icon: MessageSquare },
+    { name: "Contact Submissions", href: CONTACT_SUBMISSIONS_HREF, icon: MessageSquare },
     { name: "Blog Management", href: "/super-admin/blogs", icon: BookOpen },
     { name: "Case Studies", href: "/super-admin/case-studies", icon: Trophy },
     // Testimonials are edited in the /admin panel, which accepts the super admin login.
@@ -45,6 +49,23 @@ interface SuperAdminSidebarProps {
 
 export default function SuperAdminSidebar({ isOpen, onClose }: SuperAdminSidebarProps) {
     const pathname = usePathname();
+    // Unread website leads, so a lead is noticed even if its email failed.
+    // Refreshed on every page change.
+    const [unreadLeads, setUnreadLeads] = useState(0);
+
+    useEffect(() => {
+        let cancelled = false;
+        getUnreadContactSubmissionCount()
+            .then((count) => {
+                if (!cancelled) setUnreadLeads(count);
+            })
+            .catch(() => {
+                // Leave the last count; the page itself still lists every lead.
+            });
+        return () => {
+            cancelled = true;
+        };
+    }, [pathname]);
 
     const handleLogout = async () => {
         await logout();
@@ -113,6 +134,14 @@ export default function SuperAdminSidebar({ isOpen, onClose }: SuperAdminSidebar
                             >
                                 <Icon className="w-5 h-5" />
                                 <span>{item.name}</span>
+                                {item.href === CONTACT_SUBMISSIONS_HREF && unreadLeads > 0 && (
+                                    <span
+                                        className="ml-auto min-w-6 rounded-full bg-red-500 px-2 py-0.5 text-center text-xs font-semibold text-white"
+                                        aria-label={`${unreadLeads} unread`}
+                                    >
+                                        {unreadLeads > 99 ? "99+" : unreadLeads}
+                                    </span>
+                                )}
                             </Link>
                         );
                     })}
