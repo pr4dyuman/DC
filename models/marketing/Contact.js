@@ -26,6 +26,20 @@ const ContactSchema = new mongoose.Schema({
     type: String,
     trim: true,
   },
+  // Optional answers from the contact form (lib/marketing-contact.ts): the
+  // service slug or "not-sure", a budget band, and a website or store link.
+  service: {
+    type: String,
+    trim: true,
+  },
+  budget: {
+    type: String,
+    trim: true,
+  },
+  siteUrl: {
+    type: String,
+    trim: true,
+  },
   message: {
     type: String,
     required: [true, 'Please provide a message'],

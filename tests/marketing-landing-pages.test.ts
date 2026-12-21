@@ -63,10 +63,10 @@ test("every specialist page has complete content", () => {
     assert.ok(page.navLabel, `${label} has a short link label`);
     assert.ok(page.keywords.length >= 3, `${label} keywords`);
     // Search results cut longer titles and descriptions; the shared-link image
-    // shows at most 60 characters of the H1.
+    // shows at most 72 characters of the H1 (app/(marketing)/og-image).
     assert.ok(page.metaTitle.length <= 60, `${label} title fits in search results (${page.metaTitle.length})`);
     assert.ok(page.metaDescription.length <= 160, `${label} description fits in search results (${page.metaDescription.length})`);
-    assert.ok(page.title.length <= 60, `${label} H1 fits on the shared-link image`);
+    assert.ok(page.title.length <= 72, `${label} H1 fits on the shared-link image`);
     // Short enough to read as one button; on narrow phones it wraps onto two lines.
     assert.ok(page.ctaLabel.length <= 28, `${label} button label is short (${page.ctaLabel.length})`);
   }

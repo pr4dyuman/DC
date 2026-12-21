@@ -11,25 +11,26 @@ const page: LandingPageData = {
     parent: { name: "Industries", path: MARKETING_INDUSTRIES_PARENT_PATH },
     contactService: "web-development",
     navLabel: "Jewellery businesses",
-    metaTitle: "Jewellery Website Development in Jaipur | Digital Corvids",
+    metaTitle: "Jewellery Website Development in Jaipur & Bengaluru",
     metaDescription:
-        "Jewellery website development and marketing in Jaipur: online stores, product shoots, Instagram, ads and export SEO for jewellers, showrooms and exporters.",
+        "Jewellery websites and marketing in Jaipur and Bengaluru: online stores, product shoots, Instagram, ads and export SEO for jewellers, showrooms and exporters.",
     keywords: [
         "jewellery website development company in Jaipur",
         "jewellery digital marketing agency in Jaipur",
+        "jewellery website development company in Bengaluru",
         "jewellery website development",
         "jewellery ecommerce website",
         "digital marketing for jewellery business",
     ],
-    title: "Jewellery Websites & Marketing in Jaipur",
-    titleParts: ["Jewellery Websites & Marketing", "in Jaipur"],
+    title: "Jewellery Websites & Marketing in Jaipur and Bengaluru",
+    titleParts: ["Jewellery Websites & Marketing", "in Jaipur and Bengaluru"],
     cardTitle: ["Jewellery", "Businesses"],
     titleSize: "md",
     eyebrow: "For jewellers, showrooms and exporters",
     summary:
-        "Jaipur is famous for its jewellery and gemstones, and today most buyers shortlist a jeweller online before they visit a showroom or place an order. We build jewellery websites and online stores, shoot your pieces, and run the Google search, Instagram and ads that bring showroom visits, enquiries and export orders.",
+        "Jaipur is famous for its jewellery and gemstones, and from Jaipur to Bengaluru most buyers now shortlist a jeweller online before they visit a showroom or place an order. We build jewellery websites and online stores, shoot your pieces, and run the Google search, Instagram and ads that bring showroom visits, enquiries and export orders.",
     cardText:
-        "Websites, online stores, product shoots and Instagram for Jaipur jewellers, showrooms and exporters.",
+        "Websites, online stores, product shoots and Instagram for jewellers, showrooms and exporters in Jaipur and Bengaluru.",
     highlights: [
         "Catalogue websites and online stores",
         "Product shoots, reels and videos",
@@ -145,7 +146,7 @@ const page: LandingPageData = {
     },
     faqs: [
         {
-            question: "How much does a jewellery website cost in Jaipur?",
+            question: "How much does a jewellery website cost in Jaipur or Bengaluru?",
             answer: "It depends on how many products and collections you have and whether you sell online or take enquiries. We price each plan after a free consultation, and you see the full plan and price before you commit to anything.",
         },
         {
@@ -165,8 +166,8 @@ const page: LandingPageData = {
             answer: "Yes. We build export catalogues and trade enquiry pages and optimise them for the searches international buyers make.",
         },
         {
-            question: "Do you work with jewellers outside Jaipur?",
-            answer: "Yes. We have offices in C Scheme, Jaipur and HSR Layout, Bengaluru, and work with jewellery businesses across India.",
+            question: "Do you work with jewellers outside Jaipur and Bengaluru?",
+            answer: "Yes. Our offices are in C Scheme, Jaipur and HSR Layout, Bengaluru, and we work with jewellery businesses across India.",
         },
     ],
     relatedLinks: [
@@ -217,9 +218,9 @@ const page: LandingPageData = {
         text: "Tell us about your collections and we will suggest the right website and marketing plan, free of charge.",
     },
     seo: {
-        name: "Jewellery Website Development and Marketing in Jaipur",
+        name: "Jewellery Website Development and Marketing in Jaipur and Bengaluru",
         description:
-            "Jewellery websites, online stores, product shoots, Instagram, Google ads and export SEO for jewellers, showrooms and exporters in Jaipur.",
+            "Jewellery websites, online stores, product shoots, Instagram, Google ads and export SEO for jewellers, showrooms and exporters in Jaipur and Bengaluru.",
         serviceType: "Website development and digital marketing for jewellery businesses",
         breadcrumbName: "Jewellery",
     },

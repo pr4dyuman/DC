@@ -4,8 +4,8 @@ import type { ServicePageData } from "./index";
 const page: ServicePageData = {
     slug: "social-media-marketing",
     path: "/services/social-media-marketing",
-    title: "Social Media Marketing in Jaipur",
-    titleParts: ["Social Media Marketing", "in Jaipur"],
+    title: "Social Media Marketing in Jaipur & Bengaluru",
+    titleParts: ["Social Media Marketing", "in Jaipur & Bengaluru"],
     cardTitle: ["Social Media", "Marketing"],
     titleSize: "md",
     eyebrow: "Build community",

@@ -11,13 +11,15 @@ import {
 } from "@/lib/marketing-seo";
 
 export const metadata = buildMarketingMetadata({
-    title: "Digital Marketing Agency in Jaipur | Digital Corvids",
+    title: "Digital Marketing Agency in Jaipur & Bengaluru",
     description:
-        "Digital marketing agency in Jaipur for Amazon, Meta and Google ads, SEO, social media, websites, video and influencer marketing. Ask for a free marketing plan.",
+        "Digital marketing agency in Jaipur and Bengaluru for Amazon, Meta and Google ads, SEO, social media, websites, video and influencer marketing. Get a free plan.",
     path: "/",
     keywords: [
         "digital marketing agency in Jaipur",
         "digital marketing company in Jaipur",
+        "digital marketing agency in Bengaluru",
+        "digital marketing agency in Bangalore",
         "Digital Corvids",
         "SEO company in Jaipur",
         "Google Ads agency Jaipur",

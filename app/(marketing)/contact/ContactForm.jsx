@@ -4,9 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { MARKETING_EVENTS, trackMarketingEvent } from "@/lib/marketing-analytics";
 import {
+  MARKETING_CONTACT_BUDGETS,
+  MARKETING_CONTACT_NOT_SURE,
   MARKETING_CONTACT_PLAN_INTENT,
+  MARKETING_CONTACT_SERVICES,
   getMarketingContactMessage,
   getMarketingContactService,
+  getMarketingContactServiceOptionLabel,
+  normaliseMarketingContactLink,
 } from "@/lib/marketing-contact";
 import {
   getMarketingTemplateCatalogEntry,
@@ -15,6 +20,17 @@ import {
 
 const fieldClass =
   "w-full bg-transparent border-b border-white/30 pb-3 text-white text-[15px] md:text-[16px] placeholder:text-white/30 outline-none focus:border-[#F5EE30] focus-visible:ring-2 focus-visible:ring-[#F5EE30]/40 transition-colors duration-300";
+// Dropdowns look like the text fields; options get a dark list on Windows.
+const selectClass = `${fieldClass} cursor-pointer appearance-none pr-8 [&>option]:bg-[#111] [&>option]:text-white`;
+const labelClass = "block text-[14px] md:text-[15px] font-bold uppercase mb-3 tracking-wide";
+
+function SelectChevron() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="pointer-events-none absolute right-1 top-1 h-4 w-4 text-white/60">
+      <path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 // Spam protection (see lib/contact-spam.ts and doc/contact-form.md). The
 // page fetches a signed token when it loads and sends it with the form.
@@ -154,6 +170,9 @@ export default function ContactForm({ className = "mt-16 md:mt-20" }) {
       phone: "",
       message: "",
       companyName: "",
+      service: "",
+      budget: "",
+      siteUrl: "",
       website: "",
     },
     mode: "onChange",
@@ -185,6 +204,9 @@ export default function ContactForm({ className = "mt-16 md:mt-20" }) {
 
     if (message && !getValues("message")) {
       setValue("message", message, { shouldDirty: true });
+    }
+    if (service && !getValues("service")) {
+      setValue("service", service.slug, { shouldDirty: true });
     }
   }, [getValues, setValue]);
 
@@ -257,8 +279,10 @@ export default function ContactForm({ className = "mt-16 md:mt-20" }) {
         hasPhone: Boolean(data.phone),
         template: templateRequestRef.current?.template,
         templateIntent: templateRequestRef.current?.intent,
-        service: enquiryRef.current?.service,
+        service: data.service || enquiryRef.current?.service,
         intent: enquiryRef.current?.intent,
+        budget: data.budget || undefined,
+        hasSiteUrl: Boolean(data.siteUrl),
       });
       reset();
     } catch (error) {
@@ -383,6 +407,69 @@ export default function ContactForm({ className = "mt-16 md:mt-20" }) {
             {errors.companyName && (
               <p id="contact-company-name-error" role="alert" className="text-[#ff3333] text-xs mt-2">
                 {errors.companyName.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="contact-service" className={labelClass}>
+              WHAT DO YOU NEED?
+            </label>
+            <div className="relative">
+              <select id="contact-service" className={selectClass} {...register("service")}>
+                <option value="">Choose a service (optional)</option>
+                {MARKETING_CONTACT_SERVICES.map((service) => (
+                  <option key={service.slug} value={service.slug}>
+                    {getMarketingContactServiceOptionLabel(service)}
+                  </option>
+                ))}
+                <option value={MARKETING_CONTACT_NOT_SURE}>Not sure yet</option>
+              </select>
+              <SelectChevron />
+            </div>
+          </div>
+
+          <div>
+            <label htmlFor="contact-budget" className={labelClass}>
+              MONTHLY BUDGET
+            </label>
+            <div className="relative">
+              <select id="contact-budget" className={selectClass} aria-describedby="contact-budget-hint" {...register("budget")}>
+                <option value="">Choose a range (optional)</option>
+                {MARKETING_CONTACT_BUDGETS.map((budget) => (
+                  <option key={budget.value} value={budget.value}>
+                    {budget.label}
+                  </option>
+                ))}
+              </select>
+              <SelectChevron />
+            </div>
+            <p id="contact-budget-hint" className="mt-2 text-xs text-white/50">Ad spend plus our fee.</p>
+          </div>
+
+          <div className="md:col-span-2">
+            <label htmlFor="contact-site-url" className={labelClass}>
+              WEBSITE OR AMAZON STORE LINK
+            </label>
+            <input
+              id="contact-site-url"
+              type="text"
+              inputMode="url"
+              autoComplete="url"
+              placeholder="e.g., yourstore.com or your Amazon store link (optional)"
+              aria-invalid={Boolean(errors.siteUrl)}
+              aria-describedby={errors.siteUrl ? "contact-site-url-error" : undefined}
+              className={fieldClass}
+              {...register("siteUrl", {
+                validate: (value) =>
+                  !value?.trim() ||
+                  Boolean(normaliseMarketingContactLink(value)) ||
+                  "Enter a link, e.g. yourstore.com or amazon.in/…",
+              })}
+            />
+            {errors.siteUrl && (
+              <p id="contact-site-url-error" role="alert" className="text-[#ff3333] text-xs mt-2">
+                {errors.siteUrl.message}
               </p>
             )}
           </div>

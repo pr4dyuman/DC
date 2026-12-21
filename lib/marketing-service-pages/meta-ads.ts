@@ -5,8 +5,8 @@ import type { ServicePageData } from "./index";
 const page: ServicePageData = {
     slug: "meta-ads",
     path: "/services/meta-ads",
-    title: "Meta Ads in Jaipur",
-    titleParts: ["Meta Ads", "in Jaipur"],
+    title: "Meta Ads in Jaipur & Bengaluru",
+    titleParts: ["Meta Ads", "in Jaipur & Bengaluru"],
     cardTitle: ["Meta", "Ads"],
     titleSize: "md",
     eyebrow: "Facebook and Instagram ads",
@@ -201,7 +201,7 @@ const page: ServicePageData = {
     },
     seo: {
         name: "Meta Ads Management (Facebook and Instagram Ads)",
-        description: "Facebook and Instagram ads managed by Digital Corvids in Jaipur: audiences, Reels and carousel creatives, lead and sales campaigns, Pixel and Conversions API tracking, and weekly reports.",
+        description: "Facebook and Instagram ads managed by Digital Corvids in Jaipur and Bengaluru: audiences, Reels and carousel creatives, lead and sales campaigns, Pixel and Conversions API tracking, and weekly reports.",
         serviceType: "Social Media Advertising",
         breadcrumbName: "Meta Ads"
     }

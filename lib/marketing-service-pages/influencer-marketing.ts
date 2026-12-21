@@ -4,8 +4,8 @@ import type { ServicePageData } from "./index";
 const page: ServicePageData = {
     slug: "influencer-marketing",
     path: "/services/influencer-marketing",
-    title: "Influencer Marketing in Jaipur",
-    titleParts: ["Influencer Marketing", "in Jaipur"],
+    title: "Influencer Marketing in Jaipur & Bengaluru",
+    titleParts: ["Influencer Marketing", "in Jaipur & Bengaluru"],
     cardTitle: ["Influencer", "Marketing"],
     titleSize: "md",
     eyebrow: "Creators that convert",

@@ -15,16 +15,17 @@ import {
 } from "@/lib/marketing-seo";
 
 export const metadata = buildMarketingMetadata({
-  title: "Digital Marketing by Industry in Jaipur | Digital Corvids",
+  title: "Digital Marketing by Industry in Jaipur & Bengaluru",
   description:
-    "Websites and digital marketing planned for your industry: jewellers and exporters, doctors, clinics and hospitals, and hotels and homestays in Jaipur.",
+    "Websites and digital marketing for your industry: jewellers and exporters, doctors, clinics and hospitals, and hotels and homestays in Jaipur and Bengaluru.",
   path: MARKETING_INDUSTRIES_PARENT.path,
-  image: "/og-image?title=Digital%20Marketing%20by%20Industry%20in%20Jaipur",
+  image: "/og-image?title=Digital%20Marketing%20by%20Industry%20in%20Jaipur%20%26%20Bengaluru",
   keywords: [
     "jewellery website development Jaipur",
     "digital marketing for doctors in Jaipur",
     "hotel SEO Jaipur",
     "industry digital marketing Jaipur",
+    "industry digital marketing Bengaluru",
   ],
 });
 

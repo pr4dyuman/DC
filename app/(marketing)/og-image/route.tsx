@@ -12,7 +12,7 @@ const size = {
 // Only printable text is kept, and it is capped so a long value cannot
 // overflow the image.
 function cleanTitle(value: string | null) {
-  const text = (value || "").replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  const text = (value || "").replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, 72);
   return text || null;
 }
 
@@ -95,13 +95,13 @@ function MarketingSocialImage({ title }: { title: string | null }) {
             textTransform: "uppercase",
           }}
         >
-          {title ? "Digital Corvids, Jaipur" : "Digital Marketing Agency"}
+          {title ? "Digital Corvids, Jaipur & Bengaluru" : "Digital Marketing Agency"}
         </div>
         {title ? (
           <div
             style={{
               display: "flex",
-              fontSize: title.length > 32 ? 64 : 82,
+              fontSize: title.length > 48 ? 56 : title.length > 32 ? 64 : 82,
               fontWeight: 900,
               lineHeight: 0.98,
               maxWidth: 1000,
@@ -134,7 +134,7 @@ function MarketingSocialImage({ title }: { title: string | null }) {
           fontSize: 28,
         }}
       >
-        <span>Jaipur, India</span>
+        <span>Jaipur & Bengaluru, India</span>
         <span>digitalcorvids.com</span>
       </div>
     </div>

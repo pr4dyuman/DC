@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import ClientPortalSection from "@/components/marketing/ClientPortalSection";
 import CountUp from "@/components/marketing/CountUp";
 import HeroFlightPath from "@/components/marketing/HeroFlightPath";
@@ -21,13 +21,14 @@ import { getMarketingBlogLinks } from "@/lib/marketing-blog-links";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
 import { serializeMarketingJsonLd } from "@/lib/marketing-seo";
 import { AMAZON_ADS_DETAILS } from "@/lib/marketing-service-pages/amazon-ads";
+import { MARKETING_STATS } from "@/lib/marketing-stats";
 
 // Common questions, answered from what the rest of the site already says.
 const homeFaqs = [
   {
     question: "What does Digital Corvids do?",
     answer:
-      "We are a digital marketing agency in Jaipur. We plan and run Amazon, Meta and Google ads, SEO, social media, websites, video and influencer campaigns for small and growing businesses, and show you the sales and enquiries each one brings in.",
+      "We are a digital marketing agency with offices in Jaipur and Bengaluru. We plan and run Amazon, Meta and Google ads, SEO, social media, websites, video and influencer campaigns for small and growing businesses, and show you the sales and enquiries each one brings in.",
   },
   {
     question: "How much does digital marketing cost?",
@@ -51,12 +52,11 @@ const homeFaqs = [
   },
 ];
 
-// The figures the About page also shows.
-const homeStats = [
-  { label: "Happy clients", end: 100, suffix: "+" },
-  { label: "Ad spend managed", end: 100, prefix: "\u20b9", suffix: "L+" },
-  { label: "Years of experience", end: 5, suffix: "+" },
-];
+// The figures the About and Amazon ads pages also show (lib/marketing-stats.ts).
+const homeStats = [MARKETING_STATS.happyClients, MARKETING_STATS.adSpend, MARKETING_STATS.years];
+
+// Shown under the homepage buttons. The service pages say the same.
+const HOME_PROMISES = ["No lock-in contracts", "Your ad accounts stay yours", "Reply within 24 hours"];
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5EE30]";
@@ -84,7 +84,7 @@ const HeroSection = async () => {
         <div className="relative z-10 w-full px-4 pb-10 pt-[calc(min(9.2cqw,124px)_+_2rem)] text-start sm:px-6 sm:pb-12 md:px-8 lg:px-10 lg:pb-14">
           <h1 className="font-semibold tracking-wider uppercase">
             <span className="mb-3 block font-glacial-bold text-xs tracking-[0.18em] text-[#F5EE30] sm:mb-4 sm:text-sm sm:tracking-[0.3em]">
-              Digital marketing agency in Jaipur
+              Digital marketing agency in Jaipur &amp; Bengaluru
             </span>{" "}
             <span className="block text-white text-[clamp(1.5rem,6vw,5rem)] leading-[0.9]">
               More customers from
@@ -119,6 +119,16 @@ const HeroSection = async () => {
               See our work
             </Link>
           </div>
+
+          {/* What every client gets, whatever the service */}
+          <ul className="m-0 mt-6 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm text-white/75 sm:text-[15px]">
+            {HOME_PROMISES.map((promise) => (
+              <li key={promise} className="flex items-center gap-2">
+                <Check aria-hidden="true" className="h-4 w-4 shrink-0 text-[#F5EE30]" />
+                {promise}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       </div>
@@ -235,7 +245,7 @@ const HeroSection = async () => {
       )}
 
       <PageSection labelledBy="home-faqs">
-        <SectionIntro id="home-faqs" eyebrow="Questions" title="Digital Marketing" accent="In Jaipur, Answered" />
+        <SectionIntro id="home-faqs" eyebrow="Questions" title="Digital Marketing" accent="In Jaipur & Bengaluru, Answered" />
         <FaqList items={homeFaqs} />
       </PageSection>
 

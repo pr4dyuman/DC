@@ -4,11 +4,16 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import {
+  MARKETING_CONTACT_BUDGETS,
   MARKETING_CONTACT_SERVICES,
+  describeMarketingContactService,
+  getMarketingContactBudget,
   getMarketingContactHref,
   getMarketingContactMessage,
   getMarketingContactService,
   getMarketingWhatsAppHref,
+  normaliseMarketingContactLink,
+  normaliseMarketingContactServiceChoice,
 } from "../lib/marketing-contact";
 import { getMarketingServicePage, getServicePageContactService } from "../lib/marketing-service-pages";
 
@@ -78,5 +83,52 @@ test("service pages send visitors to the contact form, not the Agency OS trial",
   const contentDir = path.join(process.cwd(), "lib", "marketing-service-pages");
   for (const file of [layout, ...readdirSync(contentDir).map((name) => readFileSync(path.join(contentDir, name), "utf8"))]) {
     assert.ok(!file.includes("/get-started"), "no service page links to the Agency OS trial");
+  }
+});
+
+test("the form's service answer keeps only known services, renamed ones and not-sure", () => {
+  assert.equal(normaliseMarketingContactServiceChoice("amazon-ads"), "amazon-ads");
+  assert.equal(normaliseMarketingContactServiceChoice(" ppc "), "performance-marketing");
+  assert.equal(normaliseMarketingContactServiceChoice("not-sure"), "not-sure");
+  assert.equal(normaliseMarketingContactServiceChoice("casino"), "");
+  assert.equal(normaliseMarketingContactServiceChoice(5), "");
+  assert.equal(normaliseMarketingContactServiceChoice(undefined), "");
+
+  assert.equal(describeMarketingContactService("amazon-ads"), "Amazon ads");
+  assert.equal(describeMarketingContactService("ppc"), "Performance marketing");
+  assert.equal(describeMarketingContactService("not-sure"), "Not sure yet");
+  assert.equal(describeMarketingContactService(""), "");
+});
+
+test("budget bands are unique and unknown budgets are dropped", () => {
+  const values = MARKETING_CONTACT_BUDGETS.map((budget) => budget.value);
+  assert.equal(new Set(values).size, values.length);
+  assert.equal(getMarketingContactBudget("50k-1l")?.label, "₹50,000 to ₹1 lakh a month");
+  assert.equal(getMarketingContactBudget("1 crore"), undefined);
+  assert.equal(getMarketingContactBudget(undefined), undefined);
+});
+
+test("the store link field keeps real links and drops everything else", () => {
+  assert.equal(normaliseMarketingContactLink("yourstore.com"), "https://yourstore.com/");
+  assert.equal(normaliseMarketingContactLink(" amazon.in/dp/B0ABC12345 "), "https://amazon.in/dp/B0ABC12345");
+  assert.equal(
+    normaliseMarketingContactLink("https://www.amazon.in/stores/Brand/page/ABC?ref=x"),
+    "https://www.amazon.in/stores/Brand/page/ABC?ref=x",
+  );
+  assert.equal(normaliseMarketingContactLink("http://shop.example.co.in"), "http://shop.example.co.in/");
+  for (const bad of [
+    "",
+    "   ",
+    "no website yet",
+    "localhost",
+    "javascript:alert(1)",
+    "<script>alert(1)</script>",
+    "https://bad..com",
+    "ftp://files.example.com",
+    `https://example.com/${"a".repeat(300)}`,
+    42,
+    null,
+  ]) {
+    assert.equal(normaliseMarketingContactLink(bad), "", String(bad));
   }
 });

@@ -70,7 +70,7 @@ export default function Footer() {
           <div className="flex flex-col max-w-md">
             <h2 className="text-5xl md:text-6xl font-suifak mb-4 text-white">Digital Corvids</h2>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 font-glacial">
-              A digital marketing agency in Jaipur specialising in SEO, social media, content, ads, websites and video,
+              A digital marketing agency in Jaipur and Bengaluru specialising in SEO, social media, content, ads, websites and video,
               helping brands grow through smart, creative strategy.
             </p>
 

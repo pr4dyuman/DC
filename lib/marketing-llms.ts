@@ -61,7 +61,7 @@ const CORE_PAGES = [
     {
         title: "Contact",
         path: "/contact",
-        description: "Enquiry form and contact details (phone, email, WhatsApp) for Digital Corvids in Jaipur, Rajasthan.",
+        description: "Enquiry form and contact details (phone, email, WhatsApp) for Digital Corvids in Jaipur, Rajasthan and Bengaluru, Karnataka.",
     },
 ];
 

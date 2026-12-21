@@ -6,8 +6,8 @@ import type { ServicePageData } from "./index";
 const page: ServicePageData = {
     slug: "performance-marketing",
     path: "/services/performance-marketing",
-    title: "Performance Marketing in Jaipur",
-    titleParts: ["Performance Marketing", "in Jaipur"],
+    title: "Performance Marketing in Jaipur & Bengaluru",
+    titleParts: ["Performance Marketing", "in Jaipur & Bengaluru"],
     cardTitle: ["Performance", "Marketing"],
     titleSize: "md",
     eyebrow: "Google, Meta and Amazon ads",
@@ -162,7 +162,7 @@ const page: ServicePageData = {
             answer: "Plans start from ₹49,999 a month. The final price depends on your goals, the platforms you need and how much you want to spend on ads. We price each plan after a free consultation, and you see the full plan and price before any campaign goes live."
         },
         {
-            question: "Can you run Google Ads for a local business in Jaipur?",
+            question: "Can you run Google Ads for a local business in Jaipur or Bengaluru?",
             answer: "Yes. Campaigns can focus on people searching near your business, with bids adjusted by location, device and time of day, so shops, clinics and service firms reach nearby customers who are ready to buy."
         },
         {
@@ -219,7 +219,7 @@ const page: ServicePageData = {
     },
     seo: {
         name: "Performance Marketing Services",
-        description: "Performance marketing from Digital Corvids in Jaipur: Amazon Ads, Meta ads on Facebook and Instagram, and Google Ads, with tracking, weekly optimisation and reports on sales, leads and ROAS.",
+        description: "Performance marketing from Digital Corvids in Jaipur and Bengaluru: Amazon Ads, Meta ads on Facebook and Instagram, and Google Ads, with tracking, weekly optimisation and reports on sales, leads and ROAS.",
         serviceType: "Performance Marketing",
         breadcrumbName: "Performance Marketing"
     }

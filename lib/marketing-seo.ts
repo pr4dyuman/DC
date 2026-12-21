@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const MARKETING_SITE_NAME = "Digital Corvids";
 
 export const MARKETING_DEFAULT_DESCRIPTION =
-    "Digital Corvids is a Jaipur-based digital marketing agency for Amazon, Meta and Google ads, SEO, social media marketing, web development, video production, and influencer marketing.";
+    "Digital Corvids is a digital marketing agency in Jaipur and Bengaluru for Amazon, Meta and Google ads, SEO, social media marketing, web development, video production, and influencer marketing.";
 
 export const MARKETING_EMAIL = "flytheraven@digitalcorvids.com";
 export const MARKETING_PHONE = "+91-8003177679";
@@ -28,10 +28,10 @@ export type MarketingPostalAddress = {
     addressCountry: string;
 };
 
-// The two offices, as the owner gave them in December 2026. Jaipur comes first
-// and is the business address in the structured data, to match the site's
-// Jaipur pages. Directory listings should use exactly these lines (see
-// doc/directory-listing-kit.md).
+// The two offices, as the owner gave them in December 2026. Pages name both
+// cities; Jaipur comes first and is the main business address in the
+// structured data, with both offices listed as locations. Directory listings
+// should use exactly these lines (see doc/directory-listing-kit.md).
 export const MARKETING_OFFICES: ReadonlyArray<{
     id: "jaipur" | "bengaluru";
     city: string;
@@ -474,6 +474,10 @@ export function getMarketingServiceJsonLd(input: {
             {
                 "@type": "City",
                 name: "Jaipur",
+            },
+            {
+                "@type": "City",
+                name: "Bengaluru",
             },
             {
                 "@type": "Country",

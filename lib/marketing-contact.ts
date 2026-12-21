@@ -39,6 +39,71 @@ export function getMarketingContactService(slug: string | null | undefined) {
     return MARKETING_CONTACT_SERVICES.find((service) => service.slug === current);
 }
 
+/** The form's "What do you need?" answer when the visitor is not sure. */
+export const MARKETING_CONTACT_NOT_SURE = "not-sure";
+
+/** Monthly budget bands on the contact form: ad spend plus our fee. */
+export const MARKETING_CONTACT_BUDGETS = [
+    { value: "under-50k", label: "Under ₹50,000 a month" },
+    { value: "50k-1l", label: "₹50,000 to ₹1 lakh a month" },
+    { value: "1l-3l", label: "₹1 lakh to ₹3 lakh a month" },
+    { value: "over-3l", label: "Over ₹3 lakh a month" },
+    { value: "not-sure", label: "Not sure yet" },
+] as const;
+
+export function getMarketingContactBudget(value: unknown) {
+    return MARKETING_CONTACT_BUDGETS.find((budget) => budget.value === value);
+}
+
+function capitalise(text: string) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** A service as the form's list shows it: "Amazon ads", "Performance marketing". */
+export function getMarketingContactServiceOptionLabel(service: { label: string }) {
+    return capitalise(service.label);
+}
+
+/**
+ * The service a submission chose, as a slug the server keeps: a known
+ * service, "not-sure", or "" for no answer.
+ */
+export function normaliseMarketingContactServiceChoice(value: unknown): string {
+    if (value === MARKETING_CONTACT_NOT_SURE) return MARKETING_CONTACT_NOT_SURE;
+    return typeof value === "string" ? getMarketingContactService(value.trim())?.slug ?? "" : "";
+}
+
+const CONTACT_LINK_MAX_LENGTH = 300;
+
+/**
+ * The form's "Website or Amazon store link" as a full https:// address, or
+ * "" when it is empty or not a link ("yourstore.com" becomes
+ * "https://yourstore.com"; text with spaces or no domain is dropped).
+ */
+export function normaliseMarketingContactLink(value: unknown): string {
+    if (typeof value !== "string") return "";
+    const link = value.trim();
+    if (!link || link.length > CONTACT_LINK_MAX_LENGTH || /[\s<>"'`]/.test(link)) return "";
+    const withScheme = /^https?:\/\//i.test(link) ? link : `https://${link}`;
+    try {
+        const url = new URL(withScheme);
+        const labels = url.hostname.split(".");
+        if (labels.length < 2 || labels.some((label) => !label) || !/^(?:[a-z]{2,}|xn--[a-z0-9-]+)$/i.test(labels[labels.length - 1])) {
+            return "";
+        }
+        return url.href;
+    } catch {
+        return "";
+    }
+}
+
+/** The chosen service in words, for the lead email and Super Admin. */
+export function describeMarketingContactService(value: string | null | undefined): string {
+    if (value === MARKETING_CONTACT_NOT_SURE) return "Not sure yet";
+    const service = getMarketingContactService(value);
+    return service ? getMarketingContactServiceOptionLabel(service) : "";
+}
+
 export function getMarketingContactHref(
     options: { service?: MarketingContactServiceSlug; intent?: typeof MARKETING_CONTACT_PLAN_INTENT } = {},
 ) {
