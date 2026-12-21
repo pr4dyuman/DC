@@ -199,10 +199,9 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
                         <TableHeader>
                             <TableRow className="hover:bg-transparent">
                                 <TableHead>Contact</TableHead>
-                                <TableHead>Company</TableHead>
                                 <TableHead>Message</TableHead>
-                                <TableHead>User Email</TableHead>
-                                <TableHead>Admin Email</TableHead>
+                                <TableHead>Lead email</TableHead>
+                                <TableHead>Thank-you</TableHead>
                                 <TableHead>Submitted</TableHead>
                                 <TableHead className="text-right">Status</TableHead>
                             </TableRow>
@@ -214,9 +213,12 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
 
                                 return (
                                     <TableRow key={submission.id} className={!submission.readAt && !submission.spam ? "bg-amber-500/5" : undefined}>
-                                        <TableCell className="min-w-64">
-                                            <div className="font-medium text-foreground">{submission.fullName}</div>
-                                            <a className="text-sm text-primary hover:underline" href={`mailto:${submission.email}`}>
+                                        <TableCell className="min-w-52 max-w-64">
+                                            <div className="font-medium text-foreground break-words">{submission.fullName}</div>
+                                            {submission.companyName && (
+                                                <div className="text-sm text-muted-foreground break-words">{submission.companyName}</div>
+                                            )}
+                                            <a className="text-sm text-primary hover:underline break-all" href={`mailto:${submission.email}`}>
                                                 {submission.email}
                                             </a>
                                             <div className="text-sm text-muted-foreground">{submission.phone}</div>
@@ -224,10 +226,7 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
                                                 <div className="mt-1 text-xs text-muted-foreground">Sent to the old /api/contact address</div>
                                             )}
                                         </TableCell>
-                                        <TableCell className="max-w-44 text-sm text-muted-foreground">
-                                            {submission.companyName || "No company"}
-                                        </TableCell>
-                                        <TableCell className="min-w-[420px] max-w-2xl">
+                                        <TableCell className="min-w-[300px] max-w-2xl">
                                             <div className="max-h-56 overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-muted/60 p-3 text-sm leading-6 text-foreground">
                                                 {submission.message}
                                                 {submission.spam && submission.spamReasons.length > 0 && (
@@ -235,20 +234,21 @@ export default async function ContactSubmissionsPage({ searchParams }: ContactSu
                                                         Marked as spam (score {submission.spamScore}): {submission.spamReasons.join("; ")}
                                                     </div>
                                                 )}
-                                                {submission.emailError && (
-                                                    <div className="mt-3 border-t border-border pt-3 text-xs leading-5 text-destructive">
-                                                        Email error: {submission.emailError}
-                                                        {emailHelp && <div className="mt-1 text-foreground">How to fix it: {emailHelp}</div>}
-                                                    </div>
-                                                )}
                                             </div>
+                                            {submission.emailError && (
+                                                // Outside the scrolling message box, so the fix is always visible.
+                                                <div className="mt-2 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-xs leading-5 break-words">
+                                                    <div className="text-destructive">Email error: {submission.emailError}</div>
+                                                    {emailHelp && <div className="mt-1 text-foreground">How to fix it: {emailHelp}</div>}
+                                                </div>
+                                            )}
                                         </TableCell>
-                                        <TableCell>{getStatusBadge(submission.userEmailStatus)}</TableCell>
                                         <TableCell>{getStatusBadge(submission.adminEmailStatus)}</TableCell>
+                                        <TableCell>{getStatusBadge(submission.userEmailStatus)}</TableCell>
                                         <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
                                             {submission.createdAt ? fmtDate(submission.createdAt, "UTC", "en-US") : "Unknown"}
                                         </TableCell>
-                                        <TableCell className="text-right">
+                                        <TableCell className="text-right whitespace-nowrap">
                                             <div className="flex flex-col items-end gap-2">
                                                 {submission.spam ? (
                                                     <Badge variant="secondary">Spam</Badge>

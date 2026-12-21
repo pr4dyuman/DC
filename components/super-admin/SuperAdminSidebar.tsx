@@ -132,15 +132,25 @@ export default function SuperAdminSidebar({ isOpen, onClose }: SuperAdminSidebar
                                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                                     }`}
                             >
-                                <Icon className="w-5 h-5" />
-                                <span>{item.name}</span>
-                                {item.href === CONTACT_SUBMISSIONS_HREF && unreadLeads > 0 && (
-                                    <span
-                                        className="ml-auto min-w-6 rounded-full bg-red-500 px-2 py-0.5 text-center text-xs font-semibold text-white"
-                                        aria-label={`${unreadLeads} unread`}
-                                    >
-                                        {unreadLeads > 99 ? "99+" : unreadLeads}
-                                    </span>
+                                {item.href === CONTACT_SUBMISSIONS_HREF && unreadLeads > 0 ? (
+                                    <>
+                                        {/* Count on the icon, so the label stays on one line. */}
+                                        <span className="relative shrink-0" aria-hidden="true">
+                                            <Icon className="w-5 h-5" />
+                                            <span className="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] rounded-full bg-red-500 px-1 text-[10px] font-bold leading-[18px] text-center text-white">
+                                                {unreadLeads > 99 ? "99+" : unreadLeads}
+                                            </span>
+                                        </span>
+                                        <span>
+                                            {item.name}
+                                            <span className="sr-only">, {unreadLeads} unread</span>
+                                        </span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Icon className="w-5 h-5" />
+                                        <span>{item.name}</span>
+                                    </>
                                 )}
                             </Link>
                         );
