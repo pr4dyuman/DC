@@ -12,8 +12,9 @@ import webDevelopment from "./web-development";
  * same layout (components/marketing/services/ServicePage.jsx); edit a page's
  * copy in its file here.
  *
- * Prices: `pricing.from` is null, so the page says "Custom quote". To show a
- * starting price, set it to the text to display, e.g. "₹15,000 a month".
+ * Prices: `pricing.from` is the starting price shown as "From <text>", e.g.
+ * "₹49,999 a month". When it is null the page says "Custom quote" (websites
+ * and video, which are quoted per project).
  */
 export type ServicePageData = {
     slug: MarketingContactServiceSlug;

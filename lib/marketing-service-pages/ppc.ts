@@ -129,7 +129,7 @@ const page: ServicePageData = {
         "Paid traffic recommendations are connected to landing page UX and conversion quality."
     ],
     pricing: {
-        from: null
+        from: "₹49,999 a month"
     },
     caseStudies: {
         services: [
@@ -157,7 +157,7 @@ const page: ServicePageData = {
         },
         {
             question: "How much does Google Ads management cost?",
-            answer: "It depends on your goals, the platforms you need and how much you want to spend on ads. We price each plan after a free consultation, and you see the full plan and price before any campaign goes live."
+            answer: "Plans start from ₹49,999 a month. The final price depends on your goals, the platforms you need and how much you want to spend on ads. We price each plan after a free consultation, and you see the full plan and price before any campaign goes live."
         },
         {
             question: "Can you run Google Ads for a local business in Jaipur?",

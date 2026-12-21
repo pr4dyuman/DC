@@ -2,6 +2,16 @@ import { Instagram, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { MARKETING_AI_SEO_PAGE, MARKETING_INDUSTRY_PAGES } from "@/lib/marketing-landing-pages";
+import {
+  MARKETING_EMAIL,
+  MARKETING_HOURS,
+  MARKETING_OFFICES,
+  MARKETING_PHONE,
+  MARKETING_PHONE_ALT,
+  MARKETING_PHONE_ALT_E164,
+  MARKETING_PHONE_E164,
+  formatMarketingAddress,
+} from "@/lib/marketing-seo";
 import NewsletterForm from "./NewsletterForm";
 import CookieSettingsButton from "./CookieSettingsButton";
 
@@ -29,6 +39,9 @@ const footerCompany = [
 
 const footerLinkClass =
   "font-bold uppercase tracking-widest text-white transition-colors hover:text-gray-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]";
+
+const footerContactLinkClass =
+  "hover:text-white transition-colors block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]";
 
 export default function Footer() {
   return (
@@ -126,15 +139,23 @@ export default function Footer() {
             <NewsletterForm />
 
             {/* Contact Info */}
-            <div className="text-gray-400 text-sm font-glacial space-y-1">
-              <a href="tel:+918003177679" className="hover:text-white transition-colors block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]">
-                Mob No. - +91-8003177679
+            <address className="text-gray-400 text-sm font-glacial not-italic space-y-1">
+              <a href={`tel:${MARKETING_PHONE_E164}`} className={footerContactLinkClass}>
+                Mob No. - {MARKETING_PHONE}
               </a>
-              <a href="mailto:flytheraven@digitalcorvids.com" className="hover:text-white transition-colors block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4E647]">
-                Email - flytheraven@digitalcorvids.com
+              <a href={`tel:${MARKETING_PHONE_ALT_E164}`} className={footerContactLinkClass}>
+                Alt. No. - {MARKETING_PHONE_ALT}
               </a>
-              <p className="m-0">Malviya Nagar, Jaipur, Rajasthan, India</p>
-            </div>
+              <a href={`mailto:${MARKETING_EMAIL}`} className={footerContactLinkClass}>
+                Email - {MARKETING_EMAIL}
+              </a>
+              <p className="m-0">{MARKETING_HOURS.shortLabel}</p>
+              {MARKETING_OFFICES.map((office) => (
+                <p key={office.id} className="m-0 pt-2">
+                  <span className="font-bold text-white">{office.city}:</span> {formatMarketingAddress(office.address)}
+                </p>
+              ))}
+            </address>
           </div>
         </div>
 

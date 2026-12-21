@@ -217,7 +217,7 @@ export default function ServicePage({ service }) {
             <h2 id="service-pricing" className="mt-5 text-4xl font-bold uppercase leading-[1.02] sm:text-5xl xl:text-6xl">
               <TwoToneTitle title="Priced For" accent="Your Goals" />
             </h2>
-            <p className="mt-8 font-suifak text-5xl uppercase leading-none text-[#F5EE30] sm:text-6xl">
+            <p className="mt-8 font-suifak text-5xl uppercase leading-none text-balance text-[#F5EE30] sm:text-6xl">
               {service.pricing.from ? `From ${service.pricing.from}` : "Custom quote"}
             </p>
             <p className="mt-5 max-w-xl text-base leading-7 text-gray-300 sm:text-lg">

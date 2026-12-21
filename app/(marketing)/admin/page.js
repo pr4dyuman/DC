@@ -33,6 +33,7 @@ export default function AdminPage() {
   const [categoryToDelete, setCategoryToDelete] = useState(null);
   const [showTestimonialDeleteModal, setShowTestimonialDeleteModal] = useState(false);
   const [testimonialToDelete, setTestimonialToDelete] = useState(null);
+  const [adminDataLoaded, setAdminDataLoaded] = useState(false);
 
   const router = useRouter();
 
@@ -42,11 +43,18 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      fetchBlogs();
-      fetchCategories();
-      fetchTestimonials();
+      Promise.all([fetchBlogs(), fetchCategories(), fetchTestimonials()]).then(() => setAdminDataLoaded(true));
     }
   }, [isAuthenticated]);
+
+  // The Super Admin menu links to /admin#testimonials. The panel only exists
+  // after sign-in and the lists above it move it down as they load, so scroll
+  // once everything is on the page.
+  useEffect(() => {
+    if (adminDataLoaded && window.location.hash === '#testimonials') {
+      document.getElementById('testimonials')?.scrollIntoView({ block: 'start' });
+    }
+  }, [adminDataLoaded]);
 
   const checkAuth = async () => {
     try {

@@ -26,7 +26,7 @@ const page: ServicePageData = {
     audience: [
         {
             title: "Consumer brands",
-            text: "Food, fashion, beauty and lifestyle products that people buy on recommendation."
+            text: "Food, fashion, jewellery, skincare, furniture, D2C and FMCG products that people buy on recommendation."
         },
         {
             title: "Product launches",
@@ -116,7 +116,7 @@ const page: ServicePageData = {
         "Usage rights and repurposing plans are clarified before content is used beyond the original post."
     ],
     pricing: {
-        from: null
+        from: "₹49,999 a month"
     },
     caseStudies: {
         services: [
@@ -144,11 +144,15 @@ const page: ServicePageData = {
         },
         {
             question: "How much does influencer marketing cost?",
-            answer: "It depends on the number and size of the creators, the content you need and how long the campaign runs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything."
+            answer: "Plans start from ₹49,999 a month. The final price depends on the number and size of the creators, the content you need and how long the campaign runs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything."
         },
         {
             question: "Do you work with micro-influencers?",
             answer: "Yes. We pick nano, micro and larger creators to fit your goals and budget, and check each one's audience and engagement before you approve them."
+        },
+        {
+            question: "Which kinds of brands have you worked with?",
+            answer: "So far our clients have come from food, fashion, jewellery, furniture, interiors, photography, D2C, FMCG and skincare. Brands in other categories are welcome too: we shortlist creators whose audience matches your buyers."
         },
         {
             question: "Who can use the content creators make for us?",

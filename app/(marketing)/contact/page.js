@@ -7,9 +7,15 @@ import { Eyebrow, PageSection, TwoToneTitle } from "@/components/marketing/ui/Pa
 import { getMarketingWhatsAppHref } from "@/lib/marketing-contact";
 import {
   MARKETING_EMAIL,
+  MARKETING_GOOGLE_PROFILE_URL,
+  MARKETING_HOURS,
+  MARKETING_OFFICES,
   MARKETING_PHONE,
+  MARKETING_PHONE_ALT,
+  MARKETING_PHONE_ALT_E164,
   MARKETING_PHONE_E164,
   getMarketingContactPageJsonLd,
+  getMarketingDirectionsHref,
   serializeMarketingJsonLd,
 } from "@/lib/marketing-seo";
 
@@ -36,10 +42,11 @@ export default function ContactPage() {
   const whatsappHref = getMarketingWhatsAppHref("/contact");
   const details = [
     { icon: Phone, label: MARKETING_PHONE, href: `tel:${MARKETING_PHONE_E164}` },
+    { icon: Phone, label: MARKETING_PHONE_ALT, href: `tel:${MARKETING_PHONE_ALT_E164}` },
     { icon: MessageCircle, label: "Chat on WhatsApp", href: whatsappHref, external: true },
     { icon: Mail, label: MARKETING_EMAIL, href: `mailto:${MARKETING_EMAIL}` },
-    { icon: MapPin, label: "Malviya Nagar, Jaipur, Rajasthan" },
-    { icon: Clock, label: "We reply within 24 hours" },
+    { icon: MapPin, label: "C Scheme, Jaipur and HSR Layout, Bengaluru", href: "#offices" },
+    { icon: Clock, label: `${MARKETING_HOURS.shortLabel}. We reply within 24 hours.` },
   ];
 
   return (
@@ -97,7 +104,7 @@ export default function ContactPage() {
                       <a
                         href={href}
                         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className={`break-all transition-colors hover:text-white ${focusRing}`}
+                        className={`wrap-anywhere transition-colors hover:text-white ${focusRing}`}
                       >
                         {label}
                         {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
@@ -140,6 +147,52 @@ export default function ContactPage() {
               </ol>
             </div>
           </aside>
+        </div>
+      </PageSection>
+
+      <PageSection labelledBy="contact-offices">
+        <div id="offices" className="scroll-mt-24">
+          <Eyebrow>Visit Us</Eyebrow>
+          <h2 id="contact-offices" className="mt-5 text-4xl font-bold uppercase leading-[1.02] sm:text-5xl">
+            <TwoToneTitle title="Our" accent="Offices" accentTone="yellow" />
+          </h2>
+          <p className="mt-6 max-w-2xl text-base leading-7 text-gray-300 sm:text-lg">
+            Open {MARKETING_HOURS.label}. You can also{" "}
+            <a
+              href={MARKETING_GOOGLE_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`font-bold text-white underline decoration-[#F5EE30] underline-offset-4 transition-colors hover:text-[#F5EE30] ${focusRing}`}
+            >
+              find us on Google
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {MARKETING_OFFICES.map((office) => (
+              <div key={office.id} className="border border-white/10 bg-white/[0.03] p-6 sm:p-7">
+                <h3 className="m-0 flex items-center gap-3 text-xl font-bold uppercase">
+                  <MapPin className="h-5 w-5 shrink-0 text-[#F5EE30]" aria-hidden="true" />
+                  {office.city}
+                </h3>
+                <address className="mt-4 text-base not-italic leading-7 text-gray-300">
+                  {office.address.streetAddress}
+                  <br />
+                  {office.address.addressLocality}, {office.address.addressRegion} {office.address.postalCode}
+                </address>
+                <a
+                  href={getMarketingDirectionsHref(office.address)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-5 inline-block text-sm font-bold uppercase tracking-[0.12em] text-[#F5EE30] transition-colors hover:text-white ${focusRing}`}
+                >
+                  Get directions
+                  <span className="sr-only"> to our {office.city} office (opens in a new tab)</span>
+                </a>
+              </div>
+            ))}
+          </div>
         </div>
       </PageSection>
 

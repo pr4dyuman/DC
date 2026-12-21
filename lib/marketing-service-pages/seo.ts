@@ -128,7 +128,7 @@ const page: ServicePageData = {
         "Internal links connect service pages, blog posts, and conversion pages."
     ],
     pricing: {
-        from: null
+        from: "₹49,999 a month"
     },
     caseStudies: {
         services: [
@@ -156,7 +156,7 @@ const page: ServicePageData = {
         },
         {
             question: "How much do SEO services cost in Jaipur?",
-            answer: "It depends on how competitive your market is and how much work your website needs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything."
+            answer: "Plans start from ₹49,999 a month. The final price depends on how competitive your market is and how much work your website needs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything."
         },
         {
             question: "Do you set up and optimise Google Business Profile?",
