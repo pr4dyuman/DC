@@ -16,6 +16,7 @@ import { LinkList, getServicePageStructuredData } from "@/components/marketing/s
 import ButtonLink from "@/components/marketing/ui/ButtonLink";
 import CtaBand from "@/components/marketing/ui/CtaBand";
 import FaqList from "@/components/marketing/ui/FaqList";
+import NumbersRow from "@/components/marketing/ui/NumbersRow";
 import { Breadcrumbs } from "@/components/marketing/ui/PageHero";
 import { Eyebrow, PageSection, SectionIntro } from "@/components/marketing/ui/PageSection";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
@@ -140,32 +141,6 @@ function SearchResultsExample() {
   );
 }
 
-// The owner's numbers, big, under the header.
-function HeadlineNumbers() {
-  return (
-    <dl className="m-0 mt-12 grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-5">
-      {HEADLINE_NUMBERS.map((item, index) => (
-        <div
-          key={item.label}
-          className={`flex flex-col-reverse justify-end gap-2 bg-black p-5 sm:p-6 ${index === 0 ? "col-span-2 lg:col-span-1" : ""}`}
-        >
-          <dt className="text-xs font-bold uppercase leading-5 tracking-[0.12em] text-white/70">
-            {item.label}
-            {item.note ? <span className="block font-normal normal-case tracking-normal text-white/60">{item.note}</span> : null}
-          </dt>
-          <dd
-            className={`m-0 font-suifak leading-none text-[clamp(2.6rem,4.2vw,3.75rem)] ${
-              item.highlight ? "text-[#F5EE30]" : "text-white"
-            }`}
-          >
-            {item.value}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
 function WeeklyReportExample({ report, weeks }) {
   return (
     <figure className="relative m-0">
@@ -277,7 +252,7 @@ export default function AmazonAdsPage({ service }) {
             </div>
             <SearchResultsExample />
           </div>
-          <HeadlineNumbers />
+          <NumbersRow items={HEADLINE_NUMBERS} className="mt-12" />
         </div>
       </section>
 

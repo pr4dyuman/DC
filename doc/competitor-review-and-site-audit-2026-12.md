@@ -56,6 +56,26 @@ address (a city name, "blog", "industries").
 - Six template pages had descriptions too long for Google (161 to 184
   characters); they now fit.
 
+### Done later on 21 December
+
+- Both cities on every page: titles, headings, descriptions, structured data,
+  footer and share images say Jaipur and Bengaluru (item 5 above: a page
+  for each office, /locations/jaipur and /locations/bengaluru).
+- Numbers first: the Amazon page went from 1,384 words to 620, and every
+  service, industry and office page now opens with the owner's numbers.
+- Free Amazon ACoS calculator (item 7): /services/amazon-ads/acos-calculator.
+- Industry pages for D2C and ecommerce, skincare and beauty, and fashion
+  (item 8).
+- "No lock-in contracts · Your ad accounts stay yours · Reply within 24
+  hours" under the homepage buttons (item 10).
+- Contact form asks what they need, their monthly budget and their website
+  or Amazon store link (item 4).
+- Mobile load (still-to-do item 5): 28 large illustrations made 41% smaller
+  with no visible change, and the cookie banner text shortened so it no
+  longer counts as the page's largest element. The video page title is now
+  51 characters (item 7).
+- Three Amazon blog post drafts: doc/amazon-blog-drafts.md.
+
 ### Still to do
 
 | Priority | Item | Who |
@@ -66,7 +86,7 @@ address (a city name, "blog", "industries").
 | 4 | Add 3 to 5 testimonials in /admin → Testimonials; the homepage section stays hidden until then. | You |
 | 5 | Mobile load: the largest element appears at 2.9 to 3.0 seconds (Google's "good" is under 2.5). Preload the display font used by the big headings and trim about 150 ms of unused JavaScript. | Me |
 | 6 | Three blog posts have descriptions over 160 characters: customized-web-application-development-architecture (177), track-instagram-creator-affiliate-sales (173), influencer-collaboration-contracts-usage-rights (172). Shorten them in Super Admin → Blog Management. | You or me |
-| 7 | The video page title is 62 characters, 2 over what Google shows. Optional. | Me |
+| 7 | ~~The video page title is 62 characters.~~ Done: 51 characters. | Me |
 | 8 | Rewrite or retire the blog posts aimed at the US (from the November plan). | Me (drafts) |
 
 ### Checked and fine

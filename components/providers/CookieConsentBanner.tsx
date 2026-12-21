@@ -85,16 +85,16 @@ export function CookieConsentBanner() {
         <p className="mb-2 text-xs font-bold uppercase tracking-[0.24em] text-[#F5EE30]">
           Cookie &amp; privacy preferences
         </p>
-        <h2 id="cookie-consent-title" className="font-suifak text-3xl sm:text-4xl">
+        <h2 id="cookie-consent-title" className="font-suifak text-2xl sm:text-3xl">
           Privacy choices
         </h2>
+        {/* Kept short: a long banner that appears after the page loads becomes
+            the page's "largest content" for Google and slows its score. */}
         <p
           id="cookie-consent-description"
-          className="mt-2 max-w-3xl font-glacial text-sm leading-6 text-gray-300 sm:text-base"
+          className="mt-2 max-w-3xl font-glacial text-sm leading-6 text-gray-300"
         >
-          We use essential cookies and storage for login, security, forms, and preferences.
-          With your permission, we also use analytics to understand website performance and
-          improve the site.
+          Essential cookies keep login, forms and security working. Analytics run only if you allow them.
         </p>
       </div>
 

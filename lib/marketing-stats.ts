@@ -35,3 +35,16 @@ export const MARKETING_CLIENT_INDUSTRIES = [
     "FMCG",
     "Skincare",
 ] as const;
+
+export type MarketingNumber = { value: string; label: string; note?: string; highlight?: boolean };
+
+/**
+ * The row of numbers under the header of the service, industry and office
+ * pages: the owner's #1 Best Seller result and headline figures.
+ */
+export const MARKETING_HEADLINE_NUMBERS: MarketingNumber[] = [
+    { value: "#1", label: "Amazon Best Seller result", highlight: true },
+    { value: formatMarketingStat(MARKETING_STATS.adSpend), label: MARKETING_STATS.adSpend.label },
+    { value: formatMarketingStat(MARKETING_STATS.happyClients), label: MARKETING_STATS.happyClients.label },
+    { value: formatMarketingStat(MARKETING_STATS.years), label: MARKETING_STATS.years.label },
+];

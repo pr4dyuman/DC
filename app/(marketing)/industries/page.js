@@ -17,10 +17,13 @@ import {
 export const metadata = buildMarketingMetadata({
   title: "Digital Marketing by Industry in Jaipur & Bengaluru",
   description:
-    "Websites and digital marketing for your industry: jewellers and exporters, doctors, clinics and hospitals, and hotels and homestays in Jaipur and Bengaluru.",
+    "Marketing planned for your industry: D2C and ecommerce, skincare and beauty, fashion, jewellery, clinics and hotels, from Jaipur and Bengaluru.",
   path: MARKETING_INDUSTRIES_PARENT.path,
   image: "/og-image?title=Digital%20Marketing%20by%20Industry%20in%20Jaipur%20%26%20Bengaluru",
   keywords: [
+    "D2C marketing agency Jaipur",
+    "skincare brand marketing Bengaluru",
+    "fashion brand marketing Jaipur",
     "jewellery website development Jaipur",
     "digital marketing for doctors in Jaipur",
     "hotel SEO Jaipur",
@@ -66,9 +69,9 @@ export default function Industries() {
         title="Industries"
         intro={
           <p className="m-0">
-            Every industry finds its customers differently. A jeweller sells through photos and Instagram, a clinic needs
-            patients to find it on Google Maps, and a hotel wants guests to book direct. These pages show how we plan
-            websites and marketing for each one.
+            Every industry finds its customers differently. A D2C brand sells through Amazon and Meta ads, a jeweller
+            through photos and Instagram, and a clinic through Google Maps. These pages show how we plan marketing for
+            each one.
           </p>
         }
         actions={
