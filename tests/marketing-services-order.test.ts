@@ -40,6 +40,9 @@ test("the old PPC address redirects to Performance Marketing", async () => {
 });
 
 test("no page links to /services/ppc any more", () => {
+    // The one place allowed to name it: the map that rewrites old links in
+    // stored blog posts to the new page (tested in marketing-blog-cleanup).
+    const allowed = new Set([path.join("lib", "marketing-blog-cleanup.ts")]);
     const offenders: string[] = [];
     const walk = (dir: string) => {
         for (const name of readdirSync(dir)) {
@@ -48,7 +51,8 @@ test("no page links to /services/ppc any more", () => {
                 walk(full);
             } else if (/\.(jsx?|tsx?|mjs|json)$/.test(name)) {
                 const text = readFileSync(full, "utf8");
-                if (/["'`]\/services\/ppc["'`]/.test(text)) offenders.push(path.relative(ROOT, full));
+                const relative = path.relative(ROOT, full);
+                if (/["'`]\/services\/ppc["'`]/.test(text) && !allowed.has(relative)) offenders.push(relative);
             }
         }
     };

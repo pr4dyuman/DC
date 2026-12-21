@@ -57,6 +57,25 @@ export function rewriteRetiredMarketingBlogLinks(html = "", currentSlug = "") {
     });
 }
 
+// Service pages that moved (next.config.ts redirects the old address). Posts
+// stored before the move still link to the old one; point them straight at
+// the new page instead of through a redirect.
+const MOVED_SERVICE_PAGES: Record<string, string> = {
+    "/services/ppc": "/services/performance-marketing",
+};
+const SITE_PATH_HREF_PATTERN = /^(?:https?:\/\/(?:www\.)?digitalcorvids\.com)?(\/[^?#]*?)\/?([?#].*)?$/i;
+
+export function rewriteMovedServiceLinks(html = "") {
+    return html.replace(ANCHOR_PATTERN, (anchor: string, attributes: string, inner: string) => {
+        const href = attributes.match(HREF_ATTRIBUTE_PATTERN)?.[2]?.trim() || "";
+        const match = href.match(SITE_PATH_HREF_PATTERN);
+        const destination = match ? MOVED_SERVICE_PAGES[match[1].toLowerCase()] : undefined;
+        if (!destination) return anchor;
+        const suffix = match?.[2] || "";
+        return `<a${attributes.replace(HREF_ATTRIBUTE_PATTERN, () => `href="${destination}${suffix}"`)}>${inner}</a>`;
+    });
+}
+
 const ZSEO_URL = "https://zseo.ai";
 const AI_BLOGGER_PAGE_HREF_PATTERN =
     /^(?:https?:\/\/(?:www\.)?digitalcorvids\.com)?\/services\/ai-blogger\/?(?:[?#]|$)/i;

@@ -20,7 +20,7 @@ import {
 export const metadata = buildMarketingMetadata({
   title: "Website Templates | Digital Corvids",
   description:
-    "HTML and Tailwind CSS website templates for AI startups, academies, restaurants, estate agencies, clinics and law firms. Try the live demos, then buy one or have it customised.",
+    "HTML and Tailwind CSS website templates for AI startups, schools, restaurants, estate agents, clinics and law firms. Try the demos, then buy or customise one.",
   path: "/templates",
   image: "/templates/og.jpg",
   keywords: [
