@@ -80,10 +80,10 @@ function ResultRow({ name, detail, sponsored, bestSeller, rating, reviews, price
               #1 Best Seller
             </span>
           ) : null}
-          {sponsored ? <span className="text-[10px] uppercase tracking-[0.14em] text-white/45">Sponsored</span> : null}
+          {sponsored ? <span className="text-[10px] uppercase tracking-[0.14em] text-white/60">Sponsored</span> : null}
         </div>
         <p className={`m-0 mt-1 truncate text-sm font-bold ${highlight ? "text-white" : "text-white/70"}`}>{name}</p>
-        <p className="m-0 truncate text-xs text-white/45">{detail}</p>
+        <p className="m-0 truncate text-xs text-white/60">{detail}</p>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/60">
           <Stars filled={rating} />
           <span>{reviews}</span>
@@ -105,7 +105,7 @@ function SearchResultsExample() {
           <Search className="h-4 w-4 shrink-0 text-black/50" aria-hidden="true" />
           <span className="truncate">vitamin c face serum</span>
         </div>
-        <p className="m-0 mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Results</p>
+        <p className="m-0 mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">Results</p>
         <ul className="m-0 mt-3 flex list-none flex-col gap-3 p-0">
           <ResultRow
             highlight
@@ -300,7 +300,7 @@ export default function AmazonAdsPage({ service }) {
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-[#F5EE30] text-black">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="font-glacial-bold text-sm text-white/40">{padCount(index + 1)}</span>
+                  <span className="font-glacial-bold text-sm text-white/60">{padCount(index + 1)}</span>
                 </div>
                 <h3 className="mt-5 text-2xl font-bold uppercase leading-tight">{group.title}</h3>
                 <p className="mt-3 text-base leading-7 text-gray-300">{group.text}</p>

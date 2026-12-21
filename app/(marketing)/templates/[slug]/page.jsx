@@ -13,6 +13,7 @@ import {
   getMarketingTemplates,
   getNextMarketingTemplates,
 } from "@/lib/marketing-templates";
+import { fitSearchDescription, fitSearchTitle } from "@/lib/marketing-search-snippets";
 import {
   MARKETING_SITE_NAME,
   MARKETING_SITE_URL,
@@ -28,6 +29,20 @@ export function generateStaticParams() {
   return getMarketingTemplates().map((template) => ({ slug: template.slug }));
 }
 
+// Search results cut off long titles and descriptions, so drop the extras
+// when they would not fit (lib/marketing-search-snippets.ts).
+function getTemplateMetaTitle(template) {
+  return fitSearchTitle(`${template.metaTitle} | Digital Corvids`, template.metaTitle);
+}
+
+function getTemplateMetaDescription(template) {
+  return fitSearchDescription([
+    `${template.summary} ${template.pageCount} pages, ${template.stack.slice(0, 2).join(" and ")}. ${template.priceLabel}.`,
+    `${template.summary} ${template.priceLabel}.`,
+    template.summary,
+  ]);
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const template = getMarketingTemplate(slug);
@@ -36,8 +51,8 @@ export async function generateMetadata({ params }) {
   }
 
   return buildMarketingMetadata({
-    title: `${template.metaTitle} | Digital Corvids`,
-    description: `${template.summary} ${template.pageCount} pages, ${template.stack.slice(0, 2).join(" and ")}. ${template.priceLabel}.`,
+    title: getTemplateMetaTitle(template),
+    description: getTemplateMetaDescription(template),
     path: template.path,
     image: template.ogImage,
     keywords: template.keywords,

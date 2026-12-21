@@ -13,6 +13,7 @@ import {
   isRemovedMarketingBlogSlug,
   replaceAIBloggerReferences,
   rewriteMarketingSiteLinksToRelative,
+  rewriteMovedServiceLinks,
   rewriteRetiredMarketingBlogLinks,
 } from "../lib/marketing-blog-cleanup";
 import { isMarketingBlogPlaceholderImage } from "../lib/marketing-blog-utils";
@@ -24,6 +25,7 @@ test("retired blog redirects point at service pages, kept posts, Agency OS or zS
     // /services/ai-blogger goes to zSEO.ai and /services/manage-company to /agency-os.
     assert.notEqual(destination, "/services/ai-blogger", slug);
     assert.notEqual(destination, "/services/manage-company", slug);
+    assert.notEqual(destination, "/services/ppc", slug);
     const targetSlug = destination.startsWith("/blog/") ? destination.slice("/blog/".length) : "";
     assert.equal(isRemovedMarketingBlogSlug(targetSlug), false, `${slug} -> ${destination}`);
     assert.equal(LEGACY_REDIRECTED_BLOG_SLUGS.has(targetSlug), false, `${slug} -> ${destination}`);
@@ -183,4 +185,19 @@ test("stored BlogPosting schema drops the AI Blogger placeholder image", () => {
   assert.equal("image" in clean("/ai-blogger.svg"), false);
   assert.deepEqual(clean([placeholder, cover]).image, [cover]);
   assert.deepEqual(clean(cover).image, cover);
+});
+
+test("links to moved service pages go straight to the new page", () => {
+  const html = [
+    '<p>See <a href="/services/ppc">our PPC services</a>,',
+    '<a class="x" href="https://digitalcorvids.com/services/ppc/">again</a>,',
+    '<a href="/services/ppc?ref=blog#plans">with a query</a>',
+    'and <a href="/services/ppc-guide">a different page</a>.</p>',
+  ].join(" ");
+  const out = rewriteMovedServiceLinks(html);
+  assert.match(out, /<a href="\/services\/performance-marketing">our PPC services<\/a>/);
+  assert.match(out, /<a class="x" href="\/services\/performance-marketing">again<\/a>/);
+  assert.match(out, /href="\/services\/performance-marketing\?ref=blog#plans"/);
+  assert.match(out, /href="\/services\/ppc-guide"/);
+  assert.equal(rewriteMovedServiceLinks('<a href="/services/seo">SEO</a>'), '<a href="/services/seo">SEO</a>');
 });

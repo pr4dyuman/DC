@@ -13,6 +13,7 @@ import {
   isRemovedMarketingBlogSlug,
   replaceAIBloggerReferences,
   rewriteMarketingSiteLinksToRelative,
+  rewriteMovedServiceLinks,
   rewriteRetiredMarketingBlogLinks,
 } from "@/lib/marketing-blog-cleanup";
 import { buildMarketingBlogHtml, stripStandaloneFaqSection } from "@/lib/marketing-blog-content";
@@ -38,11 +39,13 @@ export const dynamic = "force-dynamic";
 
 
 // Sanitized post HTML as readers get it: links to this site are root-relative,
-// links to retired posts go straight to their redirect target, and AI Blogger
-// references point at zSEO.ai.
+// links to retired posts and moved service pages go straight to their new
+// address, and AI Blogger references point at zSEO.ai.
 function toPublicPostHtml(html = "", slug = "") {
   return replaceAIBloggerReferences(
-    rewriteRetiredMarketingBlogLinks(rewriteMarketingSiteLinksToRelative(sanitizeMarketingBlogHtml(html)), slug)
+    rewriteMovedServiceLinks(
+      rewriteRetiredMarketingBlogLinks(rewriteMarketingSiteLinksToRelative(sanitizeMarketingBlogHtml(html)), slug)
+    )
   );
 }
 
