@@ -16,7 +16,8 @@ const titleSizes = {
   md: "text-[clamp(2.6rem,5.4vw,5rem)] leading-[0.9]",
 };
 
-function Breadcrumbs({ items }) {
+// Also used by pages with their own header (the Amazon Ads page).
+export function Breadcrumbs({ items }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-8">
       <ol className="m-0 flex list-none flex-wrap items-center gap-2 p-0 text-xs font-bold uppercase tracking-[0.18em] text-white/50">

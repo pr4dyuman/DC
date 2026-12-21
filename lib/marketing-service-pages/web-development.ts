@@ -177,8 +177,8 @@ const page: ServicePageData = {
             description: "Make the new website easier to crawl, index, and rank."
         },
         {
-            title: "PPC Advertising",
-            href: "/services/ppc",
+            title: "Performance Marketing",
+            href: "/services/performance-marketing",
             description: "Send qualified traffic to high-converting landing pages."
         },
         {

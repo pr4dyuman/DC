@@ -35,7 +35,10 @@ test("contact messages start with the visitor's request", () => {
   assert.match(getMarketingContactMessage(null, "plan"), /free marketing plan/);
 
   // A named service wins over the plan intent; anything unknown starts empty.
-  assert.match(getMarketingContactMessage("ppc", "plan"), /interested in PPC advertising/);
+  assert.match(getMarketingContactMessage("amazon-ads", "plan"), /interested in Amazon ads/);
+  // Old links to the PPC page still fill in the form, as performance marketing.
+  assert.match(getMarketingContactMessage("ppc", null), /interested in performance marketing/);
+  assert.equal(getMarketingContactService("ppc")?.slug, "performance-marketing");
   assert.equal(getMarketingContactMessage("not-a-service", null), "");
   assert.equal(getMarketingContactMessage(null, "customise"), "");
   // Agency OS is a product, not a service a visitor can enquire about here.

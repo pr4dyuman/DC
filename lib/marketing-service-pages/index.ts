@@ -1,16 +1,19 @@
 import type { MarketingContactServiceSlug } from "@/lib/marketing-contact";
 
+import amazonAds from "./amazon-ads";
 import influencerMarketing from "./influencer-marketing";
-import ppc from "./ppc";
+import metaAds from "./meta-ads";
+import performanceMarketing from "./performance-marketing";
 import seo from "./seo";
 import socialMediaMarketing from "./social-media-marketing";
 import videoProductionAd from "./video-production-ad";
 import webDevelopment from "./web-development";
 
 /**
- * Content for the six service pages (/services/<slug>). Every page uses the
- * same layout (components/marketing/services/ServicePage.jsx); edit a page's
- * copy in its file here.
+ * Content for the eight service pages (/services/<slug>). Every page uses the
+ * same layout (components/marketing/services/ServicePage.jsx) except Amazon
+ * Ads, which has its own (AmazonAdsPage.jsx); edit a page's copy in its file
+ * here.
  *
  * Prices: `pricing.from` is the starting price shown as "From <text>", e.g.
  * "₹49,999 a month". When it is null the page says "Custom quote" (websites
@@ -62,13 +65,17 @@ export type ServicePageData = {
     seo: { name: string; description: string; serviceType: string; breadcrumbName: string };
 };
 
+// The order every list of services uses (menus, cards, footer): paid ads
+// first, Amazon in front, then the rest.
 export const MARKETING_SERVICE_PAGES: ServicePageData[] = [
-    webDevelopment,
+    performanceMarketing,
+    amazonAds,
+    metaAds,
     seo,
     socialMediaMarketing,
-    videoProductionAd,
-    ppc,
     influencerMarketing,
+    webDevelopment,
+    videoProductionAd,
 ];
 
 export function getMarketingServicePage(slug: string) {

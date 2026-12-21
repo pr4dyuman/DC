@@ -18,13 +18,15 @@ import CookieSettingsButton from "./CookieSettingsButton";
 // Every page links to the services, the industry pages and the company pages
 // from here.
 const footerServices = [
+  { label: "Performance Marketing", href: "/services/performance-marketing" },
+  { label: "Amazon Ads", href: "/services/amazon-ads" },
+  { label: "Meta Ads", href: "/services/meta-ads" },
   { label: "SEO Services", href: "/services/seo" },
   { label: MARKETING_AI_SEO_PAGE.navLabel, href: MARKETING_AI_SEO_PAGE.path },
-  { label: "Google Ads & PPC", href: "/services/ppc" },
   { label: "Social Media Marketing", href: "/services/social-media-marketing" },
+  { label: "Influencer Marketing", href: "/services/influencer-marketing" },
   { label: "Website Development", href: "/services/web-development" },
   { label: "Video Production", href: "/services/video-production-ad" },
-  { label: "Influencer Marketing", href: "/services/influencer-marketing" },
 ];
 
 const footerIndustries = MARKETING_INDUSTRY_PAGES.map((page) => ({ label: page.navLabel, href: page.path }));

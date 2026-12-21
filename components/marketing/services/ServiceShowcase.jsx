@@ -10,10 +10,11 @@ function padCount(value) {
   return String(value).padStart(2, "0");
 }
 
-// Homepage: the six services as illustrated cards over the black-and-white
+// Homepage: the eight services as illustrated cards over the black-and-white
 // desk photo, in the original homepage's style. Each card turns yellow from the
-// bottom on hover. Phones swipe through the cards; wide screens show all six.
-// The service name is the card's link and covers the whole card.
+// bottom on hover. Phones swipe through the cards; wide screens show all eight
+// in two rows of four. The service name is the card's link and covers the
+// whole card.
 export default function ServiceShowcase() {
   return (
     <div className="relative overflow-hidden px-[var(--site-gutter)] py-10 sm:py-12 lg:py-16">
@@ -27,16 +28,16 @@ export default function ServiceShowcase() {
       />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black opacity-60" />
 
-      <ul className="relative -mx-[var(--site-gutter)] m-0 flex list-none snap-x snap-mandatory scroll-px-[var(--site-gutter)] overflow-x-auto px-[var(--site-gutter)] [scrollbar-width:none] lg:mx-auto lg:grid lg:max-w-[var(--site-content)] lg:grid-cols-3 lg:overflow-visible lg:border-r lg:border-white/30 lg:px-0 [&::-webkit-scrollbar]:hidden">
+      <ul className="relative -mx-[var(--site-gutter)] m-0 flex list-none snap-x snap-mandatory scroll-px-[var(--site-gutter)] overflow-x-auto px-[var(--site-gutter)] [scrollbar-width:none] lg:mx-auto lg:grid lg:max-w-[var(--site-content)] lg:grid-cols-4 lg:overflow-visible lg:border-r lg:border-white/30 lg:px-0 [&::-webkit-scrollbar]:hidden">
         {MARKETING_SERVICE_PAGES.map((service, index) => {
           const [first, second] = service.cardTitle || service.titleParts;
 
           return (
             <li
               key={service.slug}
-              className="flex w-[80%] shrink-0 snap-start border-r border-white/30 last:border-r sm:w-[48%] md:w-[38%] lg:w-auto lg:border-r-0 lg:[&:nth-child(-n+3)]:border-b lg:[&:nth-child(-n+3)]:border-white/20"
+              className="flex w-[80%] shrink-0 snap-start border-r border-white/30 last:border-r sm:w-[48%] md:w-[38%] lg:w-auto lg:border-r-0 lg:[&:nth-child(-n+4)]:border-b lg:[&:nth-child(-n+4)]:border-white/20"
             >
-              <article className="group relative flex w-full flex-col border-l border-white/30 px-5 pb-7 pt-6 sm:px-6 lg:px-8 lg:pb-9 lg:pt-8">
+              <article className="group relative flex w-full flex-col border-l border-white/30 px-5 pb-7 pt-6 sm:px-6 lg:px-6 lg:pb-9 lg:pt-8 xl:px-8">
                 {/* Black from the bottom by default; yellow on hover or keyboard focus. */}
                 <div
                   aria-hidden="true"
@@ -51,7 +52,7 @@ export default function ServiceShowcase() {
                   <p aria-hidden="true" className="m-0 text-2xl font-bold text-white lg:text-3xl">
                     .{padCount(index + 1)}
                   </p>
-                  <h3 className="m-0 mt-1 font-etna text-2xl uppercase leading-tight lg:text-[1.9rem]">
+                  <h3 className="m-0 mt-1 font-etna text-2xl uppercase leading-tight lg:text-[1.45rem] xl:text-[1.9rem]">
                     <Link
                       href={service.path}
                       prefetch={false}

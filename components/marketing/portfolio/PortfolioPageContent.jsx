@@ -22,12 +22,27 @@ const workingPrinciples = [
   "Honest, measured reporting",
 ];
 
+// Same order as the menus: paid ads first. Ad campaigns of every kind are
+// filed under "ads", so only Performance Marketing shows a project count;
+// Amazon and Meta link to their own pages without repeating it.
 const SERVICE_PAGES = [
   {
-    label: "Web development",
-    href: "/services/web-development",
-    ids: ["web", "app"],
-    description: "Business sites, online stores, landing pages and web apps.",
+    label: "Performance marketing",
+    href: "/services/performance-marketing",
+    ids: ["ads"],
+    description: "Amazon, Meta and Google campaigns measured on sales, leads and cost per lead.",
+  },
+  {
+    label: "Amazon ads",
+    href: "/services/amazon-ads",
+    ids: [],
+    description: "Sponsored Products, Brands and Display campaigns, with a client product at #1 Best Seller.",
+  },
+  {
+    label: "Meta ads",
+    href: "/services/meta-ads",
+    ids: [],
+    description: "Facebook and Instagram ads built on Reels, retargeting and lead forms.",
   },
   {
     label: "SEO",
@@ -42,22 +57,22 @@ const SERVICE_PAGES = [
     description: "Content, community and paid social that keep a brand in view.",
   },
   {
-    label: "PPC advertising",
-    href: "/services/ppc",
-    ids: ["ads"],
-    description: "Google and Meta campaigns measured on leads and cost per lead.",
+    label: "Influencer marketing",
+    href: "/services/influencer-marketing",
+    ids: ["influencer"],
+    description: "Creator campaigns tracked through to sales and sign-ups.",
+  },
+  {
+    label: "Web development",
+    href: "/services/web-development",
+    ids: ["web", "app"],
+    description: "Business sites, online stores, landing pages and web apps.",
   },
   {
     label: "Video production",
     href: "/services/video-production-ad",
     ids: ["video"],
     description: "Ad films, reels and launch videos made to be watched.",
-  },
-  {
-    label: "Influencer marketing",
-    href: "/services/influencer-marketing",
-    ids: ["influencer"],
-    description: "Creator campaigns tracked through to sales and sign-ups.",
   },
 ];
 

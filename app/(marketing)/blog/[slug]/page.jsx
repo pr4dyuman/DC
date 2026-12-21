@@ -183,11 +183,27 @@ const MARKETING_SERVICE_LINKS = [
     keywords: ["web development", "website", "web design", "landing page", "ecommerce", "e-commerce"],
   },
   {
+    // The key stays "ppc" for the overrides below; the page is now
+    // Performance Marketing.
     key: "ppc",
-    title: "PPC Advertising",
-    href: "/services/ppc",
-    description: "Turn paid media, search ads, and campaign budgets into measurable demand.",
-    keywords: ["ppc", "paid media", "paid search", "ads", "advertising", "roi", "roas", "media strategy"],
+    title: "Performance Marketing",
+    href: "/services/performance-marketing",
+    description: "Amazon, Meta and Google ads planned as one budget and measured on sales and leads.",
+    keywords: ["ppc", "paid media", "paid search", "ads", "advertising", "roi", "roas", "media strategy", "performance marketing"],
+  },
+  {
+    key: "amazon-ads",
+    title: "Amazon Ads",
+    href: "/services/amazon-ads",
+    description: "Sponsored Products, Brands and Display campaigns that push products up Amazon's rankings.",
+    keywords: ["amazon", "sponsored products", "sponsored brands", "acos", "tacos", "best seller", "marketplace"],
+  },
+  {
+    key: "meta-ads",
+    title: "Meta Ads",
+    href: "/services/meta-ads",
+    description: "Facebook and Instagram ads built on Reels, retargeting and lead forms.",
+    keywords: ["meta ads", "facebook ads", "instagram ads", "facebook advertising", "meta pixel", "paid social"],
   },
   {
     key: "social-media-marketing",
@@ -271,7 +287,7 @@ const BLOG_SERVICE_LINK_OVERRIDES = {
   "how-to-scale-influencer-content-with-paid-media-playbook": [
     "influencer-marketing",
     "zseo",
-    "ppc",
+    "meta-ads",
     "social-media-marketing",
   ],
   "influencer-marketing-strategy-that-drives-results-5-step-guide": [
@@ -290,7 +306,7 @@ const BLOG_SERVICE_LINK_OVERRIDES = {
   "scaling-performance-influencer-marketing-with-paid-media-allowlisting": [
     "influencer-marketing",
     "zseo",
-    "ppc",
+    "meta-ads",
     "social-media-marketing",
   ],
   "what-is-included-in-ppc-advertising-services-the-video-edge": [

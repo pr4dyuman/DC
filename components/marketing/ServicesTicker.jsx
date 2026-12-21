@@ -1,15 +1,18 @@
 // The original homepage's yellow band of services, scrolling sideways. It is
 // decoration (the services are listed in full just above), so screen readers
 // skip it, and it stands still for people who prefer reduced motion.
+// Paid ads first, as in the menus. Lengthening this list speeds the band up:
+// adjust .dc-services-marquee-track in app/globals.css to match.
 const services = [
-  "SEO",
-  "Google Ads",
+  "Amazon Ads",
+  "Performance Marketing",
   "Meta Ads",
+  "Google Ads",
+  "SEO",
   "Social Media Marketing",
+  "Influencer Marketing",
   "Website Development",
   "Video Production",
-  "Ad Films",
-  "Influencer Marketing",
 ];
 
 export default function ServicesTicker() {

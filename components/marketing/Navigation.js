@@ -9,14 +9,17 @@ import NavigationEnhancer from "./NavigationEnhancer";
 // Services are the marketing work we do for clients. Agency OS, the website
 // templates and zSEO.ai are products and live under "Products". AI SEO and
 // the industry pages (lib/marketing-landing-pages) are listed here too.
+// Paid ads first, with Amazon (our strongest service) marked, then the rest.
 const servicesList = [
-  { name: "Web Development", href: "/services/web-development" },
+  { name: "Performance Marketing", href: "/services/performance-marketing" },
+  { name: "Amazon Ads", href: "/services/amazon-ads", badge: "#1" },
+  { name: "Meta Ads", href: "/services/meta-ads" },
   { name: "SEO", href: "/services/seo" },
   { name: MARKETING_AI_SEO_PAGE.navLabel, href: MARKETING_AI_SEO_PAGE.path },
   { name: "Social Media Marketing", href: "/services/social-media-marketing" },
-  { name: "Video Production", href: "/services/video-production-ad" },
-  { name: "PPC", href: "/services/ppc" },
   { name: "Influencer Marketing", href: "/services/influencer-marketing" },
+  { name: "Web Development", href: "/services/web-development" },
+  { name: "Video Production", href: "/services/video-production-ad" },
   { name: MARKETING_INDUSTRIES_PARENT.name, href: MARKETING_INDUSTRIES_PARENT.path },
 ];
 
@@ -109,9 +112,15 @@ export default function Navigation() {
                     href={service.href}
                     prefetch={false}
                     data-nav-path={service.href}
-                    className="border-b border-white/[0.07] px-5 py-3 text-base leading-6 text-white transition-colors last:border-0 hover:bg-white/[0.06] hover:text-[#F5EE30] focus-visible:bg-white/[0.06] focus-visible:text-[#F5EE30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#F5EE30]"
+                    className="flex items-center gap-2 border-b border-white/[0.07] px-5 py-3 text-base leading-6 text-white transition-colors last:border-0 hover:bg-white/[0.06] hover:text-[#F5EE30] focus-visible:bg-white/[0.06] focus-visible:text-[#F5EE30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#F5EE30]"
                   >
                     {service.name}
+                    {service.badge ? (
+                      <span className="rounded-full bg-[#F5EE30] px-2 py-0.5 text-[10px] font-bold leading-4 text-black">
+                        {service.badge}
+                        <span className="sr-only"> (our top service)</span>
+                      </span>
+                    ) : null}
                   </Link>
                 ))}
               </div>

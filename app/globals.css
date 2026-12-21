@@ -330,9 +330,9 @@ body {
   animation-duration: 28s;
 }
 
-/* The homepage's yellow services band */
+/* The homepage's yellow services band (9 services; same speed as the old 8) */
 .dc-services-marquee-track {
-  animation-duration: 36s;
+  animation-duration: 43s;
 }
 
 .dc-service-ticker-item {
