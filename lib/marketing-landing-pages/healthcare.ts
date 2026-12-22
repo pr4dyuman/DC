@@ -2,197 +2,184 @@ import { MARKETING_INDUSTRIES_PARENT_PATH } from "./shared";
 import type { LandingPageData } from "./index";
 
 // Content for /industries/healthcare. Targets "digital marketing agency for
-// doctors in jaipur", "best digital marketing agency for clinics in jaipur",
-// "hospital website development company in jaipur" and "seo company for
-// hospitals in jaipur". Healthcare promotion is regulated (Google and Meta
-// policies, and National Medical Commission rules for doctors), so the copy
-// promises factual campaigns, never results or cures.
+// doctors in Jaipur" (and Bangalore), and answers it honestly: under the NMC
+// advertising guidelines of 6 October 2026 a doctor may not engage a third
+// party to market medical services. So the page offers clinics and hospitals
+// only factual websites, accurate listings and technical SEO, and never review
+// drives, testimonials, before-and-after photos, "best" claims, appointment
+// ads or lead fees. Check the guidelines and get legal advice before adding
+// any service here.
 const page: LandingPageData = {
     slug: "healthcare",
     path: `${MARKETING_INDUSTRIES_PARENT_PATH}/healthcare`,
     parent: { name: "Industries", path: MARKETING_INDUSTRIES_PARENT_PATH },
     contactService: "seo",
-    navLabel: "Doctors & clinics",
-    metaTitle: "Digital Marketing for Doctors in Jaipur & Bengaluru",
+    navLabel: "Clinics & hospitals",
+    metaTitle: "Clinic & Hospital Website Development in Jaipur & Bangalore",
     metaDescription:
-        "Digital marketing for doctors and clinics in Jaipur and Bengaluru: websites, local SEO, Google Maps, reviews and appointment ads that follow healthcare rules.",
+        "Clinic and hospital website development in Jaipur and Bengaluru: factual pages, correct listings and technical SEO, within the 2026 NMC advertising rules.",
     keywords: [
         "digital marketing agency for doctors in Jaipur",
         "healthcare digital marketing agency in Jaipur",
-        "best digital marketing agency for clinics in Jaipur",
+        "clinic website development in Jaipur",
         "hospital website development company in Jaipur",
-        "SEO company for hospitals in Jaipur",
-        "digital marketing for doctors in Bengaluru",
+        "SEO for doctors in Jaipur",
+        "digital marketing for doctors in Bangalore",
         "healthcare digital marketing agency in Bangalore",
+        "NMC advertising guidelines for doctors 2026",
     ],
-    title: "Digital Marketing for Doctors & Clinics in Jaipur & Bengaluru",
-    titleParts: ["Digital Marketing for Doctors & Clinics", "in Jaipur & Bengaluru"],
-    cardTitle: ["Doctors, Clinics", "& Hospitals"],
+    title: "Websites for Clinics & Hospitals in Jaipur & Bengaluru",
+    titleParts: ["Websites for Clinics & Hospitals", "in Jaipur & Bengaluru"],
+    cardTitle: ["Clinics", "& Hospitals"],
     titleSize: "md",
-    eyebrow: "For doctors, clinics and hospitals",
+    eyebrow: "For clinics and hospitals",
     summary:
-        "Patients in Jaipur and Bengaluru search Google and Maps before they book: for a dentist nearby, a skin clinic or the right specialist. We build clinic and hospital websites, grow your Google rankings and reviews, and run factual appointment campaigns that follow healthcare advertising rules.",
-    cardText:
-        "Websites, local SEO, Google Maps, reviews and appointment campaigns for doctors, clinics and hospitals.",
+        "Factual websites, correct Google and directory listings and technical SEO for clinics and hospitals in Jaipur and Bengaluru. No review drives, testimonials or “best” claims, because the 2026 NMC guidelines restrict them.",
+    cardText: "Factual websites, correct listings and technical SEO for clinics and hospitals, under the 2026 NMC rules.",
     highlights: [
-        "Clinic and hospital websites",
-        "Google Maps and local SEO",
-        "Reviews and reputation",
-        "Factual appointment ads",
+        "Factual clinic and hospital websites",
+        "Correct Google and directory listings",
+        "Technical SEO",
+        "No review drives or “best” claims",
     ],
     image: {
         src: "/vpd6.svg",
-        alt: "Healthcare digital marketing illustration: a heart under a magnifying glass",
+        alt: "Healthcare website illustration: a heart under a magnifying glass",
     },
     ctaLabel: "Get a free clinic plan",
-    resultsLabel: "See websites we built",
+    resultsLabel: "See our work",
     audience: [
         {
-            title: "Doctors and specialists",
-            text: "Practitioners who want patients to find them when they search for their speciality nearby.",
+            title: "Clinics",
+            text: "Skin, eye, orthopaedic and other clinics that want their details right online.",
         },
         {
-            title: "Clinics and dental practices",
-            text: "Dental, skin, eye, physiotherapy and other clinics that want more booked appointments.",
+            title: "Hospitals",
+            text: "Departments, doctors, timings and emergency numbers on one factual site.",
         },
         {
-            title: "Hospitals and diagnostic centres",
-            text: "Larger providers that need many departments and doctors presented clearly, with search to match.",
+            title: "Diagnostic centres",
+            text: "Tests, timings, locations and fees, listed accurately.",
         },
     ],
     deliverables: [
         {
-            title: "Clinic and hospital websites",
+            title: "Factual clinic and hospital websites",
             heading: ["Clinic & Hospital", "Websites"],
             image: "/web5.svg",
-            text: "A calm, clear website that helps patients choose you and book.",
+            text: "The facts a patient needs, easy to read on a phone.",
             items: [
-                "Doctor and department pages with qualifications and timings",
-                "Appointment requests and WhatsApp booking",
-                "Treatment pages written in plain language",
-                "Fast, mobile-first pages that are easy to read",
-                "Hospital websites with many departments and locations",
+                "Departments, facilities and emergency numbers",
+                "Doctor directory with qualifications and registration numbers",
+                "Timings, address, directions and fees",
+                "Fast pages that work well on phones",
             ],
         },
         {
-            title: "Local SEO and Google Maps",
-            heading: ["Local SEO", "& Google Maps"],
+            title: "Accurate listings",
+            heading: ["Google &", "Directory Listings"],
             image: "/seo4.svg",
-            text: "Show up when patients search for care nearby.",
+            text: "The same correct details wherever patients look.",
             items: [
-                "Google Business Profile set up and kept current for each location",
-                "Speciality and “near me” search targeting",
-                "The same details on healthcare directories such as Practo and Justdial",
-                "Structured data for doctors, clinics and hospitals",
+                "Google Business Profile for each location",
+                "Existing doctor profiles checked for accuracy",
+                "Matching details on healthcare directories",
+                "Wrong or duplicate entries reported",
             ],
         },
         {
-            title: "Reviews and reputation",
-            heading: ["Reviews", "& Reputation"],
-            image: "/smm1.svg",
-            text: "Patients trust what other patients say.",
+            title: "Technical SEO",
+            heading: ["Technical", "SEO"],
+            image: "/seo2.svg",
+            text: "So search engines can read your pages properly.",
             items: [
-                "A simple way to ask happy patients for a review",
-                "Replies to reviews that protect patient privacy",
-                "Alerts for new reviews on Google and directories",
-                "Guidance on answering negative feedback",
+                "Indexing and broken pages fixed",
+                "Faster pages on mobile",
+                "Clear page titles and headings",
+                "Structured data for your clinic or hospital",
             ],
         },
         {
-            title: "Factual appointment ads",
-            heading: ["Ads That Follow", "Healthcare Rules"],
-            image: "/ppc4.svg",
-            text: "Campaigns for appointments that stay within Google's and Meta's healthcare policies.",
+            title: "Content checks",
+            heading: ["Content", "Checks"],
+            image: "/web4.svg",
+            text: "We read what is already published and mark what the guidelines restrict.",
             items: [
-                "Google Search ads for treatments and specialities",
-                "Meta ads for awareness, health camps and new clinics",
-                "Landing pages built for appointment requests",
-                "Tracking of calls, WhatsApp chats and bookings",
+                "Superiority and cure claims marked for removal",
+                "Testimonials and before-and-after photos marked",
+                "Doctor names, qualifications and registration numbers shown",
+                "Doubtful lines listed for your legal adviser",
             ],
         },
     ],
     process: [
         {
-            title: "Audit",
-            description:
-                "Review your website, Google Business Profile, reviews and the clinics patients compare you with.",
+            title: "Read",
+            description: "Your website, Google listing and directory entries, as a patient finds them.",
         },
         {
-            title: "Fix",
-            description:
-                "Get the basics right: accurate profiles, a page for each treatment and doctor, and easy booking.",
+            title: "Write",
+            description: "Departments, facilities, fees and doctors, stated as facts.",
         },
         {
-            title: "Grow",
-            description:
-                "Build rankings, content and reviews month by month, and add ads where they bring appointments.",
+            title: "Match",
+            description: "One name, address, phone number and timings on every listing.",
         },
         {
-            title: "Report",
-            description:
-                "Report calls, WhatsApp chats, appointment requests, rankings and reviews every month.",
+            title: "Maintain",
+            description: "Technical checks and updates to details each month.",
         },
     ],
     expectations: [
-        "Patient privacy respected in every review reply and report.",
-        "Ad copy checked against Google's and Meta's healthcare policies.",
-        "Calls, WhatsApp chats and form enquiries tracked.",
-        "Monthly reports on enquiries, rankings and reviews.",
+        "Doctors listed with qualifications and registration numbers.",
+        "No review drives, testimonials or before-and-after photos.",
+        "No lock-in contract.",
+        "We reply within 24\u00a0hours.",
     ],
     pricing: {
         from: null,
     },
     caseStudies: {
         services: ["web"],
-        title: "Websites",
+        title: "Other Recent Websites",
         linkLabel: "See all web projects",
     },
     faqs: [
         {
-            question: "How can a clinic get more patients from Google?",
-            answer: "Most patients start with a Google or Maps search. A complete Google Business Profile, a fast website with a page for each treatment and a steady flow of genuine reviews do most of the work. Ads can add appointments while search rankings grow.",
+            question: "Can a doctor hire a digital marketing agency?",
+            answer: "Not to market medical services. Clause 8.1 of the 6 October 2026 guidelines says a registered doctor may not engage a third party for that. Clinics and hospitals may publish factual information, and that is the work we take on. Confirm your own case with a legal adviser.",
         },
         {
-            question: "Do your ads follow healthcare advertising rules?",
-            answer: "Yes. We keep healthcare ads factual, with your services, timings and how to book, and never promise cures or results. We follow Google's and Meta's healthcare advertising policies, and because doctors are also bound by National Medical Commission rules on promotion, we plan every campaign with you within those rules.",
+            question: "What do the 2026 NMC advertising guidelines allow and ban?",
+            answer: "Clinics and hospitals may publish facts such as name, contacts, departments, facilities, accreditation and fees. Banned: soliciting patients, testimonials for promotion, before-and-after photos, unverifiable claims, referral fees, and offers that pull patients in.",
         },
         {
-            question: "Do you build hospital websites?",
-            answer: "Yes. We build hospital websites with department and doctor pages, appointment requests and location details, set up for search from launch.",
+            question: "Can we ask patients for Google reviews?",
+            answer: "We don't run review drives. The guidelines say a doctor shall not request or share patient reviews for professional promotion on social media, and Google bans asking only happy customers. Check with your legal adviser before you ask anyone.",
         },
         {
-            question: "How long before we see more appointments?",
-            answer: "Fixing your Google Business Profile and website can bring more calls within weeks. Search rankings for competitive specialities usually take several months. Ads can bring appointment requests as soon as they start.",
+            question: "Can a clinic run Google or Instagram ads?",
+            answer: "Be careful. Clause 8.3 bars patient solicitation by hospitals and clinics, and clause 8.1 bars it for doctors. Not everyone agrees on whether factual paid ads are allowed. We don't offer appointment ads. Ask your legal adviser before you run any.",
         },
         {
-            question: "How much does digital marketing for a clinic cost?",
-            answer: "It depends on your speciality, how many locations you have and which channels you need. We price each plan after a free consultation, and you see the full plan and price before you commit to anything.",
+            question: "Do dentists follow the same rules?",
+            answer: "Dentists have their own regulator. On 14 October 2026 the National Dental Commission's ethics board warned against patient testimonials, before-and-after photos and misleading claims, citing the Dentists (Code of Ethics) Regulations, 2014.",
         },
         {
-            question: "Do you work with clinics outside Jaipur and Bengaluru?",
-            answer: "Yes. Our offices are in C Scheme, Jaipur and HSR Layout, Bengaluru, and we work with clinics and hospitals across India.",
+            question: "How much does a clinic website and SEO cost in Jaipur or Bengaluru?",
+            answer: "The website is quoted per project: departments, doctors and branches decide its size. Listing and SEO work starts at ₹49,999 a month.",
         },
     ],
     relatedLinks: [
         {
             title: "SEO Services In Jaipur & Bengaluru",
             href: "/services/seo",
-            description: "Local SEO and Google Business Profile work for each location.",
-        },
-        {
-            title: "Google Ads & Performance Marketing",
-            href: "/services/performance-marketing",
-            description: "Search campaigns for treatments and specialities.",
+            description: "Technical SEO and Google Business Profile work.",
         },
         {
             title: "Website Development",
             href: "/services/web-development",
-            description: "Clinic and hospital websites built for booking.",
-        },
-        {
-            title: "Dental Clinic Website Template",
-            href: "/templates/marlowe-dental-clinic",
-            description: "A ready-made clinic website you can try live, for a smaller budget.",
+            description: "Clinic and hospital sites that read well on a phone.",
         },
     ],
     relatedArticles: [
@@ -203,29 +190,96 @@ const page: LandingPageData = {
             description: "List your clinic with the same details everywhere.",
         },
         {
-            title: "Best SEO Agency In Jaipur: Choose An Ethical Partner",
-            href: "/blog/best-seo-agency-in-jaipur-choose-an-ethical-partner",
-            category: "Local SEO",
-            description: "What to check before you hire an SEO agency in Jaipur.",
-        },
-        {
-            title: "Building Transparent, Data-Driven PPC Campaigns",
-            href: "/blog/building-data-driven-ppc-campaigns-the-modern-roi-framework",
-            category: "PPC",
-            description: "How to measure what each campaign really brings in.",
+            title: "Technical SEO Vs On-Page SEO Priorities",
+            href: "/blog/technical-seo-vs-on-page-key-implementation-priorities",
+            category: "Technical SEO",
+            description: "What counts as technical work and what counts as on-page work.",
         },
     ],
     closing: {
-        title: "Ready for more",
-        accent: "booked appointments?",
-        text: "Tell us about your practice and we will suggest where to start, free of charge.",
+        title: "Check what patients",
+        accent: "find about you.",
+        text: "Send your clinic's website. We check it free and tell you what's wrong or missing, within 24\u00a0hours.",
     },
     seo: {
-        name: "Digital Marketing for Doctors and Clinics in Jaipur and Bengaluru",
+        name: "Clinic and Hospital Websites and SEO in Jaipur and Bengaluru",
         description:
-            "Websites, local SEO, Google Maps, reviews and factual appointment ads for doctors, clinics and hospitals in Jaipur and Bengaluru.",
-        serviceType: "Healthcare digital marketing",
+            "Factual websites, accurate listings and technical SEO for clinics and hospitals in Jaipur and Bengaluru, written with the 2026 NMC advertising guidelines in mind.",
+        serviceType: "Healthcare website development and SEO",
         breadcrumbName: "Healthcare",
+    },
+    story: {
+        kicker: "For clinics and hospitals",
+        lede: "New NMC rules say a doctor can't hire an agency to market medical services. We stick to factual clinic websites, correct listings and technical SEO.",
+        visual: {
+            type: "maps",
+            name: "Your clinic",
+            category: "Skin clinic in C Scheme, Jaipur",
+            hours: "Open · closes 8 pm",
+            actions: ["Call", "Directions"],
+            searches: ["skin clinic near C Scheme", "skin clinic open now", "your clinic's name"],
+        },
+        numbers: [
+            { value: "100+", label: "clients" },
+            { value: "5+", label: "years" },
+            { value: "25+", label: "people on the team" },
+        ],
+        blocks: [
+            {
+                type: "split",
+                title: "What we do for clinics, and what we won't",
+                intro: "National Medical Commission guidelines of 6 October 2026. We're web designers, not lawyers, so check with your adviser.",
+                yes: {
+                    title: "We do",
+                    items: [
+                        "Websites with departments, fees and a hospital's doctor directory",
+                        "Google and directory listings with the right name, address and timings",
+                        "Technical SEO on factual pages"
+                    ]
+                },
+                no: {
+                    title: "We don't",
+                    items: [
+                        "Review or testimonial drives",
+                        "Before-and-after photos",
+                        "“Best”, “No.1” or “painless” claims",
+                        "Fees per patient or per lead",
+                        "Appointment ads"
+                    ]
+                },
+                note: "Based on clauses 3.2, 6.2, 8.1, 8.3 and 9.1 of the guidelines."
+            },
+            {
+                type: "rewrites",
+                title: "Lines we'd take off a clinic page",
+                items: [
+                    {
+                        before: "Best skin specialist in Jaipur",
+                        after: "Dermatology. Doctor's name, qualification, registration number and timings.",
+                        why: "“Best doctors” is named as a banned claim.",
+                    },
+                    {
+                        before: "Painless knee replacement, 100% success",
+                        after: "Knee replacement. Orthopaedics department, OPD days and fees.",
+                        why: "“Painless treatment” and “100% success” are both banned by name.",
+                    },
+                    {
+                        before: "See what our happy patients say",
+                        after: "How to reach us, visiting hours and the emergency number.",
+                        why: "Clinics may advertise only facts that can be checked. A patient's praise isn't one.",
+                    },
+                ],
+                note: "Example lines we made up. They aren't from any client.",
+            },
+            {
+                type: "price",
+                headline: "Listing and SEO work from ₹49,999 a month",
+                title: "What it costs",
+                text: "Websites are quoted per project. We never charge per patient or per enquiry.",
+            },
+            { type: "faq", title: "Questions doctors ask" },
+            { type: "links", title: "Related" },
+        ],
     },
 };
 

@@ -1,141 +1,206 @@
 import type { LandingPageData } from "./index";
 
-// Content for /services/ai-seo. Targets "ai seo company in jaipur",
-// "ai seo services in jaipur", "llm seo company in jaipur" and "generative
-// engine optimization". zSEO.ai is described only as what it is (an
-// AI-assisted SEO workspace); it does not track AI answers, so the checks of
-// ChatGPT and other assistants are our own audit work.
+// Content for /services/ai-seo. Targets "ai seo company in jaipur", with
+// "ai seo services", "llm seo", GEO and AEO wordings. zSEO.ai is described
+// only as what it is (an AI-assisted SEO workspace); it does not track AI
+// answers, so the checks of ChatGPT and other assistants are our own audit
+// work. The points about Google, ChatGPT and Perplexity come from their own
+// help pages, checked in December 2026. The page shows `story`; the other
+// fields feed cards, llms.txt and other code.
 const page: LandingPageData = {
     slug: "ai-seo",
     path: "/services/ai-seo",
     parent: { name: "Services", path: "/services" },
     contactService: "seo",
     navLabel: "AI SEO & GEO",
-    metaTitle: "AI SEO Company in Jaipur & Bengaluru | GEO & LLM SEO",
+    metaTitle: "AI SEO Company in Jaipur & Bangalore | ChatGPT & GEO",
     metaDescription:
-        "AI SEO in Jaipur and Bengaluru: we check what ChatGPT, Gemini and Google's AI Overviews say about your business, then fix it with answer-ready pages and schema.",
+        "AI SEO company in Jaipur and Bengaluru. We check what ChatGPT and Google's AI say about your business, fix wrong details and write pages they can quote.",
     keywords: [
         "AI SEO company in Jaipur",
         "AI SEO services in Jaipur",
+        "AI SEO agency in Jaipur",
         "LLM SEO company in Jaipur",
-        "AI SEO expert in Jaipur",
-        "AI SEO company in Bengaluru",
-        "AI SEO services in Bangalore",
-        "generative engine optimization",
-        "GEO services",
+        "GEO services in Jaipur",
+        "AEO services in Jaipur",
+        "generative engine optimization services in Jaipur",
+        "AI SEO company in Bangalore",
+        "ChatGPT SEO services",
     ],
-    title: "AI SEO Services in Jaipur & Bengaluru",
-    titleParts: ["AI SEO Services", "in Jaipur & Bengaluru"],
+    title: "AI SEO Company in Jaipur & Bengaluru",
+    titleParts: ["AI SEO Company", "in Jaipur & Bengaluru"],
     cardTitle: ["AI SEO", "& GEO"],
     titleSize: "md",
-    eyebrow: "Get named in AI answers",
+    eyebrow: "For ChatGPT and Google AI answers",
     summary:
-        "AI SEO, also called GEO or LLM SEO, helps your business become the one that ChatGPT, Google's AI Overviews, Gemini and Perplexity mention when customers ask for a recommendation. We check what these tools say about you today, fix the facts they rely on, and build the pages and mentions that get you cited, alongside your normal Google rankings.",
+        "We're an AI SEO company in Jaipur and Bengaluru. We check what ChatGPT, Gemini and Google's AI Overviews say about your business, correct the pages and listings behind wrong answers, and write pages they can quote.",
     cardText:
-        "Be the business AI assistants recommend. We optimise your website and your online presence for ChatGPT, Google's AI Overviews, Gemini and Perplexity.",
+        "We check what ChatGPT, Gemini and Google's AI say about your business, then fix the details behind wrong answers.",
     highlights: [
-        "Checks across ChatGPT, Gemini and Perplexity",
-        "Answer-ready pages and structured data",
-        "Consistent business facts across the web",
-        "Built on white-hat Google SEO",
+        "Checks in ChatGPT, Gemini and Perplexity",
+        "Index and crawler access checked",
+        "Business details that agree everywhere",
+        "No fake reviews or spam links",
     ],
     image: {
         src: "/seo3.svg",
         alt: "AI SEO illustration: a magnifying glass over search answers",
     },
     ctaLabel: "Get a free AI SEO plan",
-    resultsLabel: "See how we report SEO",
+    resultsLabel: "See a sample AI check",
+    story: {
+        kicker: "For ChatGPT and Google AI answers",
+        lede: "If ChatGPT or Google's AI gets you wrong, or leaves you out, we fix the pages and listings it reads.",
+        visual: {
+            type: "answer",
+            question: "best sheesham furniture shop near Mansarovar?",
+            answer: "Three shops worth a look: Shop A, Shop B and Your shop. Your shop lists sheesham beds with prices and is open 10:30 am to 8 pm.",
+            sources: ["yourshop.in/sheesham-beds", "Your shop on Google Maps", "A Jaipur furniture directory"],
+        },
+        numbers: [
+            { value: "100+", label: "clients" },
+            { value: "5+", label: "years" },
+            { value: "25+", label: "people on the team" },
+        ],
+        blocks: [
+            {
+                type: "problems",
+                title: "When AI gets your business wrong",
+                items: [
+                    {
+                        problem: "It gives your old address or closing time",
+                        fix: "We look for where it got that, then make your website, Google profile and directory listings agree.",
+                    },
+                    {
+                        problem: "It names other shops and leaves you out",
+                        fix: "We write pages that answer the buyer's question, with prices, sizes, the areas you serve and your own photos.",
+                    },
+                ],
+            },
+            {
+                type: "worked",
+                title: "Your first AI check, written down",
+                intro: "Before changing anything, we ask what a buyer would ask and save each answer with its date.",
+                rows: [
+                    { label: "ChatGPT: “sofa shop in HSR Layout”", value: "Not named" },
+                    { label: "Gemini: “custom sofas in Bengaluru”", value: "Not named" },
+                    { label: "Google AI: “sofa delivery in HSR”", value: "Named" },
+                    { label: "ChatGPT: “Your shop timings”", value: "Old hours" },
+                    // The shop-timings row above is not a buyer question.
+                    { label: "Sofa questions that named you", value: "1 of 3", strong: true },
+                ],
+                note: "Made-up answers. We ask the same list every month, so you see what changed.",
+            },
+            {
+                type: "table",
+                title: "Five checks we run first",
+                intro: "We start with access. A tool that can't read your page can't quote it.",
+                tone: "yellow",
+                columns: ["We check", "Why it matters"],
+                rows: [
+                    ["Google can index your pages and show a snippet", "AI Overviews and AI Mode only use pages that pass both."],
+                    ["Search Console includes you in AI features", "If it's set to exclude, you stay out of AI Overviews and AI Mode."],
+                    ["OAI-SearchBot gets past your firewall and robots.txt", "Block it and ChatGPT's search answers won't show your site."],
+                    ["PerplexityBot gets in too", "It's how Perplexity finds pages to link."],
+                    ["Your Google Business Profile is right", "Google says it can help you show up in AI answers."],
+                ],
+            },
+            {
+                type: "price",
+                title: "What it costs",
+                text: "The questions we track and the pages we write set the final figure.",
+            },
+            { type: "faq", title: "Questions about AI search" },
+            { type: "links", title: "Related" },
+        ],
+    },
     audience: [
         {
-            title: "Businesses customers ask AI about",
-            text: "Clinics, restaurants, schools, shops and service firms whose customers now ask an AI assistant “who is the best … in my city?” before they call anyone.",
+            title: "Shops and local services",
+            text: "If people ask an AI tool for a shop like yours, you want to be on the list.",
         },
         {
-            title: "Brands AI describes wrongly",
-            text: "Businesses that AI answers leave out, describe with old details or confuse with someone else.",
+            title: "Businesses AI describes wrongly",
+            text: "Old address, old hours or a mix-up with someone else.",
         },
         {
-            title: "Good sites with few mentions",
-            text: "Websites that rank on Google but are rarely cited in AI answers, because few other trusted sites talk about them.",
+            title: "Sites Google ranks but AI skips",
+            text: "Found in search, missing from AI answers.",
         },
     ],
     deliverables: [
         {
-            title: "AI visibility audit",
-            heading: ["AI Visibility", "Audit"],
+            title: "AI answer check",
+            heading: ["AI Answer", "Check"],
             image: "/smm5.svg",
-            text: "See what AI assistants say about you and your competitors today.",
+            text: "What AI tools say about you and your competitors today.",
             items: [
-                "The questions your customers ask, tested in ChatGPT, Gemini, Perplexity and Google's AI Overviews",
-                "Which businesses get named, and the sources they are quoted from",
-                "Wrong, missing or outdated facts about your business",
-                "A prioritised list of fixes",
+                "Buyer questions asked in ChatGPT, Gemini, Perplexity and Google",
+                "Who gets named, and which pages are quoted",
+                "Wrong or missing facts about you",
+                "A short list of fixes, in order",
             ],
         },
         {
-            title: "Answer-ready content",
-            heading: ["Answer-Ready", "Content"],
-            image: "/ai-blogger.svg",
-            text: "Pages that answer real questions clearly, so AI tools can quote them.",
+            title: "Pages that answer buyers",
+            heading: ["Pages That", "Answer Buyers"],
+            image: "/seo2.svg",
+            text: "Pages that answer real questions plainly.",
             items: [
-                "Clear pages for each service, location and price question",
-                "Question-and-answer sections written from what customers really ask",
-                "Guides and comparisons that show your own expertise",
-                "Headings and short summaries that make each answer easy to quote",
+                "Service, price and location pages",
+                "Real buyer questions answered",
+                "Your own photos and first-hand detail",
+                "Short answers under clear headings",
             ],
         },
         {
-            title: "Structured data and brand signals",
-            heading: ["Structured Data", "& Brand Signals"],
+            title: "Access and business details",
+            heading: ["Access &", "Business Details"],
             image: "/web4.svg",
-            text: "Help search engines and AI models understand exactly who you are.",
+            text: "So search and AI tools can read your site and get your details right.",
             items: [
-                "Organization, LocalBusiness, Service and FAQ structured data",
-                "The same name, address and phone number everywhere",
-                "Google Business Profile, directories and social profiles that agree",
-                "Author and company details that show real experience",
+                "Pages indexed and allowed a snippet",
+                "AI search crawlers not blocked",
+                "Same name, address and phone everywhere",
+                "Standard structured data for your business",
             ],
         },
         {
-            title: "Mentions and citations",
-            heading: ["Mentions", "& Citations"],
+            title: "Mentions and reviews",
+            heading: ["Mentions", "& Reviews"],
             image: "/seo5.svg",
-            text: "AI answers lean on what other trusted sites say about you.",
+            text: "What other sites say about you.",
             items: [
-                "Listings on the directories and review sites AI tools quote",
-                "Genuine reviews from your customers",
-                "Expert comments and articles in relevant publications",
-                "Monthly re-checks of how the answers change",
+                "Listings on directories your buyers use",
+                "Help asking your customers for reviews",
+                "No fake reviews or paid spam links",
+                "Monthly re-checks of the answers",
             ],
         },
     ],
     process: [
         {
-            title: "Check",
-            description:
-                "Test the questions your customers ask in AI assistants and on Google, and record which businesses are named today.",
+            title: "Ask",
+            description: "We put your buyers' questions to AI tools and record who gets named.",
         },
         {
-            title: "Fix",
-            description:
-                "Correct your business facts, structured data and listings so every source says the same thing about you.",
+            title: "Open",
+            description: "We check indexing, snippets and crawler access, and correct your business details.",
         },
         {
-            title: "Build",
-            description:
-                "Publish answer-ready pages and earn the mentions and reviews that AI tools rely on when they recommend a business.",
+            title: "Write",
+            description: "New and better pages that answer those questions, in your words.",
         },
         {
-            title: "Re-check",
-            description:
-                "Run the same questions every month and report what changed, next to your Google rankings and enquiries.",
+            title: "Ask again",
+            description: "The same questions every month, next to your Google rankings and enquiries.",
         },
     ],
     expectations: [
-        "A record of the AI answers we test, before and after our work.",
-        "Fixes documented page by page.",
-        "Normal Google SEO best practice, so nothing is done only for AI tools.",
-        "White-hat methods only, with no fake reviews.",
+        "A dated record of every question we test.",
+        "Fixes listed page by page.",
+        "Search Console's AI report, once Google has enough data for your site.",
+        "No fake reviews or spam links.",
     ],
     pricing: {
         from: "₹49,999 a month",
@@ -147,49 +212,55 @@ const page: LandingPageData = {
     },
     faqs: [
         {
-            question: "What is AI SEO?",
-            answer: "AI SEO means optimising your business so that AI assistants such as ChatGPT, Google's AI Overviews, Gemini and Perplexity mention and recommend it. It builds on normal SEO: clear pages, accurate business details and mentions on sites people trust.",
+            question: "What is AI SEO, and how is it different from normal SEO?",
+            answer: "Normal SEO is about your place in Google's links. AI SEO also checks if the AI answer names you. Google says its AI features are built on its core ranking systems.",
         },
         {
-            question: "What do GEO and LLM SEO mean?",
-            answer: "They are other names for the same work. GEO stands for generative engine optimization, and LLM SEO refers to the large language models behind AI assistants. All three aim to get your business cited in answers that AI tools write.",
+            question: "How can my business get recommended by ChatGPT?",
+            answer: "Let its search crawler read your site, keep your name, address and hours the same everywhere, and publish pages that answer buyer questions. Only the first of these comes from OpenAI; the rest is our own practice. OpenAI says placement isn't guaranteed, so no AI SEO agency can promise it.",
         },
         {
-            question: "How is AI SEO different from normal SEO?",
-            answer: "Normal SEO aims for a high place in Google's list of links. AI SEO aims to be named inside the answer itself. The foundations are the same, so we do both together; AI SEO adds testing what AI tools say, answer-ready content and more work on mentions from other sites.",
+            question: "Are GEO, AEO and LLM SEO the same thing?",
+            answer: "Near enough. GEO (generative engine optimisation), AEO (answer engine optimisation) and LLM SEO all name this work. Google wrote in December 2026 that there's no agreed term.",
         },
         {
-            question: "Can you guarantee that ChatGPT will recommend my business?",
-            answer: "No one honestly can, because AI tools choose their answers themselves and change often. We fix the facts they rely on, build the content and mentions that make your business a likely answer, and show you before-and-after results for the questions we test.",
+            question: "Do we need llms.txt or special schema?",
+            answer: "Not for Google, which says it ignores llms.txt and needs no special AI markup. Ordinary structured data is still worth having for rich results.",
         },
         {
             question: "How long does AI SEO take?",
-            answer: "Correcting wrong business details can show up within a few weeks. Being cited more often usually takes a few months of content, reviews and mentions, much like normal SEO.",
+            answer: "There's no fixed date, because each tool updates on its own schedule. Your monthly check shows which answers have changed so far.",
         },
         {
-            question: "How much do AI SEO services cost?",
-            answer: "Plans start from ₹49,999 a month. The final price depends on how many questions and competitors we track and how much content your website needs. We price each plan after a free consultation, and you see the full plan and price before you commit to anything.",
-        },
-        {
-            question: "Do you offer AI SEO outside Jaipur and Bengaluru?",
-            answer: "Yes. Our offices are in C Scheme, Jaipur and HSR Layout, Bengaluru, and we work with businesses across India.",
+            question: "How much do AI SEO services cost in Jaipur or Bengaluru?",
+            answer: "Ours start at ₹49,999 a month, and you see the full price before any work begins.",
         },
     ],
     relatedLinks: [
         {
             title: "SEO Services In Jaipur & Bengaluru",
             href: "/services/seo",
-            description: "The Google rankings that AI answers build on.",
+            description: "The Google rankings that Google's AI answers draw on.",
         },
         {
             title: "Web Development",
             href: "/services/web-development",
-            description: "Fast, well-structured pages that AI tools can read.",
+            description: "Fast pages that load and index properly.",
         },
         {
             title: "zSEO.ai",
             href: "https://zseo.ai",
             description: "Our AI-assisted SEO workspace for planning and reviewing content.",
+        },
+        {
+            title: "Our Jaipur office",
+            href: "/locations/jaipur",
+            description: "C Scheme, near Ahinsa Circle.",
+        },
+        {
+            title: "Our Bengaluru office",
+            href: "/locations/bengaluru",
+            description: "HSR Layout, 27th Main Road.",
         },
     ],
     relatedArticles: [
@@ -197,7 +268,7 @@ const page: LandingPageData = {
             title: "Generative AI SEO And The Shift To GEO",
             href: "/blog/generative-ai-seo-optimization-benefits-shift-to-geo",
             category: "AI Search",
-            description: "What generative engine optimization changes for your website and content.",
+            description: "What generative engine optimisation changes for your website and content.",
         },
         {
             title: "How Generative AI Impacts SEO Content",
@@ -205,22 +276,16 @@ const page: LandingPageData = {
             category: "AI Content",
             description: "How AI changes the way search content is planned, written and reviewed.",
         },
-        {
-            title: "Is AI-Generated Content Good For SEO?",
-            href: "/blog/is-ai-generated-content-good-for-seo-the-strategic-playbook",
-            category: "Content Quality",
-            description: "The risks of AI content and how to keep a human-led workflow.",
-        },
     ],
     closing: {
-        title: "Ready to be the answer",
-        accent: "AI tools give?",
-        text: "Tell us about your business and we will suggest where AI SEO can help first, free of charge.",
+        title: "See what AI",
+        accent: "says about you.",
+        text: "Send your business name and area. We reply within 24\u00a0hours and tell you where to start. It's free.",
     },
     seo: {
         name: "AI SEO Services in Jaipur and Bengaluru",
         description:
-            "AI SEO and generative engine optimization (GEO) in Jaipur and Bengaluru: AI visibility audits, answer-ready content, structured data and citations so ChatGPT, Google's AI Overviews and Perplexity mention your business.",
+            "AI SEO and GEO in Jaipur and Bengaluru: AI answer checks, index and crawler access, accurate business details and pages that ChatGPT and Google's AI can quote.",
         serviceType: "AI Search Optimization (GEO)",
         breadcrumbName: "AI SEO",
     },

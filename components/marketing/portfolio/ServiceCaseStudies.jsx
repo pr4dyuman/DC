@@ -29,9 +29,8 @@ async function ServiceExample({ services, title, contactService }) {
             <span className="font-glacial-bold text-sm uppercase tracking-widest text-white">What You Get</span>
           </div>
           <h2 className="text-3xl font-extrabold uppercase leading-tight md:text-5xl">
-            <span className="text-white">{title}</span>
-            <br />
-            <span className="text-[#6b6b6b]">How We Report Them</span>
+            <span className="block text-balance text-white">{title}</span>
+            <span className="block text-balance text-[#6b6b6b]">How We Report Them</span>
           </h2>
         </div>
         <Link
@@ -71,9 +70,8 @@ export default async function ServiceCaseStudies({ services, title, linkLabel, c
             <span className="font-glacial-bold text-sm uppercase tracking-widest text-white">From The Portfolio</span>
           </div>
           <h2 className="text-3xl font-extrabold uppercase leading-tight md:text-5xl">
-            <span className="text-white">{title}</span>
-            <br />
-            <span className="text-[#6b6b6b]">We Have Delivered</span>
+            <span className="block text-balance text-white">{title}</span>
+            <span className="block text-balance text-[#6b6b6b]">We Have Delivered</span>
           </h2>
         </div>
         <Link

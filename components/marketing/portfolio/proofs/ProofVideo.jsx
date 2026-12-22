@@ -28,7 +28,8 @@ export default function ProofVideo({ proof, size = "card", sample = false }) {
   if (size === "large") {
     return (
       <div className="grid grid-cols-1 gap-4">
-        <ProofStage sample={sample} samplePosition="bottom" className="aspect-video">
+        {/* The chip sits on top: the bottom holds the title, length and controls. */}
+        <ProofStage sample={sample} className="aspect-video">
           {proof.video ? (
             <video
               className="absolute inset-0 h-full w-full bg-black object-cover"

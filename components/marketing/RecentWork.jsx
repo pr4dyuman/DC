@@ -26,7 +26,7 @@ function RecentWorkCard({ study }) {
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <ServiceTags services={study.services} />
         <h3 className="mt-4 text-2xl font-bold uppercase leading-none sm:text-3xl">{study.client}</h3>
-        <p className="mt-3 line-clamp-2 text-sm leading-6 text-gray-300">{study.summary}</p>
+        <p className="mt-3 text-sm leading-6 text-gray-300">{study.summary}</p>
         {href ? (
           external ? (
             <a

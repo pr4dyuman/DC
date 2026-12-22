@@ -10,7 +10,7 @@ const page: ServicePageData = {
     titleSize: "md",
     eyebrow: "Rank higher, grow faster",
     summary: "We help your business show up when customers search on Google. We fix the technical basics, write pages around what people really search for, strengthen your local listing and build your site's authority, then report traffic, rankings and enquiries every month.",
-    cardText: "SEO is the backbone of organic growth. We optimize your website to rank higher on Google, drive targeted traffic, and turn visitors into loyal customers.",
+    cardText: "Technical fixes, your Google listing and pages written around what people search for, reported every month.",
     highlights: [
         "Technical, content and local SEO",
         "Keywords tied to search intent",
@@ -26,7 +26,7 @@ const page: ServicePageData = {
     audience: [
         {
             title: "Local businesses",
-            text: "Clinics, shops, restaurants and service firms that want more calls and visits from people searching nearby."
+            text: "Shops, restaurants and service firms that want more calls and visits from people searching nearby."
         },
         {
             title: "Growing companies",
@@ -219,9 +219,9 @@ const page: ServicePageData = {
         }
     ],
     closing: {
-        title: "Ready to dominate",
-        accent: "Google search results?",
-        text: "Let's discuss how our proven SEO strategies can help you outrank competitors and drive qualified organic traffic."
+        title: "Want to be found",
+        accent: "on Google?",
+        text: "Send us your website. We'll tell you which searches are worth going after and what we'd fix first."
     },
     seo: {
         name: "SEO Services in Jaipur and Bengaluru",

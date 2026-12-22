@@ -175,7 +175,7 @@ const MARKETING_SERVICE_LINKS = [
     key: "ai-seo",
     title: "AI SEO & GEO",
     href: "/services/ai-seo",
-    description: "Get your business named in ChatGPT, Gemini, Perplexity and Google's AI Overviews.",
+    description: "Fix what ChatGPT, Gemini, Perplexity and Google's AI say about your business.",
     keywords: ["generative engine", "ai overview", "ai search", "ai seo", "llm seo", "answer engine", "shift to geo", "geo playbook"],
   },
   {
@@ -198,7 +198,7 @@ const MARKETING_SERVICE_LINKS = [
     key: "amazon-ads",
     title: "Amazon Ads",
     href: "/services/amazon-ads",
-    description: "Sponsored Products, Brands and Display campaigns that push products up Amazon's rankings.",
+    description: "Sponsored Products, Sponsored Brands and display ads that push products up Amazon's rankings.",
     keywords: ["amazon", "sponsored products", "sponsored brands", "acos", "tacos", "best seller", "marketplace"],
   },
   {

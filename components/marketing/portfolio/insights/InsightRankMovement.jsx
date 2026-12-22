@@ -27,17 +27,26 @@ function summarise(keywords) {
       value: String(keywords.filter((keyword) => keyword.after <= 3).length),
       was: `was ${ranked.filter((keyword) => keyword.before <= 3).length}`,
     },
-    climb === null ? null : { label: "Average climb", value: `${climb} places`, was: "per ranked term" },
+    // Terms that were not ranking before are left out of the average.
+    climb === null
+      ? null
+      : {
+          label: "Places climbed",
+          value: String(climb),
+          was: ranked.length === 1 ? "for 1 term" : `average of ${ranked.length} terms`,
+        },
   ].filter(Boolean);
 }
 
 export default function InsightRankMovement({ insight, sample }) {
+  const summary = summarise(insight.keywords);
+
   return (
     <InsightPanel title={insight.title} note={insight.note} sample={sample}>
-      <RevealOnView className="flex flex-1 flex-col">
-        <dl className="mb-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10">
-          {summarise(insight.keywords).map((item) => (
-            <div key={item.label} className="flex flex-col-reverse bg-[#0a0a0a] p-3 sm:p-4">
+      <RevealOnView className="@container flex flex-1 flex-col">
+        <dl className={`mb-6 grid ${summary.length === 2 ? "grid-cols-2" : "grid-cols-3"} gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10`}>
+          {summary.map((item) => (
+            <div key={item.label} className="flex flex-col-reverse justify-end bg-[#0a0a0a] p-3 sm:p-4">
               <dt className="mt-1 text-[10px] font-bold uppercase leading-4 tracking-[0.14em] text-white/50">
                 {item.label}
                 <span className="block font-normal normal-case tracking-normal text-white/35">{item.was}</span>
@@ -46,7 +55,7 @@ export default function InsightRankMovement({ insight, sample }) {
             </div>
           ))}
         </dl>
-        <div className="hidden grid-cols-[minmax(0,13rem)_minmax(0,1fr)_3.5rem] gap-4 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/40 sm:grid">
+        <div className="hidden grid-cols-[minmax(0,13rem)_minmax(0,1fr)_3.5rem] gap-4 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-white/40 @lg:grid">
           <span>Search term</span>
           <span className="flex justify-between">
             <span>Before</span>
@@ -64,7 +73,7 @@ export default function InsightRankMovement({ insight, sample }) {
             return (
               <li
                 key={keyword.term}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-t border-white/10 py-3.5 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_3.5rem]"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 border-t border-white/10 py-3.5 @lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_3.5rem]"
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm text-white/90">{keyword.term}</p>
@@ -72,7 +81,7 @@ export default function InsightRankMovement({ insight, sample }) {
                     <p className="text-[11px] text-white/45">{keyword.volume} searches a month</p>
                   ) : null}
                 </div>
-                <p className="text-right text-sm font-bold tabular-nums text-[#5FD3A8] sm:order-last">
+                <p className="text-right text-sm font-bold tabular-nums text-[#5FD3A8] @lg:order-last">
                   {change === null ? "New" : `▲ ${change}`}
                   <span className="sr-only">
                     {keyword.before === null
@@ -80,7 +89,7 @@ export default function InsightRankMovement({ insight, sample }) {
                       : `, from position ${keyword.before} to ${keyword.after}`}
                   </span>
                 </p>
-                <div className="relative col-span-2 h-9 sm:col-span-1" aria-hidden="true">
+                <div className="relative col-span-2 h-9 @lg:col-span-1" aria-hidden="true">
                   <div className="absolute inset-y-1 right-0 w-1/2 rounded-sm border-l border-dashed border-[#F5EE30]/35 bg-[#F5EE30]/[0.06]" />
                   <div className="absolute inset-x-0 top-1/2 h-px bg-white/15" />
                   <div
@@ -112,8 +121,8 @@ export default function InsightRankMovement({ insight, sample }) {
             );
           })}
         </ul>
-        <div className="grid grid-cols-[minmax(0,1fr)] border-t border-white/10 pt-2 sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_3.5rem] sm:gap-4" aria-hidden="true">
-          <span className="hidden sm:block" />
+        <div className="grid grid-cols-[minmax(0,1fr)] border-t border-white/10 pt-2 @lg:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_3.5rem] @lg:gap-4" aria-hidden="true">
+          <span className="hidden @lg:block" />
           <div className="relative h-4 text-[10px] tabular-nums text-white/40">
             {AXIS.map((rank) => (
               <span

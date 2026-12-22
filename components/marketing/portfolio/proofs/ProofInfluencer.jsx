@@ -15,12 +15,19 @@ function Avatar({ creator, index, size = "sm" }) {
   );
 }
 
+// Lets a long handle wrap after a dot or underscore on narrow tiles.
+function breakableHandle(handle) {
+  return String(handle)
+    .split(/(?<=[._])/)
+    .flatMap((part, index) => (index ? [<wbr key={index} />, part] : [part]));
+}
+
 function ContentTile({ item, className = "", sizes }) {
   return (
     <div className={`relative overflow-hidden rounded-md border border-white/10 bg-black ${className}`}>
       <Image src={item.src} alt={item.alt} fill sizes={sizes} className="object-cover" />
-      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pb-2 pt-6 text-[10px] font-bold text-white">
-        {item.handle}
+      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-2 pb-2 pt-6 text-[10px] font-bold leading-tight text-white [overflow-wrap:anywhere] max-[360px]:px-1.5">
+        {breakableHandle(item.handle)}
       </span>
     </div>
   );
@@ -49,7 +56,7 @@ export default function ProofInfluencer({ proof, size = "card", sample = false, 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <ProofStage sample={sample}>
           <div className="p-5 sm:p-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Creators in the campaign</p>
+            <p className="pr-20 text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">Creators in the campaign</p>
             <ul className="mt-5 divide-y divide-white/10">
               {proof.creators.map((creator, index) => (
                 <li key={creator.handle} className="flex items-center gap-4 py-3">
@@ -81,7 +88,8 @@ export default function ProofInfluencer({ proof, size = "card", sample = false, 
   return (
     <ProofStage sample={sample} className="sm:aspect-[16/10]">
       <div className="flex h-full flex-col gap-3 p-4 sm:p-5">
-        <div className="flex items-center gap-3 pr-20">
+        {/* Wraps on small phones, so the label stays clear of the sample chip. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pr-20">
           <div className="flex -space-x-2">
             {proof.creators.slice(0, 5).map((creator, index) => (
               <Avatar key={creator.handle} creator={creator} index={index} />

@@ -10,7 +10,7 @@ const page: ServicePageData = {
     titleSize: "md",
     eyebrow: "Build community",
     summary: "We plan, create and run your Instagram, Facebook and LinkedIn so your brand stays visible and your audience turns into customers. Organic posts and paid campaigns work together, and you get a monthly report on what is working.",
-    cardText: "Build a loyal audience and amplify your brand's voice across platforms like Facebook, Instagram, LinkedIn, and Pinterest.",
+    cardText: "Instagram, Facebook and LinkedIn, planned, shot and posted, with a monthly report on what is working.",
     highlights: [
         "Organic and paid social",
         "Content made for each platform",

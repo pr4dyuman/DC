@@ -1,3 +1,5 @@
+import Figure from "./Figure";
+
 // A row of big numbers with a label under each (the owner asked for numbers
 // first and fewer words). With an odd count, the first number spans the
 // full width on phones so the grid has no gaps.
@@ -9,7 +11,7 @@ export default function NumbersRow({ items, className = "" }) {
       {items.map((item, index) => (
         <div
           key={item.label}
-          className={`flex flex-col-reverse justify-end gap-2 bg-black p-5 sm:p-6 ${
+          className={`flex flex-col-reverse justify-end gap-2 bg-black p-5 max-[360px]:p-4 sm:p-6 ${
             items.length % 2 === 1 && index === 0 ? "col-span-2 lg:col-span-1" : ""
           }`}
         >
@@ -18,11 +20,11 @@ export default function NumbersRow({ items, className = "" }) {
             {item.note ? <span className="block font-normal normal-case tracking-normal text-white/60">{item.note}</span> : null}
           </dt>
           <dd
-            className={`m-0 font-suifak leading-none text-[clamp(2.4rem,4.2vw,3.75rem)] ${
+            className={`m-0 font-suifak leading-none text-[clamp(2.25rem,4.2vw,3.75rem)] ${
               item.highlight ? "text-[#F5EE30]" : "text-white"
             }`}
           >
-            {item.value}
+            <Figure value={item.value} />
           </dd>
         </div>
       ))}

@@ -17,16 +17,13 @@ export function SampleChip({ className = "", label = "Sample" }) {
 // The dark, gridded panel every proof visual sits on. Unpublished case studies
 // get a chip ("Sample", or "Draft") so they can never be mistaken for real
 // results. `sample` is true, false, or the chip's text.
-export default function ProofStage({ sample = false, samplePosition = "top", className = "", children }) {
+export default function ProofStage({ sample = false, className = "", children }) {
   return (
     <div className={`relative overflow-hidden rounded-md border border-white/10 bg-[#050505] ${className}`}>
       <div className="pointer-events-none absolute inset-0" style={gridBackdrop} aria-hidden="true" />
       <div className="relative h-full">{children}</div>
       {sample ? (
-        <SampleChip
-          label={typeof sample === "string" ? sample : "Sample"}
-          className={`absolute right-3 z-10 ${samplePosition === "bottom" ? "bottom-3" : "top-3"}`}
-        />
+        <SampleChip label={typeof sample === "string" ? sample : "Sample"} className="absolute right-3 top-3 z-10" />
       ) : null}
     </div>
   );

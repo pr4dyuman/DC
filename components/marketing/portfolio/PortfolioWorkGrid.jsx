@@ -99,6 +99,9 @@ export default function PortfolioWorkGrid({ filters, items, children }) {
   const shown = visible.filter(Boolean).length;
   const options = [{ id: "all", label: "All work", count: items.length }, ...filters];
   const hasFilters = filters.length > 1;
+  // A few chips wrap onto a second line on phones. A long list scrolls there,
+  // and is set tighter so it fits one row on desktop.
+  const fewFilters = options.length <= 4;
 
   return (
     <div>
@@ -109,7 +112,11 @@ export default function PortfolioWorkGrid({ filters, items, children }) {
         >
           <div className="flex items-center gap-4">
             <div
-              className="-mx-1 flex min-w-0 flex-1 gap-2 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] lg:flex-wrap lg:overflow-visible [&::-webkit-scrollbar]:hidden"
+              className={`-mx-1 flex min-w-0 flex-1 gap-2 px-1 py-0.5 ${
+                fewFilters
+                  ? "flex-wrap"
+                  : "overflow-x-auto [scrollbar-width:none] lg:flex-wrap lg:overflow-visible [&::-webkit-scrollbar]:hidden"
+              }`}
               role="group"
               aria-label="Filter work by service"
             >
@@ -122,7 +129,11 @@ export default function PortfolioWorkGrid({ filters, items, children }) {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setPortfolioFilter(option.id)}
-                    className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] transition-colors ${focusRing} ${
+                    className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
+                      fewFilters
+                        ? "sm:px-4 sm:tracking-[0.16em]"
+                        : "sm:tracking-[0.08em] 2xl:px-4 2xl:tracking-[0.16em]"
+                    } ${focusRing} ${
                       isActive
                         ? "border-[#F5EE30] bg-[#F5EE30] text-black"
                         : "border-white/15 text-white/70 hover:border-white/40 hover:text-white"

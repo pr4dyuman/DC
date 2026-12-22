@@ -11,7 +11,8 @@ import { EXAMPLE_NOTE } from "./ServiceExampleCard";
 // service is published.
 export default function ServiceExampleSpotlight({ example }) {
   const { study, copy } = example;
-  const insights = (study.insights || []).slice(0, 2);
+  // Three panels: the list beside them names what the third one shows.
+  const insights = (study.insights || []).slice(0, 3);
 
   return (
     <article className="rounded-lg border border-dashed border-white/20 bg-white/[0.015] p-4 sm:p-6 xl:p-8">

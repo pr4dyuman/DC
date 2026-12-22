@@ -20,7 +20,7 @@ export default function ClientPortalSection() {
           <span className="font-architects text-lg leading-snug sm:text-[22px]">for our clients</span>
           <h2
             id="client-portal-heading"
-            className="m-0 font-glacial-bold text-[clamp(2.25rem,4.6vw,4.5rem)] uppercase leading-[0.95] tracking-[-0.01em] text-balance"
+            className="m-0 font-glacial-bold text-[clamp(2.25rem,4vw,4.5rem)] uppercase leading-[0.95] tracking-[-0.01em] text-balance"
           >
             Always know where your project stands.
           </h2>
@@ -62,7 +62,7 @@ export default function ClientPortalSection() {
               <HandArrow direction="up" />
               <p className="m-0">your project, live. every task, file and update.</p>
             </div>
-            <div className="flex max-w-[13rem] flex-col items-end gap-1 text-right">
+            <div className="flex max-w-[15rem] flex-col items-end gap-1 text-right">
               <HandArrow direction="up" />
               <p className="m-0">pay your invoices here, whenever you like.</p>
             </div>

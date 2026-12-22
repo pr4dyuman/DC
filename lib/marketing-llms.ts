@@ -110,7 +110,7 @@ const SERVICE_PAGES = [
         title: "Amazon Ads",
         path: "/services/amazon-ads",
         description:
-            "Sponsored Products, Sponsored Brands and Sponsored Display management, listing recommendations, and weekly ACoS, TACoS and sales reports. A client's product reached #1 Best Seller in its Amazon category.",
+            "Sponsored Products, Sponsored Brands and display ads (formerly Sponsored Display) management, listing recommendations, and weekly ACoS, TACoS and sales reports. A client's product reached #1 Best Seller in its Amazon category.",
     },
     {
         title: `${ACOS_CALCULATOR.name} (free tool)`,
@@ -131,7 +131,7 @@ const SERVICE_PAGES = [
         title: "AI SEO and GEO",
         path: MARKETING_AI_SEO_PAGE.path,
         description:
-            "AI visibility audits, answer-ready content, structured data and citations so ChatGPT, Gemini, Perplexity and Google AI Overviews mention a business.",
+            "AI visibility audits, answer-ready content, structured data and citations that help ChatGPT, Gemini, Perplexity and Google's AI get a business right. Placement in AI answers cannot be guaranteed.",
     },
     {
         title: "Web Development",
@@ -318,7 +318,7 @@ export async function buildMarketingLlmsText({ full = false } = {}) {
             "- For agency background and trust signals: use About Digital Corvids.",
             "- For service discovery: use Services and the individual service pages.",
             "- For visibility in AI assistants and Google AI Overviews: use AI SEO and GEO.",
-            "- For websites and marketing planned for jewellers, clinics or hotels: use Industries and its pages.",
+            "- For websites and marketing planned by industry (ecommerce, skincare, fashion, jewellery, clinics, hotels): use Industries and its pages.",
             "- For project inquiries: use Contact.",
             "- For ready-made website templates to buy or have customised: use Website Templates.",
             "- For AI-assisted SEO planning and content publishing tools: use zSEO.ai (https://zseo.ai).",

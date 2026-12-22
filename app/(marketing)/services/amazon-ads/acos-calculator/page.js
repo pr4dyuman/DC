@@ -2,7 +2,7 @@ import AcosCalculator from "@/components/marketing/tools/AcosCalculator";
 import CtaBand from "@/components/marketing/ui/CtaBand";
 import FaqList, { getFaqJsonLd } from "@/components/marketing/ui/FaqList";
 import { Breadcrumbs } from "@/components/marketing/ui/PageHero";
-import { PageSection, SectionIntro } from "@/components/marketing/ui/PageSection";
+import { Section } from "@/components/marketing/story/blocks";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
 import {
   MARKETING_SITE_URL,
@@ -30,13 +30,6 @@ export const metadata = buildMarketingMetadata({
     "Amazon PPC calculator India",
   ],
 });
-
-const FORMULAS = [
-  { name: "Break-even ACoS", formula: "(Price − cost) ÷ price" },
-  { name: "ACoS", formula: "Ad spend ÷ ad sales" },
-  { name: "ROAS", formula: "Ad sales ÷ ad spend" },
-  { name: "TACoS", formula: "Ad spend ÷ total sales" },
-];
 
 const structuredData = [
   {
@@ -67,7 +60,7 @@ export default function AcosCalculatorPage() {
     <main className="bg-black text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeMarketingJsonLd(structuredData) }} />
 
-      <section className="border-b border-white/10 px-[var(--site-gutter)] pb-12 pt-8 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-12">
+      <section className="px-[var(--site-gutter)] pb-12 pt-8 sm:pb-14 sm:pt-10 lg:pb-16">
         <div className="mx-auto max-w-[var(--site-content)]">
           <Breadcrumbs
             items={[
@@ -77,40 +70,34 @@ export default function AcosCalculatorPage() {
               { name: "ACoS Calculator" },
             ]}
           />
-          <p className="m-0 inline-flex rounded-full border border-[#F5EE30]/40 bg-[#F5EE30]/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#F5EE30]">
-            Free tool
-          </p>
-          <h1 className="mt-6 font-suifak uppercase leading-[0.9] text-[clamp(2.6rem,6vw,5.2rem)]">{tool.name}</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-gray-300">
-            Find the ACoS where your ads stop making money, and the one that keeps your profit.
-          </p>
-          <div className="mt-10">
+          <h1 className="m-0 mt-2 font-suifak uppercase leading-[0.9] text-[clamp(2.2rem,4.8vw,4rem)]">{tool.name}</h1>
+          <p className="m-0 mt-4 max-w-2xl text-lg leading-8 text-gray-300">{tool.intro}</p>
+          <p className="m-0 mt-2 text-sm text-white/60">By Digital Corvids, Jaipur and Bengaluru.</p>
+          <div className="mt-8">
             <AcosCalculator />
           </div>
         </div>
       </section>
 
-      <PageSection labelledBy="acos-formulas" bordered={false}>
-        <SectionIntro id="acos-formulas" eyebrow="The Maths" title="Four Formulas," accent="One Page" />
-        <dl className="m-0 mt-8 grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-4">
-          {FORMULAS.map((item) => (
-            <div key={item.name} className="flex flex-col-reverse justify-end gap-3 bg-black p-5 sm:p-6">
-              <dt className="text-sm leading-6 text-white/70">{item.formula}</dt>
-              <dd className="m-0 font-suifak text-2xl leading-none text-[#F5EE30] sm:text-3xl">{item.name}</dd>
-            </div>
+      <Section id="acos-working" title="How to calculate ACoS on Amazon">
+        <ol className="m-0 list-none p-0">
+          {tool.working.map((line) => (
+            <li key={line} className="border-b border-white/10 py-4 text-lg leading-8 text-gray-300 first:pt-0 last:border-b-0">
+              {line}
+            </li>
           ))}
-        </dl>
-      </PageSection>
+        </ol>
+      </Section>
 
-      <PageSection labelledBy="acos-faqs">
-        <SectionIntro id="acos-faqs" eyebrow="Common Questions" title="ACoS," accent="Answered" />
+      <Section id="acos-faqs" title="ACoS questions sellers ask">
         <FaqList items={tool.faqs} />
-      </PageSection>
+      </Section>
 
       <CtaBand
-        title="Want a lower"
-        accent="ACoS?"
-        text="Send us your store or product link. We will audit your Amazon ads for free and show where the budget leaks."
+        eyebrow={null}
+        title={tool.closing.title}
+        accent={tool.closing.accent}
+        text={tool.closing.text}
         primaryLabel="Get a free Amazon ads audit"
         primaryHref={contactHref}
         whatsappPath={tool.path}

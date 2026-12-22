@@ -15,7 +15,8 @@ import ProofWebsite from "./ProofWebsite";
 // keyword table, the ad card, the creator list) when the case study page shows
 // fuller versions of them as insights.
 // mark: the chip's text, to override the study's own ("Sample", "Draft").
-export default function PortfolioProof({ study, size = "card", media = "video", priority = false, details = true, mark }) {
+// stepsListed: the page lists the story's steps below the proof.
+export default function PortfolioProof({ study, size = "card", media = "video", priority = false, details = true, mark, stepsListed }) {
   const { proof } = study;
   const sample = mark ?? getStudyMark(study);
 
@@ -23,7 +24,7 @@ export default function PortfolioProof({ study, size = "card", media = "video", 
     case "website":
       return <ProofWebsite study={study} proof={proof} size={size} media={media} priority={priority} />;
     case "seo":
-      return <ProofSeo study={study} proof={proof} size={size} sample={sample} details={details} />;
+      return <ProofSeo study={study} proof={proof} size={size} sample={sample} details={details} stepsListed={stepsListed} />;
     case "social":
       return <ProofSocial study={study} proof={proof} size={size} sample={sample} />;
     case "ads":

@@ -13,7 +13,8 @@ export default function CtaBand({
   eyebrow = "Start A Project",
   title,
   accent,
-  text = "Tell us what you want to build or grow. We usually reply within 24 hours.",
+  // "24 hours" stays on one line.
+  text = "Tell us what you want to build or grow. We usually reply within 24\u00a0hours.",
   primaryLabel = "Start A Project",
   primaryHref = getMarketingContactHref(),
   whatsappPath = "/",
@@ -40,8 +41,8 @@ export default function CtaBand({
         }`}
       >
         <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="mt-5 max-w-4xl text-4xl font-bold uppercase leading-[0.98] sm:text-5xl lg:text-7xl">
+          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+          <h2 className="mt-5 max-w-4xl text-balance text-4xl font-bold uppercase leading-[0.98] sm:text-5xl lg:text-6xl">
             <TwoToneTitle title={heading} accent={headingAccent} accentTone="yellow" />
           </h2>
           <p className="mt-6 max-w-xl text-base leading-7 text-gray-300 sm:text-lg">{text}</p>

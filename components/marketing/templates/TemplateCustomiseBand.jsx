@@ -14,8 +14,8 @@ export default function TemplateCustomiseBand({ template }) {
   const href = template ? template.customiseHref : "/contact?intent=customise#contact-form";
 
   return (
-    <section className="border-y border-white/10 bg-[#F5EE30] px-6 py-14 text-black sm:py-16 lg:py-20">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
+    <section className="border-y border-white/10 bg-[#F5EE30] px-[var(--site-gutter)] py-14 text-black sm:py-16 lg:py-20">
+      <div className="mx-auto grid max-w-[var(--site-content)] gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
         <div>
           <p className="font-glacial-bold text-xs uppercase tracking-[0.35em] text-black/60 sm:text-sm">
             Done For You

@@ -34,7 +34,7 @@ const socialLinks = [
 ];
 
 const nextSteps = [
-  "We reply within 24 hours with any questions.",
+  "We reply within 24\u00a0hours with any questions.",
   "We send a free plan for your goals, with a clear price.",
   "Once you approve it, we get started.",
 ];
@@ -45,9 +45,15 @@ export default function ContactPage() {
     { icon: Phone, label: MARKETING_PHONE, href: `tel:${MARKETING_PHONE_E164}` },
     { icon: Phone, label: MARKETING_PHONE_ALT, href: `tel:${MARKETING_PHONE_ALT_E164}` },
     { icon: MessageCircle, label: "Chat on WhatsApp", href: whatsappHref, external: true },
-    { icon: Mail, label: MARKETING_EMAIL, href: `mailto:${MARKETING_EMAIL}` },
+    // In a narrow column the address breaks after the "@", not mid-word.
+    {
+      icon: Mail,
+      label: MARKETING_EMAIL,
+      text: MARKETING_EMAIL.split("@").flatMap((part, index) => (index ? ["@", <wbr key="at" />, part] : [part])),
+      href: `mailto:${MARKETING_EMAIL}`,
+    },
     { icon: MapPin, label: "C Scheme, Jaipur and HSR Layout, Bengaluru", href: "#offices" },
-    { icon: Clock, label: `${MARKETING_HOURS.shortLabel}. We reply within 24 hours.` },
+    { icon: Clock, label: MARKETING_HOURS.shortLabel },
   ];
 
   return (
@@ -69,7 +75,7 @@ export default function ContactPage() {
         intro={
           <p className="m-0">
             Tell us about your business and what you want to achieve, whether that is more customers, a new website or
-            better ads. We usually reply within 24 hours.
+            better ads. We usually reply within 24&nbsp;hours.
           </p>
         }
         actions={
@@ -98,7 +104,7 @@ export default function ContactPage() {
             <div className="border border-white/10 bg-white/[0.03] p-6 sm:p-7">
               <h2 className="m-0 text-xl font-bold uppercase">Reach Us Directly</h2>
               <ul className="m-0 mt-5 flex list-none flex-col gap-4 p-0">
-                {details.map(({ icon: Icon, label, href, external }) => (
+                {details.map(({ icon: Icon, label, text, href, external }) => (
                   <li key={label} className="flex items-start gap-3 text-base leading-6 text-gray-300">
                     <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#F5EE30]" aria-hidden="true" />
                     {href ? (
@@ -107,7 +113,7 @@ export default function ContactPage() {
                         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         className={`wrap-anywhere transition-colors hover:text-white ${focusRing}`}
                       >
-                        {label}
+                        {text || label}
                         {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                       </a>
                     ) : (
@@ -223,11 +229,7 @@ export default function ContactPage() {
               <TwoToneTitle title="We Are Happy" accent="To Assist You" accentTone="yellow" />
             </h2>
             <p className="mt-6 text-base leading-7 text-gray-300 sm:text-lg lg:ml-auto lg:max-w-xl">
-              Have a question or need a tailored plan? Our team is a message away. Fill out the form or reach us directly,
-              and your enquiry will get the attention it deserves.
-            </p>
-            <p className="mt-4 text-sm font-bold uppercase tracking-[0.14em] text-[#F5EE30]">
-              Average response time: within 24 hours
+              Have a question or need a plan made for your business? Fill out the form or reach us directly.
             </p>
           </div>
         </div>
