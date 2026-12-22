@@ -229,7 +229,7 @@ const page: LandingPageData = {
                 type: "problems",
                 tone: "yellow",
                 title: "What we fix first",
-                
+
                 items: [
                     {
                         problem: "Google shows the wrong pin, amenities or check-in time.",
