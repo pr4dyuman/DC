@@ -11,9 +11,11 @@ import {
  * (lib/marketing-portfolio-samples.ts) are built in: the site shows them until
  * case studies are set up in Super Admin, and new drafts start from them.
  *
- * Only `status: "published"` entries appear on the public site. Samples and
- * drafts appear only on the noindex preview at /portfolio/preview. Publish real
- * results only, with the client's permission. See doc/portfolio-case-studies.md.
+ * Only `status: "published"` entries appear on the public site as client work.
+ * Until a service has one, its sample stands in, marked "Example" (see
+ * getServiceExamples). Drafts appear only on the noindex preview at
+ * /portfolio/preview. Publish real results only, with the client's permission.
+ * See doc/portfolio-case-studies.md.
  */
 
 export type PortfolioServiceId = "web" | "app" | "seo" | "social" | "ads" | "video" | "influencer" | "branding";
@@ -242,7 +244,7 @@ export type PortfolioInsight = { title: string; note?: string; wide?: boolean } 
 
 export type PortfolioCaseStudy = {
     slug: string;
-    /** published: on the public site. sample and draft: only on the noindex preview. */
+    /** published: on the public site. sample: stands in there as an example until its service has a published one. draft: only on the noindex preview. */
     status: "published" | "sample" | "draft";
     client: string;
     industry: string;

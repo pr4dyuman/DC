@@ -142,8 +142,8 @@ export default async function PortfolioPageContent({ preview = false }) {
     <main className="bg-black text-white">
       {preview ? (
         <PreviewBanner>
-          Real projects plus sample case studies, marked “Sample”, to show every service. Samples never appear on the
-          public portfolio, and search engines don’t index this page.
+          Real projects plus sample case studies, marked “Sample”, to show every service. On the public portfolio a
+          sample only appears as an example, with no client name. Search engines don’t index this page.
         </PreviewBanner>
       ) : null}
 
