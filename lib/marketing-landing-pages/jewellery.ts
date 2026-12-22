@@ -135,7 +135,7 @@ const page: LandingPageData = {
         "Call, WhatsApp and a form on every page.",
         "Google tracking set up, so you know which page brings enquiries.",
         "Ad accounts stay in your name. No lock-in contract.",
-        "We reply within 24 hours.",
+        "We reply within 24\u00a0hours.",
     ],
     pricing: {
         from: null,
@@ -148,7 +148,7 @@ const page: LandingPageData = {
     faqs: [
         {
             question: "How much does a jewellery website cost in Jaipur or Bengaluru?",
-            answer: "We quote after seeing your catalogue. Three things decide it: how many pieces you list, whether buyers pay online or only enquire, and whether we shoot the photos. Tell us those three and we'll reply within 24 hours.",
+            answer: "We quote after seeing your catalogue. Three things decide it: how many pieces you list, whether buyers pay online or only enquire, and whether we shoot the photos. Tell us those three and we'll reply within 24\u00a0hours.",
         },
         {
             question: "Shopify or WooCommerce for a jewellery store?",
@@ -195,7 +195,7 @@ const page: LandingPageData = {
     closing: {
         title: "Show us your",
         accent: "catalogue.",
-        text: "A few photos or your Instagram page will do. We reply within 24 hours with what we'd build first.",
+        text: "A few photos or your Instagram page will do. We reply within 24\u00a0hours with what we'd build first.",
     },
     seo: {
         name: "Jewellery Website Development Company in Jaipur and Bengaluru",
@@ -261,7 +261,7 @@ const page: LandingPageData = {
                     ],
                     [
                         "Laboratory-grown diamonds",
-                        "Indian Standard IS 19469:2025, reported to be voluntary, rejects “lab-grown”.",
+                        "IS 19469:2025, a voluntary standard, rejects “lab-grown”.",
                         "Write “laboratory-grown diamond” in full.",
                     ],
                 ],

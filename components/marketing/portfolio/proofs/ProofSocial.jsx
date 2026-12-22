@@ -21,7 +21,8 @@ function Phone({ proof, size }) {
             width={proof.avatar.width}
             height={proof.avatar.height}
             sizes="2.5rem"
-            className={`${large ? "h-9 w-9" : "h-6 w-6"} shrink-0 rounded-full object-cover`}
+            // The small mock has no room for both under 360px: the handle wins.
+            className={`${large ? "h-9 w-9" : "h-6 w-6 max-[360px]:hidden"} shrink-0 rounded-full object-cover`}
           />
           <span className={`truncate font-bold ${large ? "text-sm" : "text-[10px]"}`}>{proof.handle}</span>
         </div>
@@ -101,7 +102,7 @@ export default function ProofSocial({ study, proof, size = "card", sample = fals
 
   return (
     <ProofStage sample={sample} className="sm:aspect-[16/10]">
-      <RevealOnView className="grid h-full grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-4 p-4 pt-12 sm:gap-6 sm:p-6">
+      <RevealOnView className="grid h-full grid-cols-2 items-center gap-4 p-4 pt-12 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] sm:gap-6 sm:p-6">
         <Phone proof={proof} size="card" />
         <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">

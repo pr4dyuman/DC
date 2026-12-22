@@ -131,7 +131,7 @@ const page: LandingPageData = {
         "Bookings and enquiries from your website tracked.",
         "A test booking on a phone before launch.",
         "Ad accounts stay in your name. No lock-in contract.",
-        "We reply within 24 hours.",
+        "We reply within 24\u00a0hours.",
     ],
     pricing: {
         from: null,
@@ -195,7 +195,7 @@ const page: LandingPageData = {
     closing: {
         title: "Show us your",
         accent: "hotel's listing.",
-        text: "Your website or Google listing will do. We reply within 24 hours with what to fix first.",
+        text: "Your website or Google listing will do. We reply within 24\u00a0hours with what to fix first.",
     },
     seo: {
         name: "SEO Company for Hotels in Jaipur and Bengaluru",

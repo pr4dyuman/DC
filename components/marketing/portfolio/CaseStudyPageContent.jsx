@@ -160,7 +160,7 @@ export default async function CaseStudyPageContent({ study, preview = false }) {
               className={`mt-12 grid gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 ${KPI_COLUMNS[Math.min(kpis.length, 4)]}`}
             >
               {kpis.map((kpi) => (
-                <div key={kpi.label} className="flex flex-col-reverse bg-black p-5 sm:p-6">
+                <div key={kpi.label} className="flex flex-col-reverse justify-end bg-black p-5 sm:p-6">
                   <dt className="mt-2 text-sm leading-6 text-white/60">{kpi.label}</dt>
                   <dd className="text-4xl font-bold tabular-nums text-white">{kpi.value}</dd>
                 </div>
@@ -175,7 +175,7 @@ export default async function CaseStudyPageContent({ study, preview = false }) {
           <Eyebrow>The Proof</Eyebrow>
           <p className="mt-4 text-3xl font-bold uppercase leading-tight sm:text-4xl">{PROOF_TITLES[study.proof.type]}</p>
           <div className="mt-8">
-            <PortfolioProof study={study} size="large" details={!insights.length} />
+            <PortfolioProof study={study} size="large" details={!insights.length} stepsListed={Boolean(story)} />
           </div>
           {insights.length ? (
             <div className="mt-5">

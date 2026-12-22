@@ -10,7 +10,7 @@ const page: ServicePageData = {
     titleSize: "md",
     eyebrow: "Building digital experiences",
     summary: "We design and build fast, mobile-friendly websites and web apps that explain what you do and turn visitors into enquiries. Every site is search-friendly from day one and easy for your team to update.",
-    cardText: "Your website is your digital storefront. We build fast, secure, and user-friendly sites optimized for conversions.",
+    cardText: "Fast, mobile-friendly websites your team can update, and custom web apps.",
     highlights: [
         "Mobile-first, fast websites",
         "SEO-ready from day one",

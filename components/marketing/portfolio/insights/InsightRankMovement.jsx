@@ -27,7 +27,14 @@ function summarise(keywords) {
       value: String(keywords.filter((keyword) => keyword.after <= 3).length),
       was: `was ${ranked.filter((keyword) => keyword.before <= 3).length}`,
     },
-    climb === null ? null : { label: "Average climb", value: `${climb} places`, was: "per ranked term" },
+    // Terms that were not ranking before are left out of the average.
+    climb === null
+      ? null
+      : {
+          label: "Places climbed",
+          value: String(climb),
+          was: ranked.length === 1 ? "for 1 term" : `average of ${ranked.length} terms`,
+        },
   ].filter(Boolean);
 }
 
@@ -37,7 +44,7 @@ export default function InsightRankMovement({ insight, sample }) {
       <RevealOnView className="@container flex flex-1 flex-col">
         <dl className="mb-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10">
           {summarise(insight.keywords).map((item) => (
-            <div key={item.label} className="flex flex-col-reverse bg-[#0a0a0a] p-3 sm:p-4">
+            <div key={item.label} className="flex flex-col-reverse justify-end bg-[#0a0a0a] p-3 sm:p-4">
               <dt className="mt-1 text-[10px] font-bold uppercase leading-4 tracking-[0.14em] text-white/50">
                 {item.label}
                 <span className="block font-normal normal-case tracking-normal text-white/35">{item.was}</span>

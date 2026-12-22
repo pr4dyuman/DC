@@ -70,12 +70,19 @@ function KeywordTable({ keywords }) {
 
 // A Search Console style report: first and latest month for each figure, then
 // clicks and impressions on one chart, with markers for each step of the work.
-function SearchPerformance({ study, proof, sample }) {
+function SearchPerformance({ study, proof, sample, stepsListed }) {
   const { report } = proof;
   const primary = { label: "Clicks", points: proof.points, color: REPORT_COLORS[0] };
   const secondary = { label: "Impressions", points: report.impressions, color: REPORT_COLORS[1] };
-  const firstLabel = proof.points[0].label;
   const lastLabel = proof.points[proof.points.length - 1].label;
+  // A marker's number is its step's number (by position, if it has none).
+  const steps = study.story?.steps || [];
+  const markerNames = (report.markers || [])
+    .map((marker, index) => {
+      const step = steps[(Number(marker.label) || index + 1) - 1];
+      return step ? `${marker.label} ${step.title}` : null;
+    })
+    .filter(Boolean);
 
   return (
     <ProofStage sample={sample}>
@@ -99,10 +106,12 @@ function SearchPerformance({ study, proof, sample }) {
               className="bg-[#0a0a0a] p-4 sm:p-5"
               style={{ boxShadow: `inset 0 3px 0 ${REPORT_COLORS[index % REPORT_COLORS.length]}` }}
             >
-              <dt className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/55">{metric.label}</dt>
+              <dt className="text-[10px] font-bold uppercase tracking-[0.04em] text-white/55">{metric.label}</dt>
               <dd className="mt-2 text-2xl font-bold tabular-nums text-white sm:text-3xl">{metric.after}</dd>
+              {/* "Started at" keeps the order clear when the report runs from
+                  one year into the next. */}
               <dd className="mt-1 text-xs text-white/50">
-                {lastLabel}, from {metric.before} in {firstLabel}
+                In {lastLabel}. Started at {metric.before}
               </dd>
             </div>
           ))}
@@ -131,8 +140,12 @@ function SearchPerformance({ study, proof, sample }) {
           xLabels="key"
           className="mt-6 block h-auto w-full sm:hidden"
         />
-        {report.markers?.length ? (
-          <p className="mt-3 text-xs leading-5 text-white/45">Numbered markers show when each step below began.</p>
+        {/* Only a case study page lists the steps under the report; anywhere
+            else the markers are named here. */}
+        {markerNames.length ? (
+          <p className="mt-3 text-xs leading-5 text-white/55">
+            {stepsListed ? "Numbered markers show when each step below began." : markerNames.join(" · ")}
+          </p>
         ) : null}
       </RevealOnView>
     </ProofStage>
@@ -174,8 +187,9 @@ function ClicksChart({ study, proof, sample, marker }) {
 // SEO: monthly organic clicks with the start of the work marked, the client's
 // result on the search page, and keyword positions before and after.
 // `details: false` leaves out the result card and keyword table when the case
-// study page shows fuller versions of them as insights.
-export default function ProofSeo({ study, proof, size = "card", sample = false, details = true }) {
+// study page shows fuller versions of them as insights. `stepsListed`: the
+// page lists the story's steps below the report.
+export default function ProofSeo({ study, proof, size = "card", sample = false, details = true, stepsListed = false }) {
   const marker = Number.isInteger(proof.startIndex) ? { index: proof.startIndex, label: proof.startLabel } : null;
   const top = bestKeyword(proof.keywords);
 
@@ -185,7 +199,7 @@ export default function ProofSeo({ study, proof, size = "card", sample = false, 
     return (
       <div className="grid grid-cols-1 gap-5">
         {proof.report ? (
-          <SearchPerformance study={study} proof={proof} sample={sample} />
+          <SearchPerformance study={study} proof={proof} sample={sample} stepsListed={stepsListed} />
         ) : (
           <ClicksChart study={study} proof={proof} sample={sample} marker={marker} />
         )}

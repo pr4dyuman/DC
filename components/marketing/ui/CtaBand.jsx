@@ -13,7 +13,8 @@ export default function CtaBand({
   eyebrow = "Start A Project",
   title,
   accent,
-  text = "Tell us what you want to build or grow. We usually reply within 24 hours.",
+  // "24 hours" stays on one line.
+  text = "Tell us what you want to build or grow. We usually reply within 24\u00a0hours.",
   primaryLabel = "Start A Project",
   primaryHref = getMarketingContactHref(),
   whatsappPath = "/",

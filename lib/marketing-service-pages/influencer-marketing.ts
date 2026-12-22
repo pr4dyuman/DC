@@ -10,7 +10,7 @@ const page: ServicePageData = {
     titleSize: "md",
     eyebrow: "Creators that convert",
     summary: "We match your brand with credible creators, plan campaigns that feel natural, handle briefs and approvals, and track every post to visits and sales.",
-    cardText: "Partner with influencers who align with your brand to reach highly engaged audiences.",
+    cardText: "Creators matched to your brand, briefs and approvals handled, posts tracked to visits and sales.",
     highlights: [
         "Vetted, brand-safe creators",
         "Clear briefs and approvals",

@@ -92,7 +92,7 @@ function SectionIntro({ eyebrow, title, children }) {
     <div className="flex flex-col gap-5 border-b border-white/10 pb-8 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <p className="font-glacial-bold text-xs uppercase tracking-[0.35em] text-[#F5EE30] sm:text-sm">{eyebrow}</p>
-        <h2 className="mt-4 text-4xl font-bold uppercase leading-none sm:text-5xl">{title}</h2>
+        <h2 className="mt-4 text-balance text-4xl font-bold uppercase leading-none sm:text-5xl">{title}</h2>
       </div>
       {children ? <div className="max-w-md">{children}</div> : null}
     </div>
@@ -165,7 +165,7 @@ export default async function PortfolioPageContent({ preview = false }) {
                 {stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="border-r border-white/10 py-4 pr-4 last:border-r-0 last:pr-0 [&:not(:first-child)]:pl-4"
+                    className="flex flex-col justify-between border-r border-white/10 py-4 pr-4 last:border-r-0 last:pr-0 [&:not(:first-child)]:pl-4"
                   >
                     <dt className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/50">{stat.label}</dt>
                     <dd className="mt-2 text-2xl font-bold tracking-[0.06em] text-white">{stat.value}</dd>
@@ -208,11 +208,12 @@ export default async function PortfolioPageContent({ preview = false }) {
       <section id="work" className="scroll-mt-6 px-[var(--site-gutter)] py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[var(--site-content)]">
           <SectionIntro eyebrow="Our Work" title="Selected Projects">
-            <p className="text-sm leading-6 text-gray-400">
-              {websitesOnly
-                ? "Every project has a walkthrough and a link to the live product."
-                : "Filter by service to see the work and the numbers behind it. Open a case study for the full story."}
-            </p>
+            {/* With websites only, the page's intro already says what's here. */}
+            {websitesOnly ? null : (
+              <p className="text-sm leading-6 text-gray-400">
+                Filter by service to see the work and the numbers behind it. Open a case study for the full story.
+              </p>
+            )}
           </SectionIntro>
 
           <div className="mt-6">
@@ -237,9 +238,7 @@ export default async function PortfolioPageContent({ preview = false }) {
           <div className="mx-auto max-w-[var(--site-content)]">
             <SectionIntro eyebrow="Every Service" title="How We Report Each Service">
               <p className="text-sm leading-6 text-gray-400">
-                {`Examples of the reports and visuals you get for ${joinLabels(
-                  exampleLabels,
-                )} work. The numbers are illustrative, not a client's results.`}
+                The reports and visuals you get.
               </p>
             </SectionIntro>
 
@@ -262,7 +261,7 @@ export default async function PortfolioPageContent({ preview = false }) {
         <div className="mx-auto grid max-w-[var(--site-content)] gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
           <div>
             <p className="font-glacial-bold text-xs uppercase tracking-[0.35em] text-black/60 sm:text-sm">What We Do</p>
-            <h2 className="mt-4 max-w-xl text-4xl font-bold uppercase leading-[0.96] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 max-w-xl text-4xl font-bold uppercase leading-[0.96] sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">
               One team for every channel.
             </h2>
             <p className="mt-6 max-w-md text-base leading-7 text-black/75">
@@ -284,7 +283,7 @@ export default async function PortfolioPageContent({ preview = false }) {
                 >
                   <h3 className="text-xl font-bold uppercase leading-tight">{page.label}</h3>
                   <p className="mt-3 max-w-sm text-sm leading-6 text-black/70">{page.description}</p>
-                  <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5">
+                  <div className="mt-auto flex flex-col items-start gap-3 pt-5 sm:min-h-[5rem]">
                     <Link
                       href={page.href}
                       prefetch={false}

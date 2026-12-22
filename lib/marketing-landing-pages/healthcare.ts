@@ -134,7 +134,7 @@ const page: LandingPageData = {
         "Doctors listed with qualifications and registration numbers.",
         "No review drives, testimonials or before-and-after photos.",
         "No lock-in contract.",
-        "We reply within 24 hours.",
+        "We reply within 24\u00a0hours.",
     ],
     pricing: {
         from: null,
@@ -199,7 +199,7 @@ const page: LandingPageData = {
     closing: {
         title: "Check what patients",
         accent: "find about you.",
-        text: "Send your clinic's website. We check it free and tell you what's wrong or missing, within 24 hours.",
+        text: "Send your clinic's website. We check it free and tell you what's wrong or missing, within 24\u00a0hours.",
     },
     seo: {
         name: "Clinic and Hospital Websites and SEO in Jaipur and Bengaluru",

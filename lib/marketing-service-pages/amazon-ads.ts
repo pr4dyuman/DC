@@ -204,7 +204,7 @@ const page: ServicePageData = {
     closing: {
         title: "Send us your",
         accent: "Amazon link.",
-        text: "We reply within 24 hours. With access to your ad account, we check it free and show which searches waste money."
+        text: "We reply within 24\u00a0hours. With access to your ad account, we check it free and show which searches waste money."
     },
     seo: {
         name: "Amazon Ads Management (Amazon PPC)",

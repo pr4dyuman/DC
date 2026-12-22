@@ -42,7 +42,7 @@ export default function CaseStudySpotlight({ study, preview = false, headingLeve
           {study.kpis?.length ? (
             <dl className="mt-6 grid grid-cols-2 border-y border-white/10">
               {study.kpis.slice(0, 2).map((kpi) => (
-                <div key={kpi.label} className="flex flex-col-reverse border-r border-white/10 py-4 pr-4 last:border-r-0 last:pl-4 last:pr-0">
+                <div key={kpi.label} className="flex flex-col-reverse justify-end border-r border-white/10 py-4 pr-4 last:border-r-0 last:pl-4 last:pr-0">
                   <dt className="mt-1.5 text-[11px] leading-4 text-white/55">{kpi.label}</dt>
                   <dd className="text-xl font-bold tabular-nums text-white">{kpi.value}</dd>
                 </div>

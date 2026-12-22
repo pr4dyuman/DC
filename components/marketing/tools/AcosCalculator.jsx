@@ -196,7 +196,7 @@ export default function AcosCalculator() {
               id={`${id}-keep`}
               label="Profit to keep after ads"
               suffix="%"
-              hint="Share of the price you want left over."
+              hint="Share of the price without GST that you want left over."
               value={values.keep}
               onChange={set("keep")}
             />

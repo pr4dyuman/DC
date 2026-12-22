@@ -258,7 +258,7 @@ const page: ServicePageData = {
     closing: {
         title: "One product,",
         accent: "one price.",
-        text: "That's enough to start. We reply within 24 hours with a free plan: who should see it, what to shoot and what to spend.",
+        text: "That's enough to start. We reply within 24\u00a0hours with a free plan: who should see it, what to shoot and what to spend.",
     },
     seo: {
         name: "Meta Ads Management (Facebook and Instagram Ads)",

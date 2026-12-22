@@ -318,7 +318,7 @@ export async function buildMarketingLlmsText({ full = false } = {}) {
             "- For agency background and trust signals: use About Digital Corvids.",
             "- For service discovery: use Services and the individual service pages.",
             "- For visibility in AI assistants and Google AI Overviews: use AI SEO and GEO.",
-            "- For websites and marketing planned for jewellers, clinics or hotels: use Industries and its pages.",
+            "- For websites and marketing planned by industry (ecommerce, skincare, fashion, jewellery, clinics, hotels): use Industries and its pages.",
             "- For project inquiries: use Contact.",
             "- For ready-made website templates to buy or have customised: use Website Templates.",
             "- For AI-assisted SEO planning and content publishing tools: use zSEO.ai (https://zseo.ai).",

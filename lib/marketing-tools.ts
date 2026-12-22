@@ -20,7 +20,7 @@ export const ACOS_CALCULATOR = {
         "₹297 ÷ ₹847 = 35% break-even ACoS. With no GST it's 45%.",
         "Keep 10% as profit and the target ACoS is 25%.",
     ],
-    closing: { title: "Bring your ACoS", accent: "under break-even.", text: "Send your store link. We check your Amazon ads free and reply within 24 hours." },
+    closing: { title: "Bring your ACoS", accent: "under break-even.", text: "Send your store link. We check your Amazon ads free and reply within 24\u00a0hours." },
     faqs: [
         {
             question: "How do I calculate ACoS on Amazon?",

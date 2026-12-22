@@ -86,7 +86,8 @@ const page: LandingPageData = {
                     { label: "Gemini: “custom sofas in Bengaluru”", value: "Not named" },
                     { label: "Google AI: “sofa delivery in HSR”", value: "Named" },
                     { label: "ChatGPT: “Your shop timings”", value: "Old hours" },
-                    { label: "Buyer questions that named you", value: "1 of 3", strong: true },
+                    // The shop-timings row above is not a buyer question.
+                    { label: "Sofa questions that named you", value: "1 of 3", strong: true },
                 ],
                 note: "Made-up answers. We ask the same list every month, so you see what changed.",
             },
@@ -279,7 +280,7 @@ const page: LandingPageData = {
     closing: {
         title: "See what AI",
         accent: "says about you.",
-        text: "Send your business name and area. We reply within 24 hours with where to start, free.",
+        text: "Send your business name and area. We reply within 24\u00a0hours with where to start, free.",
     },
     seo: {
         name: "AI SEO Services in Jaipur and Bengaluru",

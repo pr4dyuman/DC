@@ -55,7 +55,7 @@ export const MARKETING_CITY_PAGES: MarketingCityPage[] = [
         city: "Jaipur",
         area: "C Scheme",
         sectorsTitle: "Digital marketing for Jaipur's trades",
-        closing: { title: "Visit us in", accent: "C Scheme.", text: "Or send your shop link or Google listing. We reply within 24 hours, then send a free plan." },
+        closing: { title: "Visit us in", accent: "C Scheme.", text: "Or send your shop link or Google listing. We reply within 24\u00a0hours, then send a free plan." },
         numbers: [
             { value: "100+", label: "clients" },
             { value: "5+", label: "years" },
@@ -107,7 +107,7 @@ export const MARKETING_CITY_PAGES: MarketingCityPage[] = [
         city: "Bengaluru",
         area: "HSR Layout",
         sectorsTitle: "Who our HSR Layout office works for",
-        closing: { title: "Meet us on", accent: "27th Main.", text: "Or send last month's ad spend and order count. We reply within 24 hours, then send a free plan." },
+        closing: { title: "Meet us on", accent: "27th Main.", text: "Or send last month's ad spend and order count. We reply within 24\u00a0hours, then send a free plan." },
         numbers: [
             { value: "#1", label: "Best Seller on Amazon for a client" },
             { value: "₹100L+", label: "in ad spend managed" },

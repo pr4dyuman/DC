@@ -34,7 +34,7 @@ const objectives = [
   "We also prioritise cyber security awareness, so businesses can operate safely and securely as they embrace digital growth. Through these efforts, we strive to make a meaningful impact on the economy and foster a digitally secure and inclusive environment.",
 ];
 
-const sectionHeading = "mt-5 text-4xl font-bold uppercase leading-[1.02] sm:text-5xl xl:text-6xl";
+const sectionHeading = "mt-5 text-balance text-4xl font-bold uppercase leading-[1.02] sm:text-5xl xl:text-6xl";
 
 export default function AboutPage() {
   return (

@@ -16,6 +16,7 @@ import { SpecialistLinkRow } from "@/components/marketing/services/SpecialistLin
 import ButtonLink from "@/components/marketing/ui/ButtonLink";
 import CtaBand from "@/components/marketing/ui/CtaBand";
 import FaqList, { getFaqJsonLd } from "@/components/marketing/ui/FaqList";
+import Figure from "@/components/marketing/ui/Figure";
 import { MOBILE_SCROLLER, MOBILE_SCROLLER_ITEM, PageSection, SectionIntro } from "@/components/marketing/ui/PageSection";
 import { getMarketingBlogLinks } from "@/lib/marketing-blog-links";
 import { getMarketingContactHref } from "@/lib/marketing-contact";
@@ -48,7 +49,7 @@ const homeFaqs = [
   {
     question: "How do I get started?",
     answer:
-      "Fill in the contact form or message us on WhatsApp. We reply within 24 hours with any questions and send a free plan for your goals.",
+      "Fill in the contact form or message us on WhatsApp. We reply within 24\u00a0hours with any questions and send a free plan for your goals.",
   },
 ];
 
@@ -56,7 +57,7 @@ const homeFaqs = [
 const homeStats = [MARKETING_STATS.happyClients, MARKETING_STATS.adSpend, MARKETING_STATS.years];
 
 // Shown under the homepage buttons. The service pages say the same.
-const HOME_PROMISES = ["No lock-in contracts", "Your ad accounts stay yours", "Reply within 24 hours"];
+const HOME_PROMISES = ["No lock-in contracts", "Your ad accounts stay yours", "Reply within 24\u00a0hours"];
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5EE30]";
@@ -84,7 +85,7 @@ const HeroSection = async () => {
         <div className="relative z-10 w-full px-4 pb-10 pt-[calc(min(9.2cqw,124px)_+_2rem)] text-start sm:px-6 sm:pb-12 md:px-8 lg:px-10 lg:pb-14">
           <h1 className="font-semibold tracking-wider uppercase">
             <span className="mb-3 block font-glacial-bold text-xs tracking-[0.18em] text-[#F5EE30] sm:mb-4 sm:text-sm sm:tracking-[0.3em]">
-              Digital marketing agency in Jaipur &amp; Bengaluru
+              Digital marketing agency in Jaipur &amp;&nbsp;Bengaluru
             </span>{" "}
             <span className="block text-white text-[clamp(1.5rem,6vw,5rem)] leading-[0.9]">
               More customers from
@@ -139,7 +140,7 @@ const HeroSection = async () => {
         <div className="px-[var(--site-gutter)]">
           <dl className="m-0 mx-auto grid max-w-[var(--site-content)] grid-cols-3 gap-4 text-center">
             {homeStats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse">
+              <div key={stat.label} className="flex flex-col-reverse justify-end">
                 <dt className="mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/50 sm:text-xs">{stat.label}</dt>
                 <dd className="m-0 font-suifak text-3xl text-white sm:text-5xl">
                   <CountUp end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
@@ -158,13 +159,14 @@ const HeroSection = async () => {
 
       {/* Amazon ads, our strongest service, gets its own band near the top */}
       <section aria-labelledby="home-amazon" className="bg-[#F5EE30] px-[var(--site-gutter)] py-12 text-black sm:py-14">
-        <div className="mx-auto grid max-w-[var(--site-content)] items-center gap-6 md:grid-cols-[auto_1fr_auto] md:gap-10">
+        {/* At tablet width the button drops under the text, or the heading is squeezed. */}
+        <div className="mx-auto grid max-w-[var(--site-content)] items-center gap-6 md:grid-cols-[auto_1fr] md:gap-x-10 lg:grid-cols-[auto_1fr_auto]">
           <p aria-hidden="true" className="m-0 font-suifak leading-[0.8] text-[clamp(4.5rem,12vw,8rem)]">
-            {AMAZON_ADS_DETAILS.proof.stat}
+            <Figure value={AMAZON_ADS_DETAILS.proof.stat} />
           </p>
           <div>
             <p className="m-0 font-glacial-bold text-xs uppercase tracking-[0.3em] text-black/60">Our strongest service</p>
-            <h2 id="home-amazon" className="mt-2 text-3xl font-bold uppercase leading-tight sm:text-4xl">
+            <h2 id="home-amazon" className="mt-2 text-3xl font-bold uppercase leading-tight sm:text-balance sm:text-4xl">
               Amazon ads with a <span className="whitespace-nowrap">#1 Best Seller</span> result
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-black/75 sm:text-lg">
@@ -172,7 +174,7 @@ const HeroSection = async () => {
               and ACoS.
             </p>
           </div>
-          <div>
+          <div className="md:col-start-2 lg:col-start-3">
             <ButtonLink href="/services/amazon-ads" variant="dark" arrow>
               Explore Amazon ads
             </ButtonLink>
@@ -245,7 +247,7 @@ const HeroSection = async () => {
       )}
 
       <PageSection labelledBy="home-faqs">
-        <SectionIntro id="home-faqs" eyebrow="Questions" title="Digital Marketing" accent="In Jaipur & Bengaluru, Answered" />
+        <SectionIntro id="home-faqs" eyebrow="Common Questions" title="Asked In" accent={"Jaipur &\u00a0Bengaluru"} />
         <FaqList items={homeFaqs} />
       </PageSection>
 

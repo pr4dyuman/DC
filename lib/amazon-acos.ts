@@ -80,8 +80,11 @@ export function calculateAcos(input: AcosInput): AcosResult {
     const breakEvenAcos = marginPercent === null ? null : Math.max(0, marginPercent);
     const keep = isNonNegative(targetProfitPercent) ? targetProfitPercent : 0;
     const targetAcos = breakEvenAcos === null ? null : Math.max(0, breakEvenAcos - keep);
-    const breakEvenRoas = breakEvenAcos ? 100 / breakEvenAcos : null;
-    const targetRoas = targetAcos ? 100 / targetAcos : null;
+    // ROAS is worked from the ACoS as shown (one decimal), so the two agree:
+    // a 25% target reads as 4x, not 3.99x.
+    const roasFor = (percent: number | null) => (percent !== null && round1(percent) > 0 ? 100 / round1(percent) : null);
+    const breakEvenRoas = roasFor(breakEvenAcos);
+    const targetRoas = roasFor(targetAcos);
 
     const acos = isNonNegative(adSpend) && isPositive(adSales) ? (adSpend / adSales) * 100 : null;
     const roas = isPositive(adSpend) && isNonNegative(adSales) ? adSales / adSpend : null;

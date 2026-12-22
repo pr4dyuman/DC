@@ -186,7 +186,7 @@ const page: LandingPageData = {
     closing: {
         title: "Check your ads against",
         accent: "delivered orders.",
-        text: "Send your store link. We reply within 24 hours and check your ads and store, free.",
+        text: "Send your store link. We reply within 24\u00a0hours and check your ads and store, free.",
     },
     seo: {
         name: "D2C Marketing Agency in Jaipur and Bengaluru",
@@ -261,7 +261,7 @@ const page: LandingPageData = {
                         label: "of prepaid parcels came back"
                     }
                 ],
-                note: "ClickPost, which sells shipping software: its own network in FY2026, brands with 1,000+ COD shipments. Not a national average."
+                note: "Source: ClickPost, which sells shipping software. Figures are from its own network in FY2026, brands with 1,000+ COD shipments. Not a national average."
             },
             {
                 type: "work",

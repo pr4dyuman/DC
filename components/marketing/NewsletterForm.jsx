@@ -38,8 +38,8 @@ export default function NewsletterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="relative w-full mb-8">
-      <label htmlFor="newsletter-email" className="sr-only">
-        Email address for newsletter
+      <label htmlFor="newsletter-email" className="mb-1 block text-sm text-gray-300">
+        Get our newsletter by email
       </label>
       <input
         id="newsletter-email"

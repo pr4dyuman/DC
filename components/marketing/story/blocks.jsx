@@ -113,14 +113,15 @@ export function DataTable({ columns, rows, tone, compact = false }) {
   );
 }
 
-// Short cells: a real table at every width.
+// Short cells: a real table at every width. Under 360px the type and gaps
+// shrink, so three columns of dates still fit.
 function CompactTable({ columns, rows, rule, yellow }) {
   return (
     <table className="w-full border-collapse text-left">
       <thead>
         <tr className={`border-b-2 ${yellow ? "border-black" : "border-white/30"}`}>
           {columns.map((column) => (
-            <th key={column} scope="col" className="pb-3 pr-3 align-bottom text-[11px] font-bold uppercase leading-4 tracking-[0.1em] sm:pr-6 sm:text-xs">
+            <th key={column} scope="col" className="pb-3 pr-2 align-bottom text-[11px] font-bold uppercase leading-4 tracking-[0.04em] min-[360px]:pr-3 min-[360px]:tracking-[0.1em] sm:pr-6 sm:text-xs">
               {column}
             </th>
           ))}
@@ -131,11 +132,11 @@ function CompactTable({ columns, rows, rule, yellow }) {
           <tr key={row[0]} className={`border-b ${rule}`}>
             {row.map((cell, index) =>
               index === 0 ? (
-                <th key={columns[index]} scope="row" className="py-3 pr-3 align-top text-sm font-bold leading-6 sm:py-4 sm:pr-6 sm:text-base">
+                <th key={columns[index]} scope="row" className="py-3 pr-2 align-top text-xs font-bold leading-6 min-[360px]:pr-3 min-[360px]:text-sm sm:py-4 sm:pr-6 sm:text-base">
                   {cell}
                 </th>
               ) : (
-                <td key={columns[index]} className={`py-3 pr-3 align-top text-sm leading-6 sm:py-4 sm:pr-6 sm:text-base ${yellow ? "text-black/80" : "text-gray-300"}`}>
+                <td key={columns[index]} className={`py-3 pr-2 align-top text-xs leading-6 min-[360px]:pr-3 min-[360px]:text-sm sm:py-4 sm:pr-6 sm:text-base ${yellow ? "text-black/80" : "text-gray-300"}`}>
                   {cell}
                 </td>
               ),

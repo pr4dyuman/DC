@@ -19,7 +19,7 @@ import {
 } from "@/lib/marketing-templates-catalog";
 
 const fieldClass =
-  "w-full bg-transparent border-b border-white/30 pb-3 text-white text-[15px] md:text-[16px] placeholder:text-white/30 outline-none focus:border-[#F5EE30] focus-visible:ring-2 focus-visible:ring-[#F5EE30]/40 transition-colors duration-300";
+  "w-full bg-transparent border-b border-white/30 pb-3 text-white text-[15px] md:text-[16px] placeholder:text-white/50 outline-none focus:border-[#F5EE30] focus-visible:ring-2 focus-visible:ring-[#F5EE30]/40 transition-colors duration-300";
 // Dropdowns look like the text fields; options get a dark list on Windows.
 const selectClass = `${fieldClass} cursor-pointer appearance-none pr-8 [&>option]:bg-[#111] [&>option]:text-white`;
 const labelClass = "block text-[14px] md:text-[15px] font-bold uppercase mb-3 tracking-wide";
@@ -456,7 +456,7 @@ export default function ContactForm({ className = "mt-16 md:mt-20" }) {
               type="text"
               inputMode="url"
               autoComplete="url"
-              placeholder="e.g., yourstore.com or your Amazon store link (optional)"
+              placeholder="e.g., yourstore.com (optional)"
               aria-invalid={Boolean(errors.siteUrl)}
               aria-describedby={errors.siteUrl ? "contact-site-url-error" : undefined}
               className={fieldClass}
@@ -485,7 +485,7 @@ export default function ContactForm({ className = "mt-16 md:mt-20" }) {
                 rows="4"
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "contact-message-error" : undefined}
-                className="w-full bg-transparent pb-3 text-white text-[15px] md:text-[16px] placeholder:text-white/30 outline-none transition-colors duration-300 resize-none pr-24 focus:border-transparent focus-visible:ring-2 focus-visible:ring-[#F5EE30]/40"
+                className="w-full bg-transparent pb-3 text-white text-[15px] md:text-[16px] placeholder:text-white/50 outline-none transition-colors duration-300 resize-none pr-24 md:pr-32 lg:pr-24 focus:border-transparent focus-visible:ring-2 focus-visible:ring-[#F5EE30]/40"
                 {...register("message", {
                   required: "Message is required",
                   minLength: { value: 10, message: "Please enter a detailed message (at least 10 characters)" },
@@ -501,7 +501,7 @@ export default function ContactForm({ className = "mt-16 md:mt-20" }) {
                 className={`absolute right-0 bottom-0 w-24 h-24 md:w-32 md:h-32 rounded-full bg-white text-black flex items-center justify-center 
                   hover:bg-[#F5EE30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5EE30] transition-colors duration-300 shadow-lg z-20
                   ${isSubmitting ? "opacity-70 cursor-not-allowed" : "cursor-pointer"}
-                  [--tx:0%] md:[--tx:12%] lg:[--tx:20%] [--ty:50%]`}
+                  [--tx:0%] md:[--tx:12%] lg:[--tx:20%] [--ty:0%] lg:[--ty:50%]`}
                 style={{
                   transform: `translate(calc(var(--tx) + ${buttonTransform.x}px), calc(var(--ty) + ${buttonTransform.y}px))`,
                 }}

@@ -33,7 +33,7 @@ export default function InsightPostStats({ insight, sample }) {
               return (
                 <div key={stat.label} className="flex flex-col-reverse rounded-lg border border-white/10 bg-white/[0.03] p-3">
                   <dt className="mt-1 inline-flex items-center gap-1.5 text-xs text-white/55">
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     {stat.label}
                   </dt>
                   <dd className="text-xl font-bold tabular-nums text-white">{stat.value}</dd>

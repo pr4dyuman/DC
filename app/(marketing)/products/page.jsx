@@ -64,7 +64,7 @@ export default function ProductsPage() {
             <p className="font-glacial-bold text-xs uppercase tracking-[0.35em] text-[#F5EE30] sm:text-sm">
               Looking For Marketing Help?
             </p>
-            <h2 className="mt-4 max-w-3xl text-3xl font-bold uppercase leading-[0.95] sm:text-5xl">
+            <h2 className="mt-4 max-w-3xl text-balance text-3xl font-bold uppercase leading-[0.95] sm:text-5xl">
               We also run SEO, ads, social media and websites for businesses.
             </h2>
           </div>

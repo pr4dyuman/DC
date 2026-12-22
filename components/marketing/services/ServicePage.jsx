@@ -22,6 +22,19 @@ function padCount(value) {
   return String(value).padStart(2, "0");
 }
 
+// Keeps "& Bengaluru" or "and Bengaluru" on one line where it fits, so the
+// city is never left alone under the rest of the title.
+function keepCityTogether(text) {
+  const match = text.match(/^(.+) ((?:&|and) Bengaluru)$/);
+  if (!match) return text;
+
+  return (
+    <>
+      {match[1]} <span className="min-[360px]:whitespace-nowrap">{match[2]}</span>
+    </>
+  );
+}
+
 // The layout every service page (/services/<slug>) shares. Content comes from
 // lib/marketing-service-pages. The specialist pages in
 // lib/marketing-landing-pages (AI SEO and the industry pages) use it too:
@@ -52,7 +65,7 @@ export default function ServicePage({ service }) {
         ]}
         eyebrow={service.eyebrow}
         title={service.titleParts[0]}
-        accent={service.titleParts[1]}
+        accent={keepCityTogether(service.titleParts[1])}
         titleSize={service.titleSize}
         intro={<p className="m-0">{service.summary}</p>}
         image={service.image}
@@ -179,7 +192,7 @@ export default function ServicePage({ service }) {
           <div className="border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <h3 className="m-0 text-xl font-bold uppercase">Every plan includes</h3>
             <ul className="m-0 mt-5 flex list-none flex-col gap-4 p-0">
-              {[...service.expectations, "A reply within 24 hours of your enquiry."].map((item) => (
+              {[...service.expectations, "A reply within 24\u00a0hours of your enquiry."].map((item) => (
                 <li key={item} className="flex items-start gap-3 border-b border-white/10 pb-4 text-base leading-7 text-gray-300 last:border-b-0 last:pb-0">
                   <Check className="mt-1.5 h-4 w-4 shrink-0 text-[#F5EE30]" aria-hidden="true" />
                   {item}
@@ -210,7 +223,7 @@ export default function ServicePage({ service }) {
           </div>
           <div>
             <Eyebrow>From The Blog</Eyebrow>
-            <h2 className="mt-5 text-3xl font-bold uppercase leading-none sm:text-4xl">Guides From Our Team</h2>
+            <h2 className="mt-5 text-balance text-3xl font-bold uppercase leading-none sm:text-4xl">Guides From Our Team</h2>
             <LinkList
               items={service.relatedArticles.map((article) => ({
                 href: article.href,

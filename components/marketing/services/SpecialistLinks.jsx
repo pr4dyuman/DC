@@ -40,7 +40,7 @@ export default function SpecialistLinks({ headingLevel = "h3" }) {
               </div>
               <span
                 aria-hidden="true"
-                className="inline-flex items-center gap-2 font-glacial-bold text-sm uppercase tracking-widest text-white"
+                className="inline-flex items-center gap-2 font-glacial-bold text-sm uppercase tracking-wide text-white"
               >
                 Explore {page.seo.breadcrumbName}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

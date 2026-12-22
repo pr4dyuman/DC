@@ -6,11 +6,11 @@ const page: ServicePageData = {
     path: "/services/video-production-ad",
     title: "Video Production & Ad Films in Jaipur and Bengaluru",
     titleParts: ["Video Production & Ad Films", "in Jaipur and Bengaluru"],
-    cardTitle: ["Video Production", "& Ad Films"],
+    cardTitle: ["Video", "Production"],
     titleSize: "md",
     eyebrow: "Story-led content",
     summary: "From the first idea to the final edit, we produce ad films, reels, explainers and brand videos, and cut each one for the platform where your audience will watch it.",
-    cardText: "We craft high-quality, compelling videos that tell your brand's story, drive engagement, and convert viewers into customers.",
+    cardText: "Ad films, reels and explainers, from first idea to final edit, cut for each platform.",
     highlights: [
         "Concept to final edit",
         "Ad films, reels and explainers",
@@ -135,7 +135,7 @@ const page: ServicePageData = {
         services: [
             "video"
         ],
-        title: "Video Work",
+        title: "Video Projects",
         linkLabel: "See all video work"
     },
     faqs: [

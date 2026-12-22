@@ -185,7 +185,7 @@ const page: LandingPageData = {
     closing: {
         title: "Plan your next",
         accent: "festival now.",
-        text: "Send your Instagram page. We reply within 24 hours, and a plan for your next festival or wedding months is free.",
+        text: "Send your Instagram page. We reply within 24\u00a0hours, and a plan for your next festival or wedding months is free.",
     },
     seo: {
         name: "Fashion Marketing Agency in Jaipur and Bengaluru",

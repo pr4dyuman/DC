@@ -7,7 +7,7 @@ import { PageSection, SectionIntro } from "@/components/marketing/ui/PageSection
 const steps = [
   {
     title: "Free plan",
-    text: "Tell us about your business and goals. We reply within 24 hours and send a free plan for the channels that fit.",
+    text: "Tell us about your business and goals. We reply within 24\u00a0hours and send a free plan for the channels that fit.",
   },
   {
     title: "Launch",

@@ -45,7 +45,7 @@ export default function Services() {
             </ButtonLink>
           </>
         }
-        checklist={["Clear goals from day one", "One team for every channel", "Honest, measured reporting", "Reply within 24 hours"]}
+        checklist={["Clear goals from day one", "One team for every channel", "Honest, measured reporting", "Reply within 24\u00a0hours"]}
       />
 
       <PageSection labelledBy="services-list" bordered={false}>
@@ -70,8 +70,7 @@ export default function Services() {
 
       <PageSection labelledBy="services-specialist">
         <SectionIntro id="services-specialist" eyebrow="More Ways We Help" title="AI Search" accent="& Your Industry">
-          Get your business named in AI answers, or see how we plan websites and marketing for jewellers, clinics and
-          hotels.
+          Get your business named in AI answers, or see how we plan websites and marketing for your industry.
         </SectionIntro>
         <SpecialistLinks />
       </PageSection>

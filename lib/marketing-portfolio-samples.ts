@@ -587,6 +587,7 @@ export const MARKETING_SAMPLE_CASE_STUDIES: PortfolioCaseStudy[] = [
             },
             {
                 type: "funnel",
+                wide: true,
                 title: "From reach to sign-ups",
                 note: "July and August, all twelve creators.",
                 stages: [

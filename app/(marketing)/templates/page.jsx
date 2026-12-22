@@ -290,7 +290,7 @@ export default function TemplatesPage() {
             <p className="font-glacial-bold text-xs uppercase tracking-[0.35em] text-[#F5EE30] sm:text-sm">
               In Every Download
             </p>
-            <h2 className="mt-4 max-w-xl text-4xl font-bold uppercase leading-[0.96] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 max-w-xl text-balance text-4xl font-bold uppercase leading-[0.96] sm:text-5xl lg:text-6xl">
               More than a pretty home page.
             </h2>
           </div>

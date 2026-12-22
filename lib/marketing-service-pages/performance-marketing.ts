@@ -294,7 +294,7 @@ const page: ServicePageData = {
     closing: {
         title: "Start with",
         accent: "your margin.",
-        text: "Send your budget and margin. We reply within 24 hours, then send a free plan: where to start and the cost per sale we'd aim for.",
+        text: "Send your budget and margin. We reply within 24\u00a0hours, then send a free plan: where to start and the cost per sale we'd aim for.",
     },
     seo: {
         name: "Performance Marketing and PPC Services",
