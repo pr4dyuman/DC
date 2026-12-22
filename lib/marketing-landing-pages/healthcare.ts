@@ -17,7 +17,7 @@ const page: LandingPageData = {
     navLabel: "Clinics & hospitals",
     metaTitle: "Clinic & Hospital Website Development in Jaipur & Bangalore",
     metaDescription:
-        "Clinic and hospital websites in Jaipur and Bengaluru: factual pages, correct listings and technical SEO, within the 2026 NMC advertising rules.",
+        "Clinic and hospital website development in Jaipur and Bengaluru: factual pages, correct listings and technical SEO, within the 2026 NMC advertising rules.",
     keywords: [
         "digital marketing agency for doctors in Jaipur",
         "healthcare digital marketing agency in Jaipur",
