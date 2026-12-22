@@ -1,7 +1,7 @@
 import { buildMarketingMetadata } from "@/lib/marketing-seo";
 
 export const metadata = buildMarketingMetadata({
-  title: "Performance Marketing, PPC & Google Ads | Jaipur & Bangalore",
+  title: "Performance Marketing & PPC Agency in Jaipur & Bangalore",
   description:
     "Performance marketing agency in Jaipur and Bengaluru for PPC, Google Ads, Meta and Amazon. One budget, checked every week, so you know what a sale costs.",
   path: "/services/performance-marketing",

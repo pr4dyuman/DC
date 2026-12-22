@@ -213,7 +213,7 @@ export default function AmazonAdsPage({ service }) {
             <div>
               <p className="m-0 text-sm font-bold uppercase tracking-[0.16em] text-[#F5EE30]">{service.eyebrow}</p>
               <h1 className="mt-6 font-suifak uppercase leading-[0.9]">
-                <span className="block text-white text-[clamp(2.6rem,5.4vw,5.2rem)]">{service.titleParts[0]}</span>
+                <span className="block text-white text-[clamp(2.6rem,5.4vw,5.2rem)]">{service.titleParts[0]}</span>{" "}
                 <span className="mt-2 block text-balance text-[#F5EE30] text-[clamp(1.6rem,3.1vw,3rem)]">
                   {service.titleParts[1]}
                 </span>

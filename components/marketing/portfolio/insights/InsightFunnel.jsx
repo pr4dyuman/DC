@@ -15,13 +15,14 @@ function rate(value, previous) {
 }
 
 // How wide the panel has to be before the steps sit side by side, by how many
-// there are (2 to 6). Written out in full so Tailwind sees every class.
+// there are (2 to 6). Side by side, two lines are kept for the small print so
+// the numbers stay level. Written out in full so Tailwind sees every class.
 const ROW_LAYOUT = {
-  2: { list: "@sm:flex-row @sm:items-stretch", step: "@sm:flex-row", arrow: "@sm:px-1 @sm:py-0", icon: "@sm:rotate-0" },
-  3: { list: "@lg:flex-row @lg:items-stretch", step: "@lg:flex-row", arrow: "@lg:px-1 @lg:py-0", icon: "@lg:rotate-0" },
-  4: { list: "@2xl:flex-row @2xl:items-stretch", step: "@2xl:flex-row", arrow: "@2xl:px-1 @2xl:py-0", icon: "@2xl:rotate-0" },
-  5: { list: "@4xl:flex-row @4xl:items-stretch", step: "@4xl:flex-row", arrow: "@4xl:px-1 @4xl:py-0", icon: "@4xl:rotate-0" },
-  6: { list: "@6xl:flex-row @6xl:items-stretch", step: "@6xl:flex-row", arrow: "@6xl:px-1 @6xl:py-0", icon: "@6xl:rotate-0" },
+  2: { list: "@sm:flex-row @sm:items-stretch", step: "@sm:flex-row", arrow: "@sm:px-1 @sm:py-0", icon: "@sm:rotate-0", sub: "@sm:min-h-8" },
+  3: { list: "@lg:flex-row @lg:items-stretch", step: "@lg:flex-row", arrow: "@lg:px-1 @lg:py-0", icon: "@lg:rotate-0", sub: "@lg:min-h-8" },
+  4: { list: "@2xl:flex-row @2xl:items-stretch", step: "@2xl:flex-row", arrow: "@2xl:px-1 @2xl:py-0", icon: "@2xl:rotate-0", sub: "@2xl:min-h-8" },
+  5: { list: "@4xl:flex-row @4xl:items-stretch", step: "@4xl:flex-row", arrow: "@4xl:px-1 @4xl:py-0", icon: "@4xl:rotate-0", sub: "@4xl:min-h-8" },
+  6: { list: "@6xl:flex-row @6xl:items-stretch", step: "@6xl:flex-row", arrow: "@6xl:px-1 @6xl:py-0", icon: "@6xl:rotate-0", sub: "@6xl:min-h-8" },
 };
 
 // The steps from first view to result, with the share that made it through
@@ -54,12 +55,12 @@ export default function InsightFunnel({ insight, sample }) {
                   {formatStage(stage.value)}
                 </p>
                 {index > 0 ? (
-                  <p className="mt-2 text-xs text-white/55">
+                  <p className={`mt-2 text-xs text-white/55 ${row.sub}`}>
                     <span className="font-bold text-white/85">{rate(stage.value, stages[index - 1].value)}%</span> of{" "}
                     {stages[index - 1].label.toLowerCase()}
                   </p>
                 ) : (
-                  <p className="mt-2 text-xs text-white/40">Starting point</p>
+                  <p className={`mt-2 text-xs text-white/40 ${row.sub}`}>Starting point</p>
                 )}
               </div>
             </li>
