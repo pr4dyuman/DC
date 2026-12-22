@@ -65,7 +65,7 @@ type Draft = PortfolioCaseStudy & Record<string, unknown>;
 
 const STATUS_OPTIONS: Array<{ value: CaseStudyStatus; label: string; description: string }> = [
     { value: "draft", label: "Draft", description: "Only on the preview, marked Draft. Use it while you fill in real numbers." },
-    { value: "sample", label: "Sample", description: "An example layout, marked Sample. Never shown on the public site." },
+    { value: "sample", label: "Sample", description: "Made-up numbers. It can show publicly, marked Example, until its service has a published case study." },
     { value: "published", label: "Published", description: "On the portfolio, its own page and the matching service pages." },
 ];
 

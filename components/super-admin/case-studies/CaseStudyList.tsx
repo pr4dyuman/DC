@@ -182,7 +182,7 @@ export default function CaseStudyList({ initial }: { initial: CaseStudyListData 
                     <h1 className="text-3xl font-bold text-foreground">Case Studies</h1>
                     <p className="mt-1 text-muted-foreground">
                         The work on /portfolio, each case study&apos;s own page and the &ldquo;From the portfolio&rdquo; section of the service pages.
-                        Only published case studies show on the public site.
+                        Until a service has a published case study, its sample shows instead, marked Example.
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -262,7 +262,7 @@ export default function CaseStudyList({ initial }: { initial: CaseStudyListData 
                         </div>
                         <div className="rounded-lg border bg-card p-4">
                             <p className="text-2xl font-bold tabular-nums">{items.filter((item) => item.status === "sample").length}</p>
-                            <p className="text-sm text-muted-foreground">Samples, examples on the preview only</p>
+                            <p className="text-sm text-muted-foreground">Samples, shown as examples until you publish real work</p>
                         </div>
                     </div>
 
@@ -373,9 +373,9 @@ export default function CaseStudyList({ initial }: { initial: CaseStudyListData 
                             <li>Order here is the order on /portfolio and on service pages.</li>
                             <li>
                                 Service pages show up to two published case studies with their charts, then website cards. A service with nothing
-                                published shows no section.
+                                published shows its first sample, marked Example, with no client name.
                             </li>
-                            <li>Samples and drafts only appear on the preview, which search engines do not index.</li>
+                            <li>Drafts only appear on the preview, which search engines do not index.</li>
                         </ul>
                         <Button variant="outline" size="sm" className="shrink-0 gap-2" onClick={handleRestore} disabled={busy === "restore"}>
                             {busy === "restore" ? <Loader2 className="h-4 w-4 animate-spin" /> : <RotateCcw className="h-4 w-4" />}
