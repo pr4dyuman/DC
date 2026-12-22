@@ -88,7 +88,8 @@ export default function ProofInfluencer({ proof, size = "card", sample = false, 
   return (
     <ProofStage sample={sample} className="sm:aspect-[16/10]">
       <div className="flex h-full flex-col gap-3 p-4 sm:p-5">
-        <div className="flex items-center gap-3 pr-20">
+        {/* Wraps on small phones, so the label stays clear of the sample chip. */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pr-20">
           <div className="flex -space-x-2">
             {proof.creators.slice(0, 5).map((creator, index) => (
               <Avatar key={creator.handle} creator={creator} index={index} />
