@@ -94,7 +94,7 @@ const page: LandingPageData = {
             {
                 type: "table",
                 title: "Five checks we run first",
-                intro: "Google AI Overviews optimisation starts with access. A tool that can't read your page can't quote it.",
+                intro: "We start with access. A tool that can't read your page can't quote it.",
                 tone: "yellow",
                 columns: ["We check", "Why it matters"],
                 rows: [
@@ -217,7 +217,7 @@ const page: LandingPageData = {
         },
         {
             question: "How can my business get recommended by ChatGPT?",
-            answer: "Let its search crawler read your site, keep your name, address and hours the same everywhere, and publish pages that answer buyer questions. OpenAI asks you to let its search crawler in; the rest is our own practice. It says placement isn't guaranteed, so nobody can promise it.",
+            answer: "Let its search crawler read your site, keep your name, address and hours the same everywhere, and publish pages that answer buyer questions. Only the first of these comes from OpenAI; the rest is our own practice. OpenAI says placement isn't guaranteed, so no AI SEO agency can promise it.",
         },
         {
             question: "Are GEO, AEO and LLM SEO the same thing?",
@@ -280,7 +280,7 @@ const page: LandingPageData = {
     closing: {
         title: "See what AI",
         accent: "says about you.",
-        text: "Send your business name and area. We reply within 24\u00a0hours with where to start, free.",
+        text: "Send your business name and area. We reply within 24\u00a0hours and tell you where to start. It's free.",
     },
     seo: {
         name: "AI SEO Services in Jaipur and Bengaluru",

@@ -39,11 +39,13 @@ function summarise(keywords) {
 }
 
 export default function InsightRankMovement({ insight, sample }) {
+  const summary = summarise(insight.keywords);
+
   return (
     <InsightPanel title={insight.title} note={insight.note} sample={sample}>
       <RevealOnView className="@container flex flex-1 flex-col">
-        <dl className="mb-6 grid grid-cols-3 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10">
-          {summarise(insight.keywords).map((item) => (
+        <dl className={`mb-6 grid ${summary.length === 2 ? "grid-cols-2" : "grid-cols-3"} gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10`}>
+          {summary.map((item) => (
             <div key={item.label} className="flex flex-col-reverse justify-end bg-[#0a0a0a] p-3 sm:p-4">
               <dt className="mt-1 text-[10px] font-bold uppercase leading-4 tracking-[0.14em] text-white/50">
                 {item.label}

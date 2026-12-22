@@ -159,7 +159,7 @@ const page: LandingPageData = {
         },
         {
             question: "Can a clinic run Google or Instagram ads?",
-            answer: "Be careful. Clause 8.3 bars patient solicitation by hospitals and clinics, and clause 8.1 bars it for doctors. Published readings differ on factual paid ads. We don't offer appointment ads. Ask your legal adviser before you run any.",
+            answer: "Be careful. Clause 8.3 bars patient solicitation by hospitals and clinics, and clause 8.1 bars it for doctors. Not everyone agrees on whether factual paid ads are allowed. We don't offer appointment ads. Ask your legal adviser before you run any.",
         },
         {
             question: "Do dentists follow the same rules?",
@@ -210,7 +210,7 @@ const page: LandingPageData = {
     },
     story: {
         kicker: "For clinics and hospitals",
-        lede: "New NMC rules limit what anyone can market for a doctor. We stick to factual clinic websites, correct listings and technical SEO.",
+        lede: "New NMC rules say a doctor can't hire an agency to market medical services. We stick to factual clinic websites, correct listings and technical SEO.",
         visual: {
             type: "maps",
             name: "Your clinic",
@@ -228,7 +228,7 @@ const page: LandingPageData = {
             {
                 type: "split",
                 title: "What we do for clinics, and what we won't",
-                intro: "National Medical Commission guidelines of 6 October 2026. We aren't lawyers, so check with your adviser.",
+                intro: "National Medical Commission guidelines of 6 October 2026. We're web designers, not lawyers, so check with your adviser.",
                 yes: {
                     title: "We do",
                     items: [

@@ -135,7 +135,7 @@ const page: LandingPageData = {
     faqs: [
         {
             question: "Can skincare ads show before-and-after photos?",
-            answer: "On Meta, yes for now, as long as the ad doesn't run down anyone's looks; we recheck Meta's policy before the ads run. Ads for procedures must target adults; creams are exempt from that rule, though we still target 18 and over. ASCI also bans misleading exaggeration.",
+            answer: "On Meta, yes for now, as long as the ad doesn't run down anyone's looks. We check Meta's policy again before your ads run. Ads for procedures must target adults. Creams are exempt from that rule, but we still target 18 and over. ASCI also bans misleading exaggeration.",
         },
         {
             question: "Which words get a skincare ad rejected on Meta?",
@@ -218,7 +218,7 @@ const page: LandingPageData = {
             {
                 type: "table",
                 title: "Claim rules we check first",
-                intro: "ASCI, Meta and CDSCO rules, as of December 2026.",
+                intro: "ASCI, Meta and CDSCO rules for ads in India, as of December 2026.",
                 columns: ["In your ad", "The rule", "So we"],
                 rows: [
                     ["Any claim", "ASCI: you must be able to prove it", "Ask for proof first"],

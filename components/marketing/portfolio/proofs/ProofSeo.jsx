@@ -157,7 +157,7 @@ function ClicksChart({ study, proof, sample, marker }) {
   return (
     <ProofStage sample={sample}>
       <RevealOnView className="p-4 sm:p-7">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">{proof.metric}</p>
+        <p className="pr-20 text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">{proof.metric}</p>
         <LineChartSvg
           id={`${study.slug}-lg`}
           points={proof.points}
@@ -216,7 +216,7 @@ export default function ProofSeo({ study, proof, size = "card", sample = false, 
   return (
     <ProofStage sample={sample} className="sm:aspect-[16/10]">
       <RevealOnView className="flex h-full flex-col">
-        <p className="px-4 pt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/55 sm:px-5 sm:pt-5">
+        <p className="px-4 pr-20 pt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/55 sm:px-5 sm:pr-20 sm:pt-5">
           {proof.metric}
         </p>
         <div className="min-h-0 flex-1 px-2 pb-12 sm:pb-11">

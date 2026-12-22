@@ -75,7 +75,7 @@ export const MARKETING_CITY_PAGES: MarketingCityPage[] = [
             "social media marketing agency in C Scheme Jaipur",
             "Amazon ads for Jaipur sellers",
         ],
-        intro: "We're a digital marketing agency in C Scheme, Jaipur. Show us your shop link or Google listing and we'll tell you what to fix first.",
+        intro: "We're a digital marketing company in C Scheme, Jaipur. Show us your shop link or Google listing and we'll tell you what to fix first.",
         sectors: [
             { name: "Jewellery and gemstones", how: "Catalogue website and Instagram for Johari Bazaar or Sitapura sellers.", href: "/industries/jewellery", linkLabel: "Jewellery marketing" },
             { name: "Block print and ethnic wear", how: "Reels and creators for Sanganeri and Bagru print sellers.", href: "/industries/fashion", linkLabel: "Fashion marketing" },
@@ -133,7 +133,7 @@ export const MARKETING_CITY_PAGES: MarketingCityPage[] = [
             "digital marketing agency for D2C brands in HSR Layout",
             "Amazon ads for Bengaluru brands",
         ],
-        intro: "At our digital marketing agency in HSR Layout, Bengaluru, we start with your cost per order. Bring last month's ad spend and order count.",
+        intro: "We start with your cost per order. Bring last month's ad spend and order count.",
         sectors: [
             { name: "D2C brands", how: "One ad budget across Amazon, Meta and Google.", href: "/industries/d2c-ecommerce", linkLabel: "D2C marketing" },
             { name: "Skincare and beauty", how: "Creator videos and Meta ads, with claims you can back up.", href: "/industries/skincare-beauty", linkLabel: "Beauty marketing" },

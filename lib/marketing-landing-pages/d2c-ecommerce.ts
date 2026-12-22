@@ -137,14 +137,14 @@ const page: LandingPageData = {
         },
         {
             question: "Does your ROAS count COD orders that come back?",
-            answer: "Ads Manager's figure can. So we set it beside the delivered sales in your order export, and you see both.",
+            answer: "Ads Manager can count them. So we put its figure next to the delivered sales from your order export, and you see both.",
         },
         {
             question: "How do I reduce COD returns without switching COD off?",
             answer: "Confirm orders on WhatsApp before you ship, and give buyers a small reason to pay online. Then spend less on ads where parcels keep coming back.",
         },
         {
-            question: "Should a new D2C brand start with Amazon, Meta or Google ads?",
+            question: "Should a new D2C brand in India start with Amazon, Meta or Google ads?",
             answer: "If people already search for what you sell, start with Amazon or Google. If they don't know it exists yet, start with Meta.",
         },
         {

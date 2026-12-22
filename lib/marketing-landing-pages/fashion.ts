@@ -135,7 +135,7 @@ const page: LandingPageData = {
             answer: "Diwali is 29 October, so book creators by 3 September and start ads by 8 October. Drik Panchang's Jaipur wedding dates restart on 10 November: creators by 15 September, ads by 20 October.",
         },
         {
-            question: "What should we post from August to October, when there are no wedding dates?",
+            question: "What should an ethnic wear brand post from August to October, when there are no wedding dates?",
             answer: "Festival looks: Teej, Rakhi, Navratri, Dussehra, Karwa Chauth, then Diwali. Drik Panchang lists no Jaipur wedding dates from August to October 2027.",
         },
         {
@@ -185,7 +185,7 @@ const page: LandingPageData = {
     closing: {
         title: "Plan your next",
         accent: "festival now.",
-        text: "Send your Instagram page. We reply within 24\u00a0hours, and a plan for your next festival or wedding months is free.",
+        text: "Send your Instagram page. We reply within 24\u00a0hours, and a digital marketing plan for your next festival or wedding months is free.",
     },
     seo: {
         name: "Fashion Marketing Agency in Jaipur and Bengaluru",
@@ -195,7 +195,7 @@ const page: LandingPageData = {
         breadcrumbName: "Fashion",
     },
     story: {
-        kicker: "For kurta, saree and clothing labels",
+        kicker: "For kurta, kurti, saree and clothing labels",
         lede: "We plan your reels, creators and ads around 2027's festivals and wedding dates. The start dates are below.",
         // 2027 dates and wedding-date counts: Drik Panchang (Jaipur). Holi is
         // printed as 22-23 March because government calendars run a day later.

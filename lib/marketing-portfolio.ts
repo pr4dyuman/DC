@@ -317,7 +317,7 @@ const PUBLISHED_CASE_STUDIES: PortfolioCaseStudy[] = [
         industry: "Furniture e-commerce",
         services: ["web"],
         summary:
-            "An online furniture store built around browsing by collection, detailed product pages and a direct path to purchase.",
+            "An online furniture store. Shoppers browse by collection, check the details on each product page and buy.",
         scope: ["E-commerce", "Web Design", "Development", "Product Catalogue"],
         proof: {
             type: "website",
@@ -341,7 +341,7 @@ const PUBLISHED_CASE_STUDIES: PortfolioCaseStudy[] = [
         industry: "Interior design studio",
         services: ["web"],
         summary:
-            "A website for an interior design studio, with portfolio stories, service pages, consultation requests and easy project browsing.",
+            "A website for an interior design studio. It shows their projects and services, and visitors can ask for a consultation.",
         scope: ["Web Design", "Development", "Portfolio Pages", "Consultation Requests"],
         proof: {
             type: "website",

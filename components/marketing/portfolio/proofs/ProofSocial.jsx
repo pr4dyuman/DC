@@ -79,7 +79,7 @@ export default function ProofSocial({ study, proof, size = "card", sample = fals
         </ProofStage>
         <ProofStage sample={sample}>
           <RevealOnView className="flex h-full flex-col p-5 sm:p-7">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">
+            <p className="pr-20 text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">
               {proof.platform} · {proof.growth.label}
             </p>
             <p className="mt-3 text-4xl font-bold tabular-nums sm:text-5xl">{formatGroupedNumber(last)}</p>

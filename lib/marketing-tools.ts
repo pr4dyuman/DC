@@ -20,7 +20,7 @@ export const ACOS_CALCULATOR = {
         "₹297 ÷ ₹847 = 35% break-even ACoS. With no GST it's 45%.",
         "Keep 10% as profit and the target ACoS is 25%.",
     ],
-    closing: { title: "Bring your ACoS", accent: "under break-even.", text: "Send your store link. We check your Amazon ads free and reply within 24\u00a0hours." },
+    closing: { title: "Bring your ACoS", accent: "under break-even.", text: "Send your store link. With access to your ad account, we check your Amazon ads free. We reply within 24\u00a0hours." },
     faqs: [
         {
             question: "How do I calculate ACoS on Amazon?",
@@ -32,7 +32,7 @@ export const ACOS_CALCULATOR = {
         },
         {
             question: "Should I calculate ACoS with GST or without?",
-            answer: "Without. Amazon leaves included tax out of ad sales. Its help page gives VAT as the example, so check one campaign against your orders.",
+            answer: "Without. Amazon leaves included tax out of ad sales. Its help page uses VAT as the example. To be sure GST is left out too, compare one campaign's ad sales with your orders.",
         },
         {
             question: "What goes into cost per unit on Amazon.in?",

@@ -28,8 +28,8 @@ const page: LandingPageData = {
         "digital marketing for jewellery business",
         "SEO for jewellery showrooms",
     ],
-    title: "Jewellery Website Development in Jaipur & Bengaluru",
-    titleParts: ["Jewellery Website Development", "in Jaipur & Bengaluru"],
+    title: "Jewellery Website Development Company in Jaipur & Bengaluru",
+    titleParts: ["Jewellery Website Development Company", "in Jaipur & Bengaluru"],
     cardTitle: ["Jewellery", "Businesses"],
     titleSize: "md",
     eyebrow: "For jewellers, showrooms and exporters",
@@ -151,7 +151,7 @@ const page: LandingPageData = {
             answer: "We quote after seeing your catalogue. Three things decide it: how many pieces you list, whether buyers pay online or only enquire, and whether we shoot the photos. Tell us those three and we'll reply within 24\u00a0hours.",
         },
         {
-            question: "Shopify or WooCommerce for a jewellery store?",
+            question: "Shopify or WooCommerce for a jewellery ecommerce website?",
             answer: "We build both. WooCommerce runs on WordPress, so it suits you if your website is already there. Shopify is hosted for you, so there is less to look after. We suggest one after seeing your catalogue and asking who will run the store.",
         },
         {
@@ -163,7 +163,7 @@ const page: LandingPageData = {
             answer: "Kundan, Polki and Jadau articles are exempt from mandatory gold hallmarking, subject to the latest orders. Say what the piece is made of, and only mention a hallmark if it has one.",
         },
         {
-            question: "What does digital marketing for a jewellery business include?",
+            question: "What does a jewellery business get from a digital marketing agency?",
             answer: "With us: your Google Business Profile, an Instagram posting plan, product shoots, and Google and Meta ads timed around festivals and wedding dates.",
         },
     ],
@@ -206,7 +206,7 @@ const page: LandingPageData = {
     },
     story: {
         kicker: "For jewellers, showrooms and exporters",
-        lede: "We put your pieces online with sharp photos and a WhatsApp button on each one.",
+        lede: "We design your website and put your pieces online with sharp photos and a WhatsApp button on each one.",
         visual: {
             type: "enquiry",
             product: "Kundan choker",

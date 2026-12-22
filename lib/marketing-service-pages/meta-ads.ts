@@ -194,7 +194,7 @@ const page: ServicePageData = {
         },
         {
             question: "What is the minimum budget for Meta ads?",
-            answer: "Work it out from what a lead or sale is worth to you. If one lead costs you ₹200, then ₹200 a day buys about one lead, which is too little to learn from. We suggest a starting figure in your free plan."
+            answer: "It depends on your cost per lead or sale. If one lead costs you ₹200, then ₹200 a day buys about one lead, which is too little to learn from. We suggest a starting figure in your free plan."
         },
         {
             question: "Can we get leads without a website?",
@@ -256,8 +256,8 @@ const page: ServicePageData = {
         }
     ],
     closing: {
-        title: "One product,",
-        accent: "one price.",
+        title: "Pick one product",
+        accent: "and tell us its price.",
         text: "That's enough to start. We reply within 24\u00a0hours with a free plan: who should see it, what to shoot and what to spend.",
     },
     seo: {

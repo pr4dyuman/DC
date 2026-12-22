@@ -233,7 +233,7 @@ const page: ServicePageData = {
             answer: "It depends on your click costs and what a sale is worth. The free plan gives a starting figure. For a Sponsored Products campaign, Amazon recommends at least ₹500 a day."
         },
         {
-            question: "How much does a performance marketing agency charge in India?",
+            question: "How much does a performance marketing company charge in India?",
             answer: "Ours starts at ₹49,999 a month, with ad spend paid separately. The final figure depends on how many platforms and campaigns you need."
         },
         {

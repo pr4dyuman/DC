@@ -206,7 +206,7 @@ const page: LandingPageData = {
     },
     story: {
         kicker: "For hotels, heritage stays and homestays",
-        lede: "We help guests find your hotel on Google and book on your own website.",
+        lede: "We're a digital marketing agency that helps guests find your hotel on Google and book on your own website.",
         visual: { type: "commission", rate: 4000, nights: 100, commission: 18, direct: 8 },
         numbers: [
             { value: "100+", label: "clients" },
@@ -237,7 +237,7 @@ const page: LandingPageData = {
                     },
                     {
                         problem: "The only way to book from Google is through a travel site.",
-                        fix: "Your booking engine goes on your site and your profile links to it. Free booking links follow where the engine supports them.",
+                        fix: "Your booking engine goes on your site and your profile links to it. If the engine supports free booking links, we set those up too.",
                     },
                     {
                         problem: "Room pages show photos with no rates, details or directions.",
